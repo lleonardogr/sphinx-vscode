@@ -1,0 +1,65 @@
+{
+  "title": "Word Index (SelectMany)",
+  "topic": "CsLinq",
+  "difficulty": "Hard",
+  "order": 8,
+  "basedOn": "word-index",
+  "hints": [
+    "lines.SelectMany((line, i) => …) turns each line into its words, paired with the line number i + 1.",
+    "Regex.Split(line.ToLower(), \"[^a-z]+\") gives the words; drop the empty ones.",
+    "GroupBy(e => e.Word), OrderBy(g => g.Key), and for each group the distinct line numbers."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bSelectMany\\b",
+      "message": "Turn lines into words with SelectMany."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Índice de palavras (SelectMany)",
+      "hints": [
+        "lines.SelectMany((line, i) => …) transforma cada linha nas suas palavras, junto com o número da linha i + 1.",
+        "Regex.Split(line.ToLower(), \"[^a-z]+\") dá as palavras; descarte as vazias.",
+        "GroupBy(e => e.Word), OrderBy(g => g.Key), e para cada grupo os números de linha sem repetir."
+      ],
+      "mustContain": [
+        "Transforme linhas em palavras com SelectMany."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\nThe cat sat.\nA dog and a cat!\nthe END\n",
+      "output": "a: 2\nand: 2\ncat: 1, 2\ndog: 2\nend: 3\nsat: 1\nthe: 1, 3\n"
+    },
+    {
+      "input": "1\nhello hello world\n",
+      "output": "hello: 1\nworld: 1\n"
+    },
+    {
+      "input": "2\nZebra apple\nAPPLE zebra Apple\n",
+      "output": "apple: 1, 2\nzebra: 1, 2\n",
+      "hidden": true
+    },
+    {
+      "input": "4\nOne\n\ntwo, one\n...three? two-one\n",
+      "output": "one: 1, 3, 4\nthree: 4\ntwo: 3, 4\n",
+      "hidden": true
+    },
+    {
+      "input": "3\nx\ny\nx y z\n",
+      "output": "x: 1, 3\ny: 2, 3\nz: 3\n",
+      "hidden": true
+    }
+  ]
+}

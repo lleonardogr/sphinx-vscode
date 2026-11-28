@@ -18,7 +18,7 @@ The code at the top is already written. It reads commands and calls your methods
 
 **Output**
 
-`main` prints `Deposited X`, `Withdrew X`, `Insufficient funds`, `Invalid amount` or `Balance: X` for each command.
+It prints `Deposited X`, `Withdrew X`, `Insufficient funds`, `Invalid amount` or `Balance: X` for each command.
 
 **Things to know**
 

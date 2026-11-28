@@ -1,0 +1,65 @@
+{
+  "title": "LINQ Statistics",
+  "topic": "CsLinq",
+  "difficulty": "Easy",
+  "order": 3,
+  "basedOn": "stream-statistics",
+  "hints": [
+    "Turn the words into a list of numbers once: var numbers = items.Select(int.Parse).ToList();",
+    "numbers.Count, numbers.Sum(n => (long)n), numbers.Min(), numbers.Max().",
+    "numbers.Average(n => (decimal)n) gives a decimal average that rounds halves up when printed with :F2."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\.(Select|Where|OrderBy|OrderByDescending|Order|Distinct|GroupBy|ToLookup|SelectMany|Sum|Average|Min|Max|Count|Take)\\s*\\(",
+      "message": "Use LINQ methods such as Where, Select and OrderBy."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Estatísticas com LINQ",
+      "hints": [
+        "Transforme as palavras numa lista de números uma vez: var numbers = items.Select(int.Parse).ToList();",
+        "numbers.Count, numbers.Sum(n => (long)n), numbers.Min(), numbers.Max().",
+        "numbers.Average(n => (decimal)n) dá uma média decimal que arredonda as metades para cima ao imprimir com :F2."
+      ],
+      "mustContain": [
+        "Use métodos do LINQ como Where, Select e OrderBy."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "4 8 15 16 23 42\n",
+      "output": "Count: 6\nSum: 108\nMin: 4\nMax: 42\nAverage: 18.00\n"
+    },
+    {
+      "input": "5\n",
+      "output": "Count: 1\nSum: 5\nMin: 5\nMax: 5\nAverage: 5.00\n"
+    },
+    {
+      "input": "-3 -1 -2\n",
+      "output": "Count: 3\nSum: -6\nMin: -3\nMax: -1\nAverage: -2.00\n",
+      "hidden": true
+    },
+    {
+      "input": "0 0 0 1\n",
+      "output": "Count: 4\nSum: 1\nMin: 0\nMax: 1\nAverage: 0.25\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000000 1000000000 1000000000\n",
+      "output": "Count: 3\nSum: 3000000000\nMin: 1000000000\nMax: 1000000000\nAverage: 1000000000.00\n",
+      "hidden": true
+    }
+  ]
+}

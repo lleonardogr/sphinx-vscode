@@ -1,0 +1,65 @@
+{
+  "title": "Group Words by Length",
+  "topic": "CsLinq",
+  "difficulty": "Medium",
+  "order": 5,
+  "basedOn": "group-by-length",
+  "hints": [
+    "items.GroupBy(w => w.Length) makes one group per length; g.Key is the length.",
+    "OrderBy(g => g.Key) puts the shortest first; inside a group the words keep their order.",
+    "Select(g => $\"{g.Key}: {string.Join(\", \", g)}\") builds each line."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bGroupBy\\b",
+      "message": "Group the words with GroupBy."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Agrupar palavras por tamanho",
+      "hints": [
+        "items.GroupBy(w => w.Length) cria um grupo por tamanho; g.Key é o tamanho.",
+        "OrderBy(g => g.Key) põe os menores primeiro; dentro de um grupo as palavras mantêm a ordem.",
+        "Select(g => $\"{g.Key}: {string.Join(\", \", g)}\") monta cada linha."
+      ],
+      "mustContain": [
+        "Agrupe as palavras com GroupBy."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "cat dog house a mouse\n",
+      "output": "1: a\n3: cat, dog\n5: house, mouse\n"
+    },
+    {
+      "input": "hi\n",
+      "output": "2: hi\n"
+    },
+    {
+      "input": "aa b cc d\n",
+      "output": "1: b, d\n2: aa, cc\n",
+      "hidden": true
+    },
+    {
+      "input": "elephant\n",
+      "output": "8: elephant\n",
+      "hidden": true
+    },
+    {
+      "input": "one two three four five six\n",
+      "output": "3: one, two, six\n4: four, five\n5: three\n",
+      "hidden": true
+    }
+  ]
+}

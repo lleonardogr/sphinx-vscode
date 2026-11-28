@@ -1,0 +1,65 @@
+{
+  "title": "Even Squares",
+  "topic": "CsLinq",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "even-squares",
+  "hints": [
+    "items.Select(int.Parse) turns the words into numbers.",
+    "Where(n => n % 2 == 0) keeps the even ones, and Select(n => n * n) squares them.",
+    "string.Join(\" \", squares) joins them; an empty result means (none)."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\.(Select|Where|OrderBy|OrderByDescending|Order|Distinct|GroupBy|ToLookup|SelectMany|Sum|Average|Min|Max|Count|Take)\\s*\\(",
+      "message": "Use LINQ methods such as Where, Select and OrderBy."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quadrados dos pares",
+      "hints": [
+        "items.Select(int.Parse) transforma as palavras em números.",
+        "Where(n => n % 2 == 0) fica com os pares, e Select(n => n * n) eleva ao quadrado.",
+        "string.Join(\" \", squares) junta tudo; um resultado vazio quer dizer (none)."
+      ],
+      "mustContain": [
+        "Use métodos do LINQ como Where, Select e OrderBy."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "1 2 3 4 5 6\n",
+      "output": "4 16 36\n"
+    },
+    {
+      "input": "7 9\n",
+      "output": "(none)\n"
+    },
+    {
+      "input": "-2 0 3\n",
+      "output": "4 0\n",
+      "hidden": true
+    },
+    {
+      "input": "10\n",
+      "output": "100\n",
+      "hidden": true
+    },
+    {
+      "input": "2 2 2\n",
+      "output": "4 4 4\n",
+      "hidden": true
+    }
+  ]
+}

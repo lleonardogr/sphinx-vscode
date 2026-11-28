@@ -18,7 +18,7 @@ O código de cima já está escrito. Ele lê comandos e chama os seus métodos. 
 
 **Saída**
 
-O `main` imprime `Deposited X`, `Withdrew X`, `Insufficient funds`, `Invalid amount` ou `Balance: X` para cada comando.
+Ele imprime `Deposited X`, `Withdrew X`, `Insufficient funds`, `Invalid amount` ou `Balance: X` para cada comando.
 
 **O que você precisa saber**
 
