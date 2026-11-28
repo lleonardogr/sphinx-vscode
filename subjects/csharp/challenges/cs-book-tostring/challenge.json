@@ -1,0 +1,59 @@
+{
+  "title": "Book with ToString()",
+  "topic": "CsOOP",
+  "difficulty": "Easy",
+  "order": 3,
+  "basedOn": "book-tostring",
+  "hints": [
+    "public override string ToString() replaces the default text.",
+    "Quotes inside a string are written \\\": $\"\\\"{title}\\\" by {author} ({year})\"."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bclass\\s+Book\\b",
+      "message": "Create a class Book."
+    },
+    {
+      "pattern": "public\\s+override\\s+string\\s+ToString\\s*\\(\\s*\\)",
+      "message": "Override public override string ToString()."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Livro com ToString()",
+      "hints": [
+        "public override string ToString() substitui o texto padrão.",
+        "Aspas dentro de uma string são escritas \\\": $\"\\\"{title}\\\" by {author} ({year})\"."
+      ],
+      "mustContain": [
+        "Crie uma classe Book.",
+        "Sobrescreva public override string ToString()."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\nClean Code;Robert Martin;2008\nEffective Java;Joshua Bloch;2001\n",
+      "output": "\"Clean Code\" by Robert Martin (2008)\n\"Effective Java\" by Joshua Bloch (2001)\n"
+    },
+    {
+      "input": "1\nDune;Frank Herbert;1965\n",
+      "output": "\"Dune\" by Frank Herbert (1965)\n"
+    },
+    {
+      "input": "3\nThe Pragmatic Programmer;Andrew Hunt;1999\nHead First Java;Kathy Sierra;2003\nSICP;Harold Abelson;1985\n",
+      "output": "\"The Pragmatic Programmer\" by Andrew Hunt (1999)\n\"Head First Java\" by Kathy Sierra (2003)\n\"SICP\" by Harold Abelson (1985)\n",
+      "hidden": true
+    },
+    {
+      "input": "1\nA Game of Thrones;George R. R. Martin;1996\n",
+      "output": "\"A Game of Thrones\" by George R. R. Martin (1996)\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nIt;Stephen King;1986\nEmma;Jane Austen;1815\n",
+      "output": "\"It\" by Stephen King (1986)\n\"Emma\" by Jane Austen (1815)\n",
+      "hidden": true
+    }
+  ]
+}

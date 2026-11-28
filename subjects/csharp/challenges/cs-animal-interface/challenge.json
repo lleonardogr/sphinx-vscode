@@ -1,0 +1,64 @@
+{
+  "title": "Animals (Interfaces)",
+  "topic": "CsOOP",
+  "difficulty": "Medium",
+  "order": 9,
+  "basedOn": "animal-interface",
+  "hints": [
+    "interface IAnimal { string Name(); string Sound(); }",
+    "class Dog : IAnimal { public string Name() => \"dog\"; public string Sound() => \"Woof\"; }"
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\binterface\\s+IAnimal\\b",
+      "message": "Create an interface IAnimal."
+    },
+    {
+      "pattern": ":\\s*IAnimal\\b",
+      "message": "Make the classes implement IAnimal."
+    },
+    {
+      "pattern": "\\bIAnimal\\s*\\[\\s*\\]",
+      "message": "Store the animals in an IAnimal[] array."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Animais (interfaces)",
+      "hints": [
+        "interface IAnimal { string Name(); string Sound(); }",
+        "class Dog : IAnimal { public string Name() => \"dog\"; public string Sound() => \"Woof\"; }"
+      ],
+      "mustContain": [
+        "Crie uma interface IAnimal.",
+        "Faça as classes implementarem IAnimal.",
+        "Guarde os animais num array IAnimal[]."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\ndog cat cow\n",
+      "output": "The dog says Woof!\nThe cat says Meow!\nThe cow says Moo!\n"
+    },
+    {
+      "input": "2\nduck dog\n",
+      "output": "The duck says Quack!\nThe dog says Woof!\n"
+    },
+    {
+      "input": "1\ncat\n",
+      "output": "The cat says Meow!\n",
+      "hidden": true
+    },
+    {
+      "input": "6\ncow cow duck cat dog duck\n",
+      "output": "The cow says Moo!\nThe cow says Moo!\nThe duck says Quack!\nThe cat says Meow!\nThe dog says Woof!\nThe duck says Quack!\n",
+      "hidden": true
+    },
+    {
+      "input": "4\nduck duck duck duck\n",
+      "output": "The duck says Quack!\nThe duck says Quack!\nThe duck says Quack!\nThe duck says Quack!\n",
+      "hidden": true
+    }
+  ]
+}
