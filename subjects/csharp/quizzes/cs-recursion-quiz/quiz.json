@@ -1,0 +1,111 @@
+{
+  "title": "C# Recursion Quiz",
+  "topic": "CsRecursion",
+  "description": "Base cases, recursive calls and memoization. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "Console.WriteLine(F(4));\n\nint F(int n) => n <= 1 ? 1 : n * F(n - 1);\n",
+      "answer": "24",
+      "explanation": "4 × 3 × 2 × 1 = 24."
+    },
+    {
+      "type": "output",
+      "code": "Count(3);\n\nvoid Count(int n)\n{\n    if (n == 0) return;\n    Console.Write(n);\n    Count(n - 1);\n}\n",
+      "answer": "321",
+      "explanation": "Each call prints, then calls itself with a smaller number, until the base case."
+    },
+    {
+      "type": "output",
+      "code": "Count(3);\n\nvoid Count(int n)\n{\n    if (n == 0) return;\n    Count(n - 1);\n    Console.Write(n);\n}\n",
+      "answer": "123",
+      "explanation": "Now the printing happens **after** the recursive call returns, so the smallest number prints first."
+    },
+    {
+      "type": "choice",
+      "prompt": "What happens when a recursive method has no base case?",
+      "options": [
+        "it returns 0",
+        "it loops forever quietly",
+        "the program crashes with a stack overflow",
+        "it doesn't compile"
+      ],
+      "answer": 2,
+      "explanation": "Every call adds a frame to the call stack; without an end, the stack runs out."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(Sum(new[] { 1, 2, 3 }, 0));\n\nint Sum(int[] a, int i) => i == a.Length ? 0 : a[i] + Sum(a, i + 1);\n",
+      "answer": "6",
+      "explanation": "An index moves along the array, and the sum of an empty rest is 0."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Memoization saves each answer the first time, so a recursive Fibonacci stops recomputing the same values.",
+      "answer": true,
+      "explanation": "Plain recursive Fibonacci repeats work exponentially; saving answers makes it linear."
+    },
+    {
+      "type": "short",
+      "prompt": "What is the case that ends the recursion called?",
+      "answer": [
+        "base case",
+        "the base case",
+        "base"
+      ],
+      "explanation": "The base case returns without calling the method again."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(P(\"abc\"));\n\nstring P(string s) => s.Length == 0 ? \"\" : P(s[1..]) + s[0];\n",
+      "answer": "cba",
+      "explanation": "Each call reverses the rest, then puts the first character at the end."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de recursão em C#",
+      "description": "Casos base, chamadas recursivas e memoização. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "4 × 3 × 2 × 1 = 24."
+        },
+        {
+          "explanation": "Cada chamada imprime e chama a si mesma com um número menor, até o caso base."
+        },
+        {
+          "explanation": "Agora a impressão acontece **depois** que a chamada recursiva volta, então o menor número é impresso primeiro."
+        },
+        {
+          "prompt": "O que acontece quando um método recursivo não tem caso base?",
+          "options": [
+            "devolve 0",
+            "repete para sempre em silêncio",
+            "o programa quebra com um estouro de pilha",
+            "não compila"
+          ],
+          "explanation": "Cada chamada põe um quadro na pilha de chamadas; sem um fim, a pilha acaba."
+        },
+        {
+          "explanation": "Um índice anda pelo array, e a soma de um resto vazio é 0."
+        },
+        {
+          "prompt": "A memoização guarda cada resposta na primeira vez, então um Fibonacci recursivo para de recalcular os mesmos valores.",
+          "explanation": "O Fibonacci recursivo simples repete trabalho exponencialmente; guardar as respostas o deixa linear."
+        },
+        {
+          "prompt": "Como se chama o caso que termina a recursão?",
+          "explanation": "O caso base devolve sem chamar o método de novo.",
+          "answer": [
+            "caso base",
+            "o caso base",
+            "base"
+          ]
+        },
+        {
+          "explanation": "Cada chamada inverte o resto e põe o primeiro caractere no fim."
+        }
+      ]
+    }
+  }
+}

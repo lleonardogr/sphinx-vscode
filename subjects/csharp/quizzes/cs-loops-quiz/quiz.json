@@ -1,0 +1,104 @@
+{
+  "title": "C# Loops Quiz",
+  "topic": "CsLoops",
+  "description": "for, while, do-while, break and continue. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "for (int i = 0; i < 3; i++)\n{\n    Console.Write(i);\n}\n",
+      "answer": "012",
+      "explanation": "The loop runs with `i` = 0, 1 and 2, and stops when `i < 3` is false."
+    },
+    {
+      "type": "output",
+      "code": "int sum = 0;\nfor (int i = 1; i <= 4; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);\n",
+      "answer": "10",
+      "explanation": "1 + 2 + 3 + 4 = 10."
+    },
+    {
+      "type": "output",
+      "code": "int n = 10;\ndo\n{\n    Console.Write(n);\n} while (n < 5);\n",
+      "answer": "10",
+      "explanation": "A `do-while` runs its body once before testing the condition, even though `10 < 5` is false."
+    },
+    {
+      "type": "output",
+      "code": "for (int i = 1; i <= 5; i++)\n{\n    if (i == 3) continue;\n    if (i == 5) break;\n    Console.Write(i);\n}\n",
+      "answer": "124",
+      "explanation": "`continue` skips 3, and `break` stops the loop before 5 is printed."
+    },
+    {
+      "type": "choice",
+      "prompt": "How many times does `while (x > 0) { x -= 2; }` repeat when `x` starts at 7?",
+      "options": [
+        "3",
+        "4",
+        "7",
+        "forever"
+      ],
+      "answer": 1,
+      "explanation": "x goes 7 → 5 → 3 → 1 → -1: four rounds."
+    },
+    {
+      "type": "output",
+      "code": "for (int row = 1; row <= 3; row++)\n{\n    for (int col = 1; col <= row; col++)\n    {\n        Console.Write(\"*\");\n    }\n    Console.WriteLine();\n}\n",
+      "answer": "*\n**\n***",
+      "explanation": "The inner loop runs `row` times: 1, then 2, then 3 stars."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "`foreach (char c in \"hi\")` visits the characters `h` and `i`.",
+      "answer": true,
+      "explanation": "A `string` is a sequence of `char`s, so `foreach` can walk through it."
+    },
+    {
+      "type": "short",
+      "prompt": "Which keyword leaves a loop immediately?",
+      "answer": [
+        "break"
+      ],
+      "explanation": "`break` ends the loop; `continue` only skips to the next round."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de laços em C#",
+      "description": "for, while, do-while, break e continue. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "O laço roda com `i` = 0, 1 e 2, e para quando `i < 3` fica falso."
+        },
+        {
+          "explanation": "1 + 2 + 3 + 4 = 10."
+        },
+        {
+          "explanation": "Um `do-while` roda o corpo uma vez antes de testar a condição, mesmo com `10 < 5` sendo falso."
+        },
+        {
+          "explanation": "`continue` pula o 3, e `break` para o laço antes de o 5 ser impresso."
+        },
+        {
+          "prompt": "Quantas vezes `while (x > 0) { x -= 2; }` repete quando `x` começa em 7?",
+          "options": [
+            "3",
+            "4",
+            "7",
+            "para sempre"
+          ],
+          "explanation": "x vai 7 → 5 → 3 → 1 → -1: quatro voltas."
+        },
+        {
+          "explanation": "O laço de dentro roda `row` vezes: 1, depois 2, depois 3 estrelas."
+        },
+        {
+          "prompt": "`foreach (char c in \"hi\")` visita os caracteres `h` e `i`.",
+          "explanation": "Uma `string` é uma sequência de `char`s, então o `foreach` consegue percorrê-la."
+        },
+        {
+          "prompt": "Qual palavra-chave sai de um laço na hora?",
+          "explanation": "`break` termina o laço; `continue` só pula para a próxima volta."
+        }
+      ]
+    }
+  }
+}

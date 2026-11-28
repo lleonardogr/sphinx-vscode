@@ -1,0 +1,114 @@
+{
+  "title": "C# Collections Quiz",
+  "topic": "CsCollections",
+  "description": "List, HashSet, Dictionary, Queue and Stack. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "var list = new List<int> { 1, 2, 3 };\nlist.Add(4);\nlist.Remove(2);\nConsole.WriteLine(string.Join(\",\", list));\n",
+      "answer": "1,3,4",
+      "explanation": "`Remove(2)` removes the **value** 2, not the element at index 2."
+    },
+    {
+      "type": "output",
+      "code": "var set = new HashSet<string> { \"a\", \"b\" };\nConsole.WriteLine(set.Add(\"a\"));\n",
+      "answer": "False",
+      "explanation": "`Add` returns `false` when the value was already in the set."
+    },
+    {
+      "type": "output",
+      "code": "var ages = new Dictionary<string, int>();\nages[\"ana\"] = 20;\nages[\"ana\"] = 21;\nConsole.WriteLine(ages.Count + \" \" + ages[\"ana\"]);\n",
+      "answer": "1 21",
+      "explanation": "Assigning to an existing key replaces its value; keys are unique."
+    },
+    {
+      "type": "choice",
+      "prompt": "What does `ages[\"bia\"]` do when the key `\"bia\"` isn't in the dictionary?",
+      "options": [
+        "gives 0",
+        "gives null",
+        "throws a `KeyNotFoundException`",
+        "adds the key"
+      ],
+      "answer": 2,
+      "explanation": "Reading a missing key with `[]` throws. Use `TryGetValue` or `GetValueOrDefault` when the key may be missing."
+    },
+    {
+      "type": "output",
+      "code": "var q = new Queue<int>();\nq.Enqueue(1);\nq.Enqueue(2);\nq.Enqueue(3);\nConsole.WriteLine(q.Dequeue());\n",
+      "answer": "1",
+      "explanation": "A queue is first in, first out."
+    },
+    {
+      "type": "output",
+      "code": "var s = new Stack<int>();\ns.Push(1);\ns.Push(2);\ns.Push(3);\nConsole.WriteLine(s.Pop());\n",
+      "answer": "3",
+      "explanation": "A stack is last in, first out."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which collection keeps its keys sorted?",
+      "options": [
+        "`Dictionary`",
+        "`SortedDictionary`",
+        "`HashSet`",
+        "`List`"
+      ],
+      "answer": 1,
+      "explanation": "`SortedDictionary` keeps its keys in order (Java's `TreeMap`); a `Dictionary` promises no order."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "`List<int>` can hold `int` values directly, with no wrapper type like Java's `Integer`.",
+      "answer": true,
+      "explanation": "C# generics work with value types, so `List<int>` stores plain `int`s."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de coleções em C#",
+      "description": "List, HashSet, Dictionary, Queue e Stack. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "`Remove(2)` remove o **valor** 2, não o elemento da posição 2."
+        },
+        {
+          "explanation": "`Add` devolve `false` quando o valor já estava no conjunto."
+        },
+        {
+          "explanation": "Atribuir a uma chave existente substitui o valor; as chaves são únicas."
+        },
+        {
+          "prompt": "O que `ages[\"bia\"]` faz quando a chave `\"bia\"` não está no dicionário?",
+          "options": [
+            "dá 0",
+            "dá null",
+            "lança uma `KeyNotFoundException`",
+            "adiciona a chave"
+          ],
+          "explanation": "Ler uma chave que falta com `[]` lança exceção. Use `TryGetValue` ou `GetValueOrDefault` quando a chave pode faltar."
+        },
+        {
+          "explanation": "Uma fila é o primeiro a entrar, primeiro a sair."
+        },
+        {
+          "explanation": "Uma pilha é o último a entrar, primeiro a sair."
+        },
+        {
+          "prompt": "Qual coleção mantém as chaves ordenadas?",
+          "options": [
+            "`Dictionary`",
+            "`SortedDictionary`",
+            "`HashSet`",
+            "`List`"
+          ],
+          "explanation": "`SortedDictionary` mantém as chaves em ordem (o `TreeMap` do Java); um `Dictionary` não promete ordem."
+        },
+        {
+          "prompt": "`List<int>` guarda valores `int` direto, sem um tipo embrulho como o `Integer` do Java.",
+          "explanation": "Os genéricos do C# funcionam com tipos de valor, então `List<int>` guarda `int`s comuns."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "title": "C# OOP Quiz",
+  "topic": "CsOOP",
+  "description": "Classes, properties, inheritance, interfaces and records. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "truefalse",
+      "prompt": "Members of a C# class are `public` when you don't write an access modifier.",
+      "answer": false,
+      "explanation": "They are `private` by default: write `public` on what other code should use."
+    },
+    {
+      "type": "output",
+      "code": "var c = new Counter();\nc.Up();\nc.Up();\nConsole.WriteLine(c.Count);\n\nclass Counter\n{\n    public int Count { get; private set; }\n    public void Up() => Count++;\n}\n",
+      "answer": "2",
+      "explanation": "`Count` can be read from outside, but only the class can set it (`private set`)."
+    },
+    {
+      "type": "output",
+      "code": "Animal a = new Dog();\nConsole.WriteLine(a.Sound());\n\nclass Animal\n{\n    public virtual string Sound() => \"...\";\n}\n\nclass Dog : Animal\n{\n    public override string Sound() => \"Woof\";\n}\n",
+      "answer": "Woof",
+      "explanation": "The object is a `Dog`, so its `override` runs, even through an `Animal` variable: polymorphism. In C#, the parent method must be `virtual`."
+    },
+    {
+      "type": "choice",
+      "prompt": "How does a C# class say that it inherits from `Shape`?",
+      "options": [
+        "`class Square extends Shape`",
+        "`class Square : Shape`",
+        "`class Square implements Shape`",
+        "`class Square(Shape)`"
+      ],
+      "answer": 1,
+      "explanation": "C# uses `:` both to inherit from a class and to implement interfaces."
+    },
+    {
+      "type": "output",
+      "code": "var a = new Point(1, 2);\nvar b = new Point(1, 2);\nConsole.WriteLine(a == b);\nConsole.WriteLine(a);\n\nrecord Point(int X, int Y);\n",
+      "answer": "True\nPoint { X = 1, Y = 2 }",
+      "explanation": "Records compare by their values and print them in braces."
+    },
+    {
+      "type": "output",
+      "code": "var p = new P { X = 1 };\nvar q = p;\nq.X = 5;\nConsole.WriteLine(p.X);\n\nstruct P\n{\n    public int X;\n}\n",
+      "answer": "1",
+      "explanation": "A `struct` is a value type: `q = p` copies it, so changing `q` leaves `p` alone. With a `class`, it would print 5."
+    },
+    {
+      "type": "short",
+      "prompt": "What letter do C# interface names usually start with, as in `IComparable`?",
+      "answer": [
+        "I"
+      ],
+      "caseSensitive": true,
+      "explanation": "Interfaces are named with an `I` in front: `IAnimal`, `IEnumerable`."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "An `abstract` class can be created with `new`.",
+      "answer": false,
+      "explanation": "An abstract class is only a base for subclasses; `new` works on its concrete subclasses."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de orientação a objetos em C#",
+      "description": "Classes, propriedades, herança, interfaces e records. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "prompt": "Os membros de uma classe em C# são `public` quando você não escreve um modificador de acesso.",
+          "explanation": "Eles são `private` por padrão: escreva `public` no que outro código deve usar."
+        },
+        {
+          "explanation": "`Count` pode ser lido de fora, mas só a classe pode mudá-lo (`private set`)."
+        },
+        {
+          "explanation": "O objeto é um `Dog`, então o `override` dele roda, mesmo por uma variável `Animal`: polimorfismo. Em C#, o método da mãe precisa ser `virtual`."
+        },
+        {
+          "prompt": "Como uma classe em C# diz que herda de `Shape`?",
+          "options": [
+            "`class Square extends Shape`",
+            "`class Square : Shape`",
+            "`class Square implements Shape`",
+            "`class Square(Shape)`"
+          ],
+          "explanation": "O C# usa `:` tanto para herdar de uma classe quanto para implementar interfaces."
+        },
+        {
+          "explanation": "Records são comparados pelos valores e impressos entre chaves."
+        },
+        {
+          "explanation": "Uma `struct` é um tipo de valor: `q = p` a copia, então mudar `q` não mexe em `p`. Com uma `class`, imprimiria 5."
+        },
+        {
+          "prompt": "Com que letra os nomes de interface em C# costumam começar, como em `IComparable`?",
+          "explanation": "Interfaces são nomeadas com um `I` na frente: `IAnimal`, `IEnumerable`."
+        },
+        {
+          "prompt": "Uma classe `abstract` pode ser criada com `new`.",
+          "explanation": "Uma classe abstrata é só uma base para subclasses; `new` funciona nas subclasses concretas."
+        }
+      ]
+    }
+  }
+}

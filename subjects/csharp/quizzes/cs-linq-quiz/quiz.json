@@ -1,0 +1,101 @@
+{
+  "title": "C# Lambdas & LINQ Quiz",
+  "topic": "CsLinq",
+  "description": "Lambdas, Where, Select, OrderBy and GroupBy. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "var nums = new[] { 1, 2, 3, 4, 5 };\nConsole.WriteLine(string.Join(\" \", nums.Where(n => n % 2 == 1).Select(n => n * 10)));\n",
+      "answer": "10 30 50",
+      "explanation": "`Where` keeps the odd numbers, then `Select` multiplies each by 10."
+    },
+    {
+      "type": "output",
+      "code": "var words = new[] { \"pear\", \"fig\", \"apple\" };\nConsole.WriteLine(string.Join(\",\", words.OrderBy(w => w.Length)));\n",
+      "answer": "fig,pear,apple",
+      "explanation": "`OrderBy` sorts by the key the lambda returns: the length."
+    },
+    {
+      "type": "output",
+      "code": "var nums = new[] { 4, 8, 15 };\nConsole.WriteLine(nums.Sum() + \" \" + nums.Max() + \" \" + nums.Count());\n",
+      "answer": "27 15 3",
+      "explanation": "LINQ has ready-made aggregates: `Sum`, `Max`, `Count`, `Min` and `Average`."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which LINQ method is the C# version of Java's `map`?",
+      "options": [
+        "`Where`",
+        "`Select`",
+        "`GroupBy`",
+        "`Aggregate`"
+      ],
+      "answer": 1,
+      "explanation": "`Select` transforms each element; `Where` is the version of `filter`."
+    },
+    {
+      "type": "output",
+      "code": "var words = new[] { \"ant\", \"bee\", \"cat\", \"deer\" };\nforeach (var g in words.GroupBy(w => w.Length))\n{\n    Console.WriteLine($\"{g.Key}: {g.Count()}\");\n}\n",
+      "answer": "3: 3\n4: 1",
+      "explanation": "`GroupBy` makes one group per key, here the length; each group has its `Key`."
+    },
+    {
+      "type": "output",
+      "code": "var list = new List<int> { 1, 2 };\nvar query = list.Select(n => n * 2);\nlist.Add(3);\nConsole.WriteLine(string.Join(\" \", query));\n",
+      "answer": "2 4 6",
+      "explanation": "LINQ is lazy: the query runs when it is used, after 3 was added. `ToList()` would run it right away."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "`x => x * x` is a lambda that takes `x` and returns its square.",
+      "answer": true,
+      "explanation": "A lambda is written `parameters => result`. (Java writes `->`.)"
+    },
+    {
+      "type": "output",
+      "code": "var nums = new[] { 5, 3, 9, 1 };\nConsole.WriteLine(string.Join(\" \", nums.OrderByDescending(n => n).Take(2)));\n",
+      "answer": "9 5",
+      "explanation": "`OrderByDescending` sorts from biggest to smallest, and `Take(2)` keeps the first two."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de lambdas e LINQ em C#",
+      "description": "Lambdas, Where, Select, OrderBy e GroupBy. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "`Where` fica com os ímpares, depois `Select` multiplica cada um por 10."
+        },
+        {
+          "explanation": "`OrderBy` ordena pela chave que a lambda devolve: o tamanho."
+        },
+        {
+          "explanation": "O LINQ tem agregados prontos: `Sum`, `Max`, `Count`, `Min` e `Average`."
+        },
+        {
+          "prompt": "Qual método do LINQ é a versão em C# do `map` do Java?",
+          "options": [
+            "`Where`",
+            "`Select`",
+            "`GroupBy`",
+            "`Aggregate`"
+          ],
+          "explanation": "`Select` transforma cada elemento; `Where` é a versão do `filter`."
+        },
+        {
+          "explanation": "`GroupBy` cria um grupo por chave, aqui o tamanho; cada grupo tem sua `Key`."
+        },
+        {
+          "explanation": "O LINQ é preguiçoso: a consulta roda quando é usada, depois que o 3 foi adicionado. `ToList()` a rodaria na hora."
+        },
+        {
+          "prompt": "`x => x * x` é uma lambda que recebe `x` e devolve o quadrado.",
+          "explanation": "Uma lambda é escrita `parâmetros => resultado`. (O Java escreve `->`.)"
+        },
+        {
+          "explanation": "`OrderByDescending` ordena do maior para o menor, e `Take(2)` fica com os dois primeiros."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "title": "C# Conditionals Quiz",
+  "topic": "CsConditionals",
+  "description": "if, else, switch and logic. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "int age = 15;\nif (age >= 18)\n{\n    Console.WriteLine(\"adult\");\n}\nelse if (age >= 13)\n{\n    Console.WriteLine(\"teen\");\n}\nelse\n{\n    Console.WriteLine(\"child\");\n}\n",
+      "answer": "teen",
+      "explanation": "Only the first true condition runs: 15 isn't at least 18, but it is at least 13."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which condition is true only when `n` is between 1 and 10, inclusive?",
+      "options": [
+        "`n >= 1 || n <= 10`",
+        "`n >= 1 && n <= 10`",
+        "`1 <= n <= 10`",
+        "`n > 1 && n < 10`"
+      ],
+      "answer": 1,
+      "explanation": "Both comparisons must hold, so they are joined with `&&`. `1 <= n <= 10` doesn't compile in C#."
+    },
+    {
+      "type": "output",
+      "code": "int x = 5;\nConsole.WriteLine(x > 3);\n",
+      "options": [
+        "True",
+        "true",
+        "1",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "A comparison gives a `bool`, and C# prints a `bool` as `True` or `False`, with a capital letter."
+    },
+    {
+      "type": "output",
+      "code": "int day = 3;\nstring name = day switch\n{\n    1 => \"Mon\",\n    2 => \"Tue\",\n    3 => \"Wed\",\n    _ => \"?\",\n};\nConsole.WriteLine(name);\n",
+      "answer": "Wed",
+      "explanation": "A switch expression gives the value of the first arm that matches; `_` would catch any other day."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "In a C# `switch` statement, a `case` with code can fall through into the next `case` when you forget `break`.",
+      "answer": false,
+      "explanation": "C# doesn't allow it: a `case` with code must end with `break`, `return` or another jump, or the program doesn't compile. (In Java, it would silently fall through.)"
+    },
+    {
+      "type": "output",
+      "code": "string a = \"code\";\nstring b = \"co\" + \"de\".ToString();\nConsole.WriteLine(a == b ? \"same\" : \"different\");\n",
+      "answer": "same",
+      "explanation": "In C#, `==` between two strings compares their text, so equal letters are equal. (In Java, `==` would compare the objects.)"
+    },
+    {
+      "type": "short",
+      "prompt": "Which keyword runs a block when none of the `if` / `else if` conditions is true?",
+      "answer": [
+        "else"
+      ],
+      "explanation": "`else` comes last and has no condition."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "`!(a && b)` is always the same as `!a || !b`.",
+      "answer": true,
+      "explanation": "This is one of De Morgan's laws: \"not both\" means \"at least one is false\"."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de condicionais em C#",
+      "description": "if, else, switch e lógica. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "Só a primeira condição verdadeira roda: 15 não é pelo menos 18, mas é pelo menos 13."
+        },
+        {
+          "prompt": "Qual condição é verdadeira só quando `n` está entre 1 e 10, inclusive?",
+          "options": [
+            "`n >= 1 || n <= 10`",
+            "`n >= 1 && n <= 10`",
+            "`1 <= n <= 10`",
+            "`n > 1 && n < 10`"
+          ],
+          "explanation": "As duas comparações precisam valer, então são unidas com `&&`. `1 <= n <= 10` não compila em C#."
+        },
+        {
+          "explanation": "Uma comparação dá um `bool`, e o C# imprime um `bool` como `True` ou `False`, com letra maiúscula."
+        },
+        {
+          "explanation": "Um switch como expressão dá o valor do primeiro braço que bate; `_` pegaria qualquer outro dia."
+        },
+        {
+          "prompt": "Num `switch` em C#, um `case` com código pode continuar no próximo `case` quando você esquece o `break`.",
+          "explanation": "O C# não deixa: um `case` com código precisa terminar com `break`, `return` ou outro salto, senão o programa não compila. (Em Java, ele continuaria sem avisar.)"
+        },
+        {
+          "explanation": "Em C#, `==` entre duas strings compara o texto, então letras iguais são iguais. (Em Java, `==` compararia os objetos.)"
+        },
+        {
+          "prompt": "Qual palavra-chave executa um bloco quando nenhuma das condições do `if` / `else if` é verdadeira?",
+          "explanation": "`else` vem por último e não tem condição."
+        },
+        {
+          "prompt": "`!(a && b)` é sempre o mesmo que `!a || !b`.",
+          "explanation": "Essa é uma das leis de De Morgan: \"não os dois\" quer dizer \"pelo menos um é falso\"."
+        }
+      ]
+    }
+  }
+}
