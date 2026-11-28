@@ -1,0 +1,38 @@
+{
+  "title": "Searching and Sorting",
+  "topic": "Arrays",
+  "order": 2,
+  "challenges": [
+    "bubble-sort",
+    "binary-search"
+  ],
+  "objectives": [
+    "Find a value with a linear search, and swap two elements of an array.",
+    "Explain how a sort puts an array in order, and why binary search needs a sorted array."
+  ],
+  "readings": [
+    {
+      "title": "Sorting",
+      "source": "VisuAlgo",
+      "url": "https://visualgo.net/en/sorting",
+      "type": "interactive",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Pick \"BUB\" (bubble sort) and \"SEL\" (selection sort) at the top, type a few numbers, and press Sort: watch which pairs are compared and swapped."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Buscar e ordenar",
+      "objectives": [
+        "Achar um valor com uma busca linear, e trocar dois elementos de um array.",
+        "Explicar como uma ordenação põe um array em ordem, e por que a busca binária precisa de um array ordenado."
+      ],
+      "readings": [
+        {
+          "lookFor": "Escolha \"BUB\" (bubble sort) e \"SEL\" (selection sort) no topo, digite alguns números e aperte Sort: veja quais pares são comparados e trocados."
+        }
+      ]
+    }
+  }
+}

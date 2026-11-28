@@ -55,7 +55,7 @@ test('loads the built-in challenges, quizzes, lessons and exams', () => {
   assert.equal(api.challenges().filter((c) => !c.dir.includes(`${path.sep}subjects${path.sep}`)).length, 101);
   assert.equal(api.challenges().length, 199);
   assert.equal(api.quizzes().length, 33);
-  assert.equal(api.lessons().length, 40);
+  assert.equal(api.lessons().length, 50);
   assert.deepEqual(api.exams().map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam', 'cs-exam-1', 'cs-final-exam', 'exam-1', 'exam-2', 'final-exam', 'sample-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'c').map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'cs').map((e) => e.id).sort(), ['cs-exam-1', 'cs-final-exam']);
@@ -141,7 +141,7 @@ test('the sidebar groups by learning path, difficulty and progress', async () =>
     // Java units open with a quick guide: one short lesson with one reading (or two).
     const basics = api.tree.getChildren().find((n) => String(api.tree.getTreeItem(n as never).label) === '1 · Basics');
     const [guide, first] = api.tree.getChildren(basics);
-    assert.equal(String(api.tree.getTreeItem(guide as never).label), 'Variables and Arithmetic');
+    assert.equal(String(api.tree.getTreeItem(guide as never).label), 'Variables and Output');
     assert.equal(String(api.tree.getTreeItem(guide as never).description), 'Lesson · 1 min · 1 reading');
     assert.equal(String(api.tree.getTreeItem(first as never).label), 'Hello, World!');
     api.tree.mode = 'difficulty';
@@ -545,12 +545,12 @@ test('a teacher creates a quick guide for a Java unit and a reading guide for a 
     }
   };
   try {
-    // Java is a programming subject: a quick guide, after the unit's built-in guide.
+    // Java is a programming subject: a quick guide, after the unit's two built-in lessons.
     await create('Reading Input', '1 · Basics', 'Quick guide');
     const quick = api.lessons().find((l) => l.title === 'Reading Input');
     assert.ok(quick, 'the lesson was not loaded');
     assert.equal(quick.topic, 'Basics');
-    assert.equal(quick.order, 2);
+    assert.equal(quick.order, 3);
     assert.equal(quick.objectives.length, 2);
     assert.match(read(path.join(quick.dir, 'lesson.md')), /```java[\s\S]*\*\*Watch out:\*\*[\s\S]*<!-- readings -->/);
     // CS is a theory subject: a reading guide with "Check yourself" questions.

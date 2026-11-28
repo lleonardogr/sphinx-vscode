@@ -14,14 +14,13 @@ void main() {
         IO.println("Day " + (i + 1) + ": " + (steps[i] - steps[i - 1]) + " vs the day before");
     }
     for (int s : steps) {
-        IO.println("*".repeat(s / 1000));
+        IO.print(s / 1000 + "k ");
     }
-    int[][] seats = new int[3][4]; // 3 rows of 4, all 0
-    seats[1][2] = 1;
+    IO.println();
 }
 ```
 
-`for (int s : steps)` visits each value when you don't need the index. A 2D array is an array of rows: `seats[row][column]`.
+`for (int s : steps)` visits each value when you don't need the index. `int[] b = a;` doesn't copy: both names reach the same array.
 
 **Watch out:** the last index is `length - 1`. `steps[steps.length]` stops the program with an `ArrayIndexOutOfBoundsException`.
 

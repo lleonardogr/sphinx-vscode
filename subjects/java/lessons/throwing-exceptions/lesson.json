@@ -1,0 +1,38 @@
+{
+  "title": "Throwing and Creating Exceptions",
+  "topic": "Exceptions",
+  "order": 2,
+  "challenges": [
+    "insufficient-funds",
+    "robust-calculator"
+  ],
+  "objectives": [
+    "Throw an exception when a method gets a value it can't accept, and follow it up the call stack.",
+    "Create your own exception class, checked or unchecked."
+  ],
+  "readings": [
+    {
+      "title": "Throwing Exceptions",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/throwing/",
+      "type": "article",
+      "minutes": 9,
+      "lang": "en",
+      "lookFor": "The throws clause, the throw statement, and the Throwable hierarchy: the difference between Exception and RuntimeException."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Lançando e criando exceções",
+      "objectives": [
+        "Lançar uma exceção quando um método recebe um valor que não aceita, e acompanhá-la subindo a pilha de chamadas.",
+        "Criar a sua própria classe de exceção, verificada ou não."
+      ],
+      "readings": [
+        {
+          "lookFor": "A cláusula throws, a instrução throw, e a hierarquia de Throwable: a diferença entre Exception e RuntimeException."
+        }
+      ]
+    }
+  }
+}

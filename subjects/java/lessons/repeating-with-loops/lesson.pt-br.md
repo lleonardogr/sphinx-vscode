@@ -1,26 +1,23 @@
 ## Em resumo
 
-Um laço **for** repete um bloco um número conhecido de vezes: ele começa um contador, confere uma condição antes de cada volta e atualiza o contador depois dela. Um laço **while** repete enquanto sua condição for verdadeira, quando você não sabe de antemão quantas voltas serão.
+Um laço **for** repete um bloco um número conhecido de vezes. Ele tem três partes: um início que cria o contador, uma condição testada **antes** de cada volta, e uma atualização feita **depois** de cada volta.
 
 ```java
 void main() {
-    int start = Integer.parseInt(IO.readln());
-    for (int i = start; i > 0; i--) {
-        IO.println(i + "...");
+    int n = Integer.parseInt(IO.readln());
+    int total = 0;
+    for (int i = 1; i <= n; i++) {
+        total += i;
     }
-    IO.println("Decolar!");
-
-    double savings = 100;
-    int years = 0;
-    while (savings < 200) {
-        savings = savings * 1.1;
-        years++;
+    IO.println("1 + … + " + n + " = " + total);
+    for (int i = 10; i > 0; i -= 3) {
+        IO.print(i + " ");
     }
-    IO.println("Dobrou em " + years + " anos");
+    IO.println();
 }
 ```
 
-`do { … } while (condição);` confere a condição depois do corpo, então o corpo sempre roda pelo menos uma vez.
+Uma variável criada **antes** do laço, como `total`, guarda o valor de uma volta para a outra.
 
 **Cuidado:** `for (int i = 0; i < 5; i++)` roda 5 vezes, com `i` de 0 a 4. Com `<=` roda 6.
 

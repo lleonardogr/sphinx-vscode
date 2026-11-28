@@ -1,30 +1,25 @@
 ## Em resumo
 
-Quando algo dá errado, o Java **lança** uma exceção, e o programa para, a menos que algum código a **capture**. Coloque o código arriscado no `try`; um bloco `catch` só roda quando o tipo de exceção dele é lançado.
+Quando algo dá errado, o Java **lança** uma exceção, e o programa para, a não ser que algum código a **capture**. Ponha o código arriscado no `try`; um bloco `catch` roda só quando o tipo de exceção dele é lançado, e o programa continua depois dele.
 
 ```java
-int age(String text) {
-    int value = Integer.parseInt(text.trim());
-    if (value < 0 || value > 150) {
-        throw new IllegalArgumentException("Não é uma idade real: " + value);
-    }
-    return value;
-}
-
 void main() {
     String line = IO.readln();
     try {
-        IO.println("Ano que vem: " + (age(line) + 1));
+        int n = Integer.parseInt(line.trim());
+        IO.println("100 / " + n + " = " + 100 / n);
     } catch (NumberFormatException e) {
-        IO.println("Não é um número: " + line);
-    } catch (IllegalArgumentException e) {
-        IO.println(e.getMessage());
+        IO.println("Não é número: " + line);
+    } catch (ArithmeticException e) {
+        IO.println("Não dá para dividir por zero");
+    } finally {
+        IO.println("Pronto");                // roda de qualquer jeito
     }
 }
 ```
 
-Sua própria exceção é uma classe que estende `Exception` (quem chama tem que capturá-la ou declarar `throws`) ou `RuntimeException` (não precisa).
+A mensagem de uma exceção diz o tipo, o problema e a linha: leia antes de mudar o código.
 
-**Cuidado:** coloque o `catch` mais específico primeiro. `NumberFormatException` é um tipo de `IllegalArgumentException`, então na outra ordem o compilador recusa o código.
+**Cuidado:** um `catch` vazio esconde o problema. Diga sempre o que deu errado.
 
 <!-- readings -->

@@ -1,11 +1,16 @@
 {
-  "title": "Repeating with Loops",
+  "title": "for Loops",
   "topic": "Loops",
   "order": 1,
+  "challenges": [
+    "count-to-n",
+    "sum-1-to-n",
+    "factorial",
+    "fizzbuzz"
+  ],
   "objectives": [
-    "Repeat code a known number of times with a for loop, counting up or down.",
-    "Repeat until a condition changes with while, or at least once with do … while.",
-    "Keep a running total or count across the repetitions."
+    "Repeat code a known number of times with a for loop, counting up, down or in steps.",
+    "Keep a running total or count across the rounds."
   ],
   "readings": [
     {
@@ -13,22 +18,21 @@
       "source": "freeCodeCamp, The Java Handbook",
       "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-use-loops-in-java",
       "type": "article",
-      "minutes": 7,
+      "minutes": 6,
       "lang": "en",
-      "lookFor": "The for loop and its three parts, then while and do-while. The for-each loop comes back with Arrays. The examples read input with Scanner and print with System.out.println; in Sphinx, IO.readln() and IO.println do the same."
+      "lookFor": "The for loop: the start, the condition and the update, and how many times each one runs. while and nested loops come in the next lessons. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Repetindo com laços",
+      "title": "Laços for",
       "objectives": [
-        "Repetir código um número conhecido de vezes com um laço for, contando para cima ou para baixo.",
-        "Repetir até uma condição mudar com while, ou pelo menos uma vez com do … while.",
-        "Manter um total ou uma contagem ao longo das repetições."
+        "Repetir código um número conhecido de vezes com um laço for, contando para cima, para baixo ou de tantos em tantos.",
+        "Guardar um total ou uma contagem ao longo das voltas."
       ],
       "readings": [
         {
-          "lookFor": "O laço for e suas três partes, depois while e do-while. O for-each volta em Arrays. Os exemplos leem a entrada com Scanner e imprimem com System.out.println; no Sphinx, IO.readln() e IO.println fazem o mesmo."
+          "lookFor": "O laço for: o início, a condição e a atualização, e quantas vezes cada um roda. while e laços aninhados vêm nas próximas lições. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
         }
       ]
     }

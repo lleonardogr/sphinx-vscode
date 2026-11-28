@@ -1,6 +1,6 @@
 ## Em resumo
 
-Um **método** é um trecho de código com nome que você pode chamar quantas vezes quiser. Os **parâmetros** dele são os valores de que ele precisa; `return` devolve a resposta a quem o chamou. Um método `void` não devolve nada: ele só faz algo, como imprimir.
+Um **método** é um trecho de código com nome que você chama quantas vezes quiser. Os **parâmetros** são os valores de que ele precisa; o `return` devolve a resposta, e a chamada é substituída por ela. Um método `void` não devolve nada: só faz algo, como imprimir.
 
 ```java
 double discounted(double price, int percent) {
@@ -15,13 +15,13 @@ void main() {
     double price = Double.parseDouble(IO.readln());
     printLine(20);
     IO.println("10% de desconto: " + discounted(price, 10));
-    IO.println("25% de desconto: " + discounted(price, 25));
-    printLine(20);
+    double sale = discounted(price, 25);
+    IO.println("25% de desconto: " + sale);
 }
 ```
 
-Cada método tem suas próprias variáveis: o `price` dentro de `discounted` é uma cópia do valor com que ele foi chamado.
+Cada chamada ganha as próprias cópias dos parâmetros: mudar `price` dentro de `discounted` não mudaria o `price` de quem chamou.
 
-**Cuidado:** `discounted(price, 10);` sozinho numa linha calcula a resposta e a joga fora. Use o resultado: imprima ou guarde, como em `double sale = discounted(price, 10);`.
+**Cuidado:** `discounted(price, 10);` sozinho numa linha calcula a resposta e a joga fora. Imprima ou guarde.
 
 <!-- readings -->

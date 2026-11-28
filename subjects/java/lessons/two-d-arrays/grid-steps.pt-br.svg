@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 251" role="img" aria-label="A célula na linha 1, coluna 1 tem vizinhos uma linha acima ou abaixo e uma coluna à esquerda ou à direita; num canto alguns cairiam fora, então confira se a linha e a coluna estão dentro antes de ler">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">1</text>
+<text x="16" y="50" fill="#3b82f6" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. . .</text>
+<text x="16" y="73" fill="#f59e0b" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. X .</text>
+<text x="16" y="96" fill="#3b82f6" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. . .</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">grid[1][1]: linha 1, coluna 1</text>
+</g>
+<g transform="translate(244 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">2</text>
+<text x="16" y="50" fill="#10b981" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. N .</text>
+<text x="16" y="73" fill="#10b981" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">W X E</text>
+<text x="16" y="96" fill="#10b981" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. S .</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">Os vizinhos: uma linha acima</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">ou abaixo, uma coluna à</text>
+<text x="115.0" y="236" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">esquerda ou à direita</text>
+</g>
+<g transform="translate(488 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">3</text>
+<text x="16" y="50" fill="#f59e0b" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">X E .</text>
+<text x="16" y="73" fill="#10b981" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">S . .</text>
+<text x="16" y="96" fill="#3b82f6" font-size="16" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">. . .</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">Num canto, dois vizinhos</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">ficariam fora da grade</text>
+</g>
+<g transform="translate(732 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">4</text>
+<text x="16" y="50.0" fill="#3b82f6" font-size="11.5" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">r &gt;= 0 &amp;&amp; r &lt; rows</text>
+<text x="16" y="68.5" fill="#3b82f6" font-size="11.5" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">c &gt;= 0 &amp;&amp; c &lt; cols</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">Confira os dois antes de ler</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">grid[r][c]</text>
+</g>
+</svg>

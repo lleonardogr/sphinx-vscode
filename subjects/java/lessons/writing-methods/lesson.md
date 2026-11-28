@@ -1,6 +1,6 @@
 ## In short
 
-A **method** is a named piece of code you can call as often as you like. Its **parameters** are the values it needs; `return` sends the answer back to whoever called it. A `void` method returns nothing: it just does something, such as printing.
+A **method** is a named piece of code you can call as often as you like. Its **parameters** are the values it needs; `return` sends the answer back, and the call is replaced by it. A `void` method returns nothing: it just does something, such as printing.
 
 ```java
 double discounted(double price, int percent) {
@@ -15,13 +15,13 @@ void main() {
     double price = Double.parseDouble(IO.readln());
     printLine(20);
     IO.println("10% off: " + discounted(price, 10));
-    IO.println("25% off: " + discounted(price, 25));
-    printLine(20);
+    double sale = discounted(price, 25);
+    IO.println("25% off: " + sale);
 }
 ```
 
-Each method has its own variables: `price` inside `discounted` is a copy of the value it was called with.
+Each call gets its own copies of the parameters: changing `price` inside `discounted` wouldn't change the caller's `price`.
 
-**Watch out:** `discounted(price, 10);` alone on a line computes the answer and throws it away. Use the result: print it or store it, as in `double sale = discounted(price, 10);`.
+**Watch out:** `discounted(price, 10);` alone on a line computes the answer and throws it away. Print it or store it.
 
 <!-- readings -->

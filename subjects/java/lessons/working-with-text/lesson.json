@@ -1,46 +1,37 @@
 {
-  "title": "Working with Text",
+  "title": "Characters and Indexes",
   "topic": "Strings",
   "order": 1,
+  "challenges": [
+    "reverse-string",
+    "count-vowels",
+    "palindrome"
+  ],
   "objectives": [
     "Take a String apart with length, charAt, indexOf and substring.",
-    "Compare and change text with equals, toUpperCase and friends, knowing a String never changes in place.",
-    "Build text piece by piece with StringBuilder."
+    "Go through a String character by character, and work with char values."
   ],
   "readings": [
     {
       "title": "Strings",
-      "source": "dev.java",
+      "source": "dev.java (Oracle)",
       "url": "https://dev.java/learn/language/constructs/numbers-strings/strings/",
       "type": "article",
-      "minutes": 9,
+      "minutes": 10,
       "lang": "en",
-      "lookFor": "Concatenating Strings, Getting Characters and Substrings by Index (charAt and substring), Searching for Characters and Substrings (indexOf), and Comparing Strings (equals). You can skip format strings and number conversions."
-    },
-    {
-      "title": "String Builders",
-      "source": "dev.java",
-      "url": "https://dev.java/learn/language/constructs/numbers-strings/string-builders/",
-      "type": "article",
-      "minutes": 6,
-      "lang": "en",
-      "lookFor": "Optional, for String Compression: why StringBuilder exists, then append, insert and reverse in \"StringBuilder Operations\". You can skip length and capacity."
+      "lookFor": "Creating strings, their length, getting characters by index, and the substring and indexOf methods. Text tools and StringBuilder come in the next lesson."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Trabalhando com texto",
+      "title": "Caracteres e índices",
       "objectives": [
         "Desmontar uma String com length, charAt, indexOf e substring.",
-        "Comparar e mudar texto com equals, toUpperCase e companhia, sabendo que uma String nunca muda no lugar.",
-        "Montar texto aos pedaços com StringBuilder."
+        "Percorrer uma String caractere por caractere, e trabalhar com valores char."
       ],
       "readings": [
         {
-          "lookFor": "Concatenating Strings, Getting Characters and Substrings by Index (charAt e substring), Searching for Characters and Substrings (indexOf) e Comparing Strings (equals). Pode pular as strings de formato e as conversões de números."
-        },
-        {
-          "lookFor": "Opcional, para Compressão de string: por que o StringBuilder existe, depois append, insert e reverse em \"StringBuilder Operations\". Pode pular length e capacity."
+          "lookFor": "Criar strings, o tamanho delas, pegar caracteres pelo índice, e os métodos substring e indexOf. As ferramentas de texto e o StringBuilder vêm na próxima lição."
         }
       ]
     }

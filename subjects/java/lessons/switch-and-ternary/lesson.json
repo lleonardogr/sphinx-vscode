@@ -1,0 +1,39 @@
+{
+  "title": "switch and the Ternary Operator",
+  "topic": "Conditionals",
+  "order": 2,
+  "challenges": [
+    "day-of-week",
+    "weather-label",
+    "month-days"
+  ],
+  "objectives": [
+    "Choose by the value of one variable with a switch expression or a classic switch.",
+    "Pick between two values in one expression with the ternary operator."
+  ],
+  "readings": [
+    {
+      "title": "Branching with Switch Expressions",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/basics/switch-expression/",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "The arrow syntax, producing a value, the default clause and what happens with null."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "switch e o operador ternário",
+      "objectives": [
+        "Escolher pelo valor de uma variável com uma expressão switch ou um switch clássico.",
+        "Escolher entre dois valores numa expressão só com o operador ternário."
+      ],
+      "readings": [
+        {
+          "lookFor": "A sintaxe com seta, produzir um valor, a cláusula default e o que acontece com null."
+        }
+      ]
+    }
+  }
+}

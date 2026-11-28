@@ -1,0 +1,39 @@
+{
+  "title": "Breaking Problems into Methods",
+  "topic": "Methods",
+  "order": 2,
+  "challenges": [
+    "gcd-lcm",
+    "overloaded-area",
+    "perfect-numbers"
+  ],
+  "objectives": [
+    "Split a problem into small helper methods that call each other, such as yes/no questions (isX).",
+    "Overload a method: same name, different parameters."
+  ],
+  "readings": [
+    {
+      "title": "What is Method Overloading?",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-what-is-method-overloading",
+      "type": "article",
+      "minutes": 3,
+      "lang": "en",
+      "lookFor": "Two or more methods with the same name and different parameters, and how Java picks one from the arguments. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quebrando problemas em métodos",
+      "objectives": [
+        "Dividir um problema em métodos auxiliares pequenos que chamam uns aos outros, como perguntas de sim ou não (isX).",
+        "Sobrecarregar um método: mesmo nome, parâmetros diferentes."
+      ],
+      "readings": [
+        {
+          "lookFor": "Dois ou mais métodos com o mesmo nome e parâmetros diferentes, e como o Java escolhe um pelos argumentos. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  }
+}

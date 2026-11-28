@@ -1,46 +1,37 @@
 {
-  "title": "Handling Errors",
+  "title": "try and catch",
   "topic": "Exceptions",
   "order": 1,
+  "challenges": [
+    "safe-division",
+    "parse-numbers",
+    "ask-until-valid"
+  ],
   "objectives": [
-    "Catch an exception with try and catch, and keep the program running.",
-    "Throw an exception when a method gets a value it can't accept.",
-    "Create your own exception class."
+    "Read an exception's message, and catch it with try and catch to keep the program running.",
+    "Use several catch blocks, most specific first, and a finally block."
   ],
   "readings": [
     {
       "title": "Catching and Handling Exceptions",
-      "source": "dev.java",
+      "source": "dev.java (Oracle)",
       "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/catching-handling/",
       "type": "article",
       "minutes": 15,
       "lang": "en",
-      "lookFor": "try and catch blocks, catching more than one exception, and finally. The main example writes to a file; if it feels heavy, the page suggests jumping to the common patterns at its end. Try-with-resources is more than you need now."
-    },
-    {
-      "title": "Throwing Exceptions",
-      "source": "dev.java",
-      "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/throwing/",
-      "type": "article",
-      "minutes": 8,
-      "lang": "en",
-      "lookFor": "Optional, for Insufficient Funds: the throw statement, the throws clause, and creating your own exception class. Chained exceptions are more than you need now."
+      "lookFor": "The try block, the catch blocks and multi-catch, then the finally block. You can stop before try-with-resources."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Tratando erros",
+      "title": "try e catch",
       "objectives": [
-        "Capturar uma exceção com try e catch, e manter o programa rodando.",
-        "Lançar uma exceção quando um método recebe um valor que não pode aceitar.",
-        "Criar sua própria classe de exceção."
+        "Ler a mensagem de uma exceção, e capturá-la com try e catch para o programa continuar.",
+        "Usar vários catch, o mais específico primeiro, e um bloco finally."
       ],
       "readings": [
         {
-          "lookFor": "Blocos try e catch, capturar mais de uma exceção, e finally. O exemplo principal escreve num arquivo; se parecer pesado, a página sugere pular para os padrões comuns no fim. Try-with-resources é mais do que você precisa agora."
-        },
-        {
-          "lookFor": "Opcional, para Saldo insuficiente: o comando throw, a cláusula throws, e criar sua própria classe de exceção. Exceções encadeadas são mais do que você precisa agora."
+          "lookFor": "O bloco try, os blocos catch e o multi-catch, depois o bloco finally. Pode parar antes do try-with-resources."
         }
       ]
     }

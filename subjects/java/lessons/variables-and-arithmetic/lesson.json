@@ -1,34 +1,36 @@
 {
-  "title": "Variables and Arithmetic",
+  "title": "Variables and Output",
   "topic": "Basics",
   "order": 1,
+  "challenges": [
+    "hello-world",
+    "variables-basics"
+  ],
   "objectives": [
-    "Store values in int, double and String variables, and print them.",
-    "Predict what / and % give with whole numbers, and get decimals when you need them.",
-    "Turn a line the user typed into a number."
+    "Print text and values, joining them with +.",
+    "Store values in int, double, String, boolean and char variables, and change them."
   ],
   "readings": [
     {
-      "title": "How to Use Operators in Java",
-      "source": "freeCodeCamp, The Java Handbook",
-      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-use-operators-in-java",
+      "title": "Creating Variables and Naming Them",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/basics/variables/",
       "type": "article",
-      "minutes": 6,
+      "minutes": 5,
       "lang": "en",
-      "lookFor": "The arithmetic and assignment operators: why 8 / 5 gives 1 with two ints, and what % leaves over. The sections just before cover variables and primitive types, if you want more. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+      "lookFor": "The kinds of variables, then the naming rules and conventions: camelCase, no spaces, meaningful names."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Variáveis e aritmética",
+      "title": "Variáveis e saída",
       "objectives": [
-        "Guardar valores em variáveis int, double e String, e imprimi-los.",
-        "Prever o que / e % dão com números inteiros, e obter decimais quando precisar.",
-        "Transformar uma linha digitada pelo usuário em um número."
+        "Imprimir textos e valores, juntando-os com +.",
+        "Guardar valores em variáveis int, double, String, boolean e char, e mudá-los."
       ],
       "readings": [
         {
-          "lookFor": "Os operadores aritméticos e de atribuição: por que 8 / 5 dá 1 com dois ints, e o que o % deixa de resto. As seções logo antes falam de variáveis e tipos primitivos, se quiser mais. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+          "lookFor": "Os tipos de variáveis, depois as regras e convenções de nomes: camelCase, sem espaços, nomes que dizem algo."
         }
       ]
     }

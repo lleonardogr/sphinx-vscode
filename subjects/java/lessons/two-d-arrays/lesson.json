@@ -1,0 +1,38 @@
+{
+  "title": "2D Arrays",
+  "topic": "Arrays",
+  "order": 3,
+  "challenges": [
+    "matrix-sums",
+    "tic-tac-toe-winner"
+  ],
+  "objectives": [
+    "Create a 2D array as an array of rows, and go through it with nested loops.",
+    "Reach a cell's neighbours without going outside the grid."
+  ],
+  "readings": [
+    {
+      "title": "Creating Arrays in Your Programs",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/basics/arrays/",
+      "type": "article",
+      "minutes": 9,
+      "lang": "en",
+      "lookFor": "The section \"Creating Multidimensional Arrays\": an array of arrays, rows of different lengths, and using length for each row."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Arrays 2D",
+      "objectives": [
+        "Criar um array 2D como um array de linhas, e percorrê-lo com laços aninhados.",
+        "Alcançar os vizinhos de uma célula sem sair da grade."
+      ],
+      "readings": [
+        {
+          "lookFor": "A seção \"Creating Multidimensional Arrays\": um array de arrays, linhas de tamanhos diferentes, e o length de cada linha."
+        }
+      ]
+    }
+  }
+}
