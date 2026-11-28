@@ -1,0 +1,68 @@
+{
+  "title": "Tower of Hanoi",
+  "topic": "CsRecursion",
+  "difficulty": "Hard",
+  "order": 5,
+  "basedOn": "tower-of-hanoi",
+  "hints": [
+    "To move n disks from A to C: move n - 1 disks from A to B, move disk n from A to C, then move the n - 1 disks from B to C.",
+    "Count every printed move in a variable declared before the method."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bvoid\\s+Hanoi\\s*\\(\\s*int\\s+\\w+\\s*,\\s*char\\s+\\w+\\s*,\\s*char\\s+\\w+\\s*,\\s*char\\s+\\w+\\s*\\)",
+      "message": "Write void Hanoi(int n, char from, char to, char via)."
+    },
+    {
+      "pattern": "Hanoi\\s*\\(\\s*\\w+\\s*-\\s*1",
+      "message": "Hanoi must call itself with n - 1."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: let the recursion repeat."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Torre de Hanói",
+      "hints": [
+        "Para mover n discos de A para C: mova n - 1 discos de A para B, mova o disco n de A para C, e depois os n - 1 discos de B para C.",
+        "Conte cada movimento impresso numa variável declarada antes do método."
+      ],
+      "mustContain": [
+        "Escreva void Hanoi(int n, char from, char to, char via).",
+        "Hanoi precisa chamar a si mesmo com n - 1."
+      ],
+      "mustNotContain": [
+        "Sem laços: deixe a recursão repetir."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\n",
+      "output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 3\n"
+    },
+    {
+      "input": "1\n",
+      "output": "Move disk 1 from A to C\nTotal moves: 1\n"
+    },
+    {
+      "input": "3\n",
+      "output": "Move disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 3 from A to C\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nTotal moves: 7\n",
+      "hidden": true
+    },
+    {
+      "input": "4\n",
+      "output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 3 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 4 from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 15\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n",
+      "output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 3 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 4 from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 5 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 3 from C to A\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 4 from C to B\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 3 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 6 from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 4 from B to A\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 3 from C to A\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 5 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 3 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 4 from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 63\n",
+      "hidden": true
+    }
+  ]
+}

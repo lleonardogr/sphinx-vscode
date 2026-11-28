@@ -1,0 +1,107 @@
+{
+  "title": "Recursive Palindrome",
+  "topic": "CsRecursion",
+  "difficulty": "Medium",
+  "order": 4,
+  "basedOn": "recursive-palindrome",
+  "hints": [
+    "Base case: text.Length <= 1 is a palindrome.",
+    "text[1..^1] is the text without its first and last characters."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bbool\\s+IsPalindrome\\s*\\(\\s*string\\s+\\w+\\s*[,)]",
+      "message": "Write bool IsPalindrome(string text)."
+    },
+    {
+      "pattern": "IsPalindrome\\s*\\([^)]*(Substring|\\.\\.)|IsPalindrome\\w*\\s*\\(\\s*\\w+\\s*,",
+      "message": "IsPalindrome must call itself on the part between the ends."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: let the recursion repeat."
+    },
+    {
+      "pattern": "\\bReverse\\s*\\(",
+      "message": "Compare the ends recursively, without Reverse()."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Palíndromo recursivo",
+      "hints": [
+        "Caso base: text.Length <= 1 é palíndromo.",
+        "text[1..^1] é o texto sem o primeiro e o último caractere."
+      ],
+      "mustContain": [
+        "Escreva bool IsPalindrome(string text).",
+        "IsPalindrome precisa chamar a si mesmo na parte entre as pontas."
+      ],
+      "mustNotContain": [
+        "Sem laços: deixe a recursão repetir.",
+        "Compare as pontas de forma recursiva, sem Reverse()."
+      ],
+      "bonus": [
+        {
+          "title": "Índices, sem cópias",
+          "description": "Cada `text[1..^1]` copia o texto, então a versão com intervalos o copia de novo em cada nível. Passe dois índices, com um auxiliar `IsPalindromeBetween(text, left, right)`, e deixe o texto intacto.",
+          "hint": "Mantenha bool IsPalindrome(string text) e faça-o devolver IsPalindromeBetween(text, 0, text.Length - 1). (Funções locais não podem repetir o nome, então o auxiliar ganha um próprio.)",
+          "mustNotContain": [
+            "Sem intervalos nem Substring: mova dois índices."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "Racecar\n",
+      "output": "\"Racecar\" is a palindrome\n"
+    },
+    {
+      "input": "hello\n",
+      "output": "\"hello\" is not a palindrome\n"
+    },
+    {
+      "input": "A man, a plan, a canal: Panama!\n",
+      "output": "\"A man, a plan, a canal: Panama!\" is a palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "x\n",
+      "output": "\"x\" is a palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "Was it a car or a cat I saw?\n",
+      "output": "\"Was it a car or a cat I saw?\" is a palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "12321 and 12321\n",
+      "output": "\"12321 and 12321\" is not a palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "ab\n",
+      "output": "\"ab\" is not a palindrome\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "indexes",
+      "title": "Indexes, no copies",
+      "description": "Every `text[1..^1]` copies the text, so the range version copies it again on every level. Pass two indexes instead, with a helper `IsPalindromeBetween(text, left, right)`, and keep the text untouched.",
+      "hint": "Keep bool IsPalindrome(string text) and make it return IsPalindromeBetween(text, 0, text.Length - 1). (Local functions can't share a name, so the helper gets its own.)",
+      "mustNotContain": [
+        {
+          "pattern": "Substring|\\.\\.",
+          "message": "No ranges or Substring: move two indexes."
+        }
+      ]
+    }
+  ]
+}

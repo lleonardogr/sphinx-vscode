@@ -1,0 +1,65 @@
+{
+  "title": "Parse Numbers (FormatException)",
+  "topic": "CsExceptions",
+  "difficulty": "Medium",
+  "order": 2,
+  "basedOn": "parse-numbers",
+  "hints": [
+    "int.Parse throws a FormatException for text that isn't a number.",
+    "A number too big for an int throws an OverflowException instead: catch both.",
+    "Keep the sum in a long."
+  ],
+  "mustContain": [
+    {
+      "pattern": "catch[^{]*\\bFormatException\\b",
+      "message": "Catch the FormatException that int.Parse throws."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "TryParse|IsDigit|Regex|\\.All\\s*\\(",
+      "message": "Let int.Parse decide, and catch its exceptions."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Ler números (FormatException)",
+      "hints": [
+        "int.Parse lança uma FormatException para texto que não é número.",
+        "Um número grande demais para um int lança uma OverflowException: capture as duas.",
+        "Guarde a soma num long."
+      ],
+      "mustContain": [
+        "Capture a FormatException que o int.Parse lança."
+      ],
+      "mustNotContain": [
+        "Deixe o int.Parse decidir, e capture as exceções dele."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "12 abc 30 4.5 -7\n",
+      "output": "Skipped: abc\nSkipped: 4.5\nValid numbers: 3\nSum: 35\n"
+    },
+    {
+      "input": "hello\n",
+      "output": "Skipped: hello\nValid numbers: 0\nSum: 0\n"
+    },
+    {
+      "input": "1 2 3\n",
+      "output": "Valid numbers: 3\nSum: 6\n",
+      "hidden": true
+    },
+    {
+      "input": "+5 007 -0 1e3 99999999999\n",
+      "output": "Skipped: 1e3\nSkipped: 99999999999\nValid numbers: 3\nSum: 12\n",
+      "hidden": true
+    },
+    {
+      "input": "2147483647 1 x y z\n",
+      "output": "Skipped: x\nSkipped: y\nSkipped: z\nValid numbers: 2\nSum: 2147483648\n",
+      "hidden": true
+    }
+  ]
+}

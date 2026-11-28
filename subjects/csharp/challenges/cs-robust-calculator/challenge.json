@@ -1,0 +1,66 @@
+{
+  "title": "Robust Calculator",
+  "topic": "CsExceptions",
+  "difficulty": "Hard",
+  "order": 5,
+  "basedOn": "robust-calculator",
+  "hints": [
+    "Parse the two numbers in their own try, turning FormatException and OverflowException into a CalculatorException(\"not a number\").",
+    "checked(a + b) throws an OverflowException when the result doesn't fit; a / 0 throws a DivideByZeroException.",
+    "One catch (CalculatorException e) around each line prints Error: and the message."
+  ],
+  "mustContain": [
+    {
+      "pattern": "throw\\s+new\\s+CalculatorException\\s*\\(",
+      "message": "Throw a CalculatorException for each problem."
+    },
+    {
+      "pattern": "catch\\s*\\(\\s*CalculatorException\\s+\\w+\\s*\\)",
+      "message": "Catch the CalculatorException and print its message."
+    },
+    {
+      "pattern": "catch[^{]*\\bFormatException\\b",
+      "message": "Catch the FormatException for numbers that aren't valid."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Calculadora robusta",
+      "hints": [
+        "Converta os dois números num try só deles, transformando FormatException e OverflowException numa CalculatorException(\"not a number\").",
+        "checked(a + b) lança uma OverflowException quando o resultado não cabe; a / 0 lança uma DivideByZeroException.",
+        "Um catch (CalculatorException e) em volta de cada linha imprime Error: e a mensagem."
+      ],
+      "mustContain": [
+        "Lance uma CalculatorException para cada problema.",
+        "Capture a CalculatorException e imprima a mensagem.",
+        "Capture a FormatException para números inválidos."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n7 + 5\n10 / 0\n3 ^ 2\nabc * 2\n1 +\n",
+      "output": "7 + 5 = 12\nError: division by zero\nError: unknown operator ^\nError: not a number\nError: expected number operator number\n"
+    },
+    {
+      "input": "2\n-9 % 4\n2000000000 + 2000000000\n",
+      "output": "-9 % 4 = -1\nError: overflow\n"
+    },
+    {
+      "input": "4\n2147483647 - -1\n-2147483648 - 1\n65536 * 32768\n46340 * 46340\n",
+      "output": "Error: overflow\nError: overflow\nError: overflow\n46340 * 46340 = 2147395600\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n9 % 0\n0 / 5\n1 + 2 + 3\n4 x 4\n12 / 5\n",
+      "output": "Error: division by zero\n0 / 5 = 0\nError: expected number operator number\nError: unknown operator x\n12 / 5 = 2\n",
+      "hidden": true
+    },
+    {
+      "input": "3\n  8   *   -3  \n2.5 + 1\n99999999999 - 1\n",
+      "output": "8 * -3 = -24\nError: not a number\nError: not a number\n",
+      "hidden": true
+    }
+  ]
+}
