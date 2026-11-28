@@ -14,7 +14,7 @@ export interface HintContext {
   /** e.g. "pt-br", "en". */
   responseLanguage: string;
   /** The exercise's programming language (Java by default). */
-  language?: 'java' | 'c';
+  language?: 'java' | 'c' | 'csharp';
   /** Optional bonus goals, and which the student has earned (from the last Submit, when there was one). */
   bonus?: { title: string; description: string; achieved: boolean; reason?: string }[];
 }
@@ -65,10 +65,13 @@ export function summarizeOutcome(outcome: RunOutcome | undefined): string {
 
 export function buildHintPrompt(ctx: HintContext): { system: string; user: string } {
   const c = ctx.language === 'c';
+  const name = c ? 'C' : ctx.language === 'csharp' ? 'C#' : 'Java';
   const styles = c
     ? '- The program is C (C17), compiled with warnings and, when available, memory checks. A compiler warning or a memory error (an index past the end, freed memory, a NULL pointer) is often the real bug: explain it first.'
-    : '- Modern Java (void main(), IO.println) and classic Java (public class Main, System.out.println) are both valid. Never ask the student to switch styles.';
-  const system = `You are a patient programming tutor helping a beginner solve a coding exercise in ${c ? 'C' : 'Java'}. Your goal is that the student learns to solve it themselves.
+    : ctx.language === 'csharp'
+      ? '- The program is a single C# file with top-level statements (no class Program or Main needed), built with .NET 10 or newer. Console.ReadLine and Console.WriteLine do input and output.'
+      : '- Modern Java (void main(), IO.println) and classic Java (public class Main, System.out.println) are both valid. Never ask the student to switch styles.';
+  const system = `You are a patient programming tutor helping a beginner solve a coding exercise in ${name}. Your goal is that the student learns to solve it themselves.
 
 Rules:
 - Never write the solution or complete methods for the student. You may show at most two short lines of code to illustrate one concept, using names that differ from the exercise.

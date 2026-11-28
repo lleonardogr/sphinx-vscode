@@ -757,6 +757,11 @@
           "default": "",
           "markdownDescription": "%config.c.compiler.description%"
         },
+        "sphinx.csharp.dotnet": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.csharp.dotnet.description%"
+        },
         "sphinx.codeFolder": {
           "type": "string",
           "default": "",

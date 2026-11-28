@@ -9,7 +9,7 @@ import { normalizeOutput } from './runner';
 import { findUnit } from './subjects';
 
 /** The language of a quiz's code snippets. */
-export type SnippetLanguage = 'java' | 'c';
+export type SnippetLanguage = 'java' | 'c' | 'csharp';
 
 export type QuizQuestion =
   | { type: 'choice'; prompt: string; code?: string; options: string[]; answer: number[]; multiple: boolean; explanation: string; points: number }
@@ -127,7 +127,7 @@ function parseQuestion(raw: Record<string, unknown>, i: number, snippetLanguage:
         if (typeof raw.answer !== 'string') fail(i, 'an "output" question needs "answer": the exact output');
         answer = raw.answer;
       }
-      const lang = raw.language === 'c' || raw.language === 'java' ? raw.language : snippetLanguage;
+      const lang = raw.language === 'c' || raw.language === 'java' || raw.language === 'csharp' ? raw.language : snippetLanguage;
       return { type: 'output', prompt: prompt || tr('What does this code print?', 'O que este código imprime?'), code, answer, options, explanation, points, language: lang };
     }
     case 'number': {
@@ -187,7 +187,7 @@ export function loadQuiz(dir: string, lang: Lang = language()): QuizDefinition {
   const t: QuizTranslation = (lang !== 'en' && meta.translations?.[lang]) || {};
   // Snippets are in the quiz's "language", or else in the language of its unit's subject (C for C Programming).
   const snippetLanguage: SnippetLanguage =
-    meta.language === 'c' || meta.language === 'java' ? meta.language : typeof meta.topic === 'string' && findUnit(meta.topic)?.subject.language === 'c' ? 'c' : 'java';
+    meta.language === 'c' || meta.language === 'java' || meta.language === 'csharp' ? meta.language : (typeof meta.topic === 'string' && findUnit(meta.topic)?.subject.language) || 'java';
   return {
     id: meta.id ?? path.basename(dir),
     title: (typeof t.title === 'string' && t.title.trim()) || meta.title,
@@ -317,6 +317,9 @@ export function parseAnswers(text: string | undefined): QuizAnswer[] {
 
 /** True when the snippet is already a whole program (otherwise it is wrapped in main). */
 export function isWholeProgram(code: string, lang: SnippetLanguage = 'java'): boolean {
+  if (lang === 'csharp') {
+    return true; // top-level statements: any C# snippet already is a program
+  }
   if (lang === 'c') {
     return /\bmain\s*\(/.test(code);
   }
@@ -329,6 +332,9 @@ export const C_HEADERS = '#include <stdio.h>\n#include <stdlib.h>\n#include <str
 /** Turns a snippet into a program the runner can compile, so its real output can be checked. */
 export function quizProgram(code: string, lang: SnippetLanguage = 'java'): string {
   const body = code.endsWith('\n') ? code : `${code}\n`;
+  if (lang === 'csharp') {
+    return body;
+  }
   if (lang === 'c') {
     if (isWholeProgram(code, 'c')) {
       return C_HEADERS + body;

@@ -310,6 +310,25 @@ With a compiler that can't add memory checks, such as MinGW gcc or a clang for M
 
 **Rules** (`mustContain`, `mustNotContain`) work on C code too, for example to forbid `strlen` in a challenge about counting characters.
 
+## C# challenges
+
+A challenge can also be written in **C#**: put a `Starter.cs` and a `Solution.cs` in its folder (or set `"language": "csharp"` in `challenge.json`). Students write `Main.cs`, a single C# file with **top-level statements**: no `class Program` or `Main` method, just the code, reading input with `Console.ReadLine()` and printing with `Console.WriteLine`. Everything else is the same as in Java: `challenge.json`, `description.md`, tests, hints, rules and bonus goals (`Solution.bonus.<id>.cs`).
+
+```
+double-it/
+├── challenge.json
+├── description.md
+├── Starter.cs         ← the student's Main.cs starts from this
+├── Starter.pt-br.cs   ← optional: the starter with Portuguese comments
+└── Solution.cs        ← your reference solution, never shipped to students
+```
+
+**How it's built.** Sphinx needs the **.NET SDK 10 or newer** (not only the runtime), which runs a single `.cs` file without a project. It builds `Main.cs` once, then runs the build for each test, so a challenge with many tests stays fast. Programs run with an invariant culture, so `Console.WriteLine(2.5)` prints `2.5` and `double.Parse("2.5")` reads 2.5 on every computer, whatever its language. Warnings about possibly null references are off, since `string s = Console.ReadLine();` is how beginners start; other warnings, such as an unused variable, are shown with the results. An unhandled exception is explained with its line: *The program stopped with FormatException: … (line 3)*.
+
+**Which dotnet.** The `sphinx.csharp.dotnet` setting, if set; then `dotnet` on the PATH; then the usual install folders. Without an SDK, the results link to the download page.
+
+Notebook lessons can have **C# cells** (`"languageId": "csharp"`, or `"language_info": {"name": "csharp"}` for the whole notebook). Statements run as they are; `// shared` cells are added **after** the cell's statements, since C# types must follow them. Quiz snippets in C# (`"language": "csharp"`) also run as they are.
+
 **More reference solutions.** Every `Solution*.c` is checked against every test, so a second solution written differently, such as `Solution.alt.c`, catches mistakes in the expected outputs. Reference solutions must compile **without warnings**: the validator reports any, since students would see them. Mark a deliberate `switch` fall-through with a `// fall through` comment, which GCC accepts.
 
 **Quizzes:** a quiz in a C unit runs its "what does this code print?" questions as C (see [Quizzes](quizzes.md)). The two Java starter styles don't apply: C has one starter.

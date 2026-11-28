@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- **C# challenges**, the first step toward a C# Programming subject. A challenge with `Starter.cs` and `Solution.cs` is solved in `Main.cs`, a single C# file with top-level statements, built with the .NET SDK 10 or newer. Sphinx builds it once and runs the build for each test (about half a second to build, a twentieth of a second per test). Output uses a decimal point on every computer, compiler messages follow Sphinx's language, warnings about possibly null references are off for beginners, and an unhandled exception is explained with its line. Notebook cells, quiz snippets, the validator, `sphinx validate` and AI hints know C# too. The new setting `sphinx.csharp.dotnet` points to a `dotnet` outside the usual places.
+
 ### Changed
 
 - **Faster validation.** The validator runs up to 4 compilers and programs at the same time, one per CPU core, across challenges, quizzes and notebook cells, keeping the report in order. `--jobs=N` sets the number, and `--shard=K/N` checks one of N parts, in `sphinx validate` and the validation script. CI splits the content between two machines per system. In this repository, pull requests validate only the subjects and challenge folders they change, every push to `main` still validates everything, and the release waits for that run instead of validating again.

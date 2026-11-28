@@ -5,7 +5,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { Challenge, codeFileName, loadChallenges } from './challenges';
+import { Challenge, CodeLanguage, codeFileName, loadChallenges } from './challenges';
 import { RunOutcome, RunRequest, checkRules, javacMajorVersion, normalizeOutput, runChallengeCode } from './runner';
 import { findExamDirs, loadExams } from './exams';
 import { lessonNotebooks, notebookProblems } from './notebookCells';
@@ -49,12 +49,19 @@ export interface ValidateOptions {
   strict?: boolean;
   /** Also warn about missing translations in these languages (e.g. ["pt-br"]). */
   languages?: string[];
+  /** For C#: the dotnet command (the sphinx.csharp.dotnet setting); found automatically when empty. */
+  dotnet?: string;
   /** Called after each challenge, e.g. to print progress (in the original order). */
   onChallenge?: (report: ChallengeReport) => void;
   /** How many compilers and programs run at the same time (default: one per CPU core, up to 4). */
   jobs?: number;
   /** Check only part of the items, to split the work between machines: shard 1 of 2, 2 of 2… */
   shard?: { index: number; count: number };
+}
+
+/** The file extension of a language's sources: java, c or cs. */
+function sourceExtension(language: CodeLanguage): string {
+  return language === 'csharp' ? 'cs' : language;
 }
 
 /** A gate that lets at most `n` calls run at once; the others wait their turn. */
@@ -175,12 +182,12 @@ async function validateOne(c: Challenge, javacVersion: number | undefined, opts:
     return { id: c.id, dir: c.dir, ok: false, tests: c.tests.length, solutions: 0, problems, warnings: contentWarnings(c) };
   }
   const files = fs.readdirSync(c.dir).sort();
-  // C files always run (a missing compiler is reported); modern Java needs JDK 25.
-  const runnable = (f: string) => f.endsWith('.c') || f.includes('.classic.') || (javacVersion ?? 0) >= 25;
+  // C and C# files always run (a missing compiler or SDK is reported); modern Java needs JDK 25.
+  const runnable = (f: string) => f.endsWith('.c') || f.endsWith('.cs') || f.includes('.classic.') || (javacVersion ?? 0) >= 25;
   const codeName = codeFileName(c.language);
-  const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs };
+  const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs, dotnet: opts.dotnet };
 
-  for (const starterFile of files.filter((f) => /^Starter.*\.(java|c)$/.test(f))) {
+  for (const starterFile of files.filter((f) => /^Starter.*\.(java|cs|c)$/.test(f))) {
     if (!runnable(starterFile)) {
       continue;
     }
@@ -190,11 +197,12 @@ async function validateOne(c: Challenge, javacVersion: number | undefined, opts:
     }
   }
 
-  // Solution.java (Solution.c) first: with `generate`, the first runnable solution produces the expected
-  // outputs and the others are then checked against them.
-  const main = c.language === 'c' ? 'Solution.c' : 'Solution.java';
+  // Solution.java (Solution.c, Solution.cs) first: with `generate`, the first runnable solution produces the
+  // expected outputs and the others are then checked against them.
+  const ext = sourceExtension(c.language);
+  const main = `Solution.${ext}`;
   const solutions = files
-    .filter((f) => (c.language === 'c' ? /^Solution.*\.c$/ : /^Solution.*\.java$/).test(f) && !f.startsWith('Solution.bonus.'))
+    .filter((f) => new RegExp(`^Solution.*\\.${ext}$`).test(f) && !f.startsWith('Solution.bonus.'))
     .sort((a, b) => Number(b === main) - Number(a === main));
   if (solutions.length === 0) {
     problems.push(`No ${main}: add a reference solution so the tests can be checked.`);
@@ -279,7 +287,7 @@ async function bonusProblems(
     if (!goal.mustContain.length && !goal.mustNotContain.length && !goal.tests.length) {
       problems.push(`${where}: needs rules or tests, or there is nothing to check`);
     }
-    const ext = c.language === 'c' ? 'c' : 'java';
+    const ext = sourceExtension(c.language);
     const candidates = files.filter((f) => f === `Solution.bonus.${goal.id}.${ext}` || f === `Solution.bonus.${goal.id}.classic.${ext}`);
     if (!candidates.length) {
       problems.push(`${where}: no Solution.bonus.${goal.id}.${ext}, the reference solution that earns it`);
@@ -354,8 +362,8 @@ async function validateQuiz(dir: string, javacVersion: number | undefined, opts:
     }
     counters.checked++;
     ran++;
-    const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs };
-    const outcome = await runAs(quizProgram(q.code, q.language), { tests: [{ input: '', output: q.answer }], ...tools }, q.language === 'c' ? 'main.c' : 'Main.java');
+    const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs, dotnet: opts.dotnet };
+    const outcome = await runAs(quizProgram(q.code, q.language), { tests: [{ input: '', output: q.answer }], ...tools }, codeFileName(q.language));
     if (outcome.kind !== 'tests') {
       problems.push(`question ${i + 1}: the code ${describe(outcome)}`);
       continue;
@@ -527,7 +535,7 @@ async function validateRoots(roots: string[], opts: ValidateOptions): Promise<Va
   }
   // Notebook lessons: their cells must run, and their challenge cells must name a Java challenge.
   const known = new Map([...challenges, ...references].map((c) => [c.id, c.language]));
-  const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs };
+  const tools = { javaHome: opts.javaHome, cCompiler: opts.cCompiler, cPortableDirs: opts.cPortableDirs, dotnet: opts.dotnet };
   for (const dir of findLessonDirs(roots)) {
     tasks.push(async () => {
       const report = validateLesson(dir);

@@ -213,6 +213,7 @@ The file is always `Main.java`. In classic Java, the public class must be named 
 | `sphinx.terminalCommand` | `true` | Adds the `sphinx` command to VS Code's integrated terminals. |
 | `sphinx.notebookLessons` | `true` | Opens lessons that come with a notebook (every built-in unit's guide) as the notebook. Java cells need JDK 25 or newer; with an older JDK, turn this off. Turn off to open them as reading pages. |
 | `sphinx.c.compiler` | (empty) | The C compiler for C challenges, or the folder of a portable one. Empty: `cc`, `clang` or `gcc` on the PATH. |
+| `sphinx.csharp.dotnet` | (empty) | The `dotnet` command for C# challenges (.NET SDK 10 or newer). Empty: `dotnet` on the PATH, then the usual install folders. |
 | `sphinx.codeFolder` | (empty) | Where solutions are saved. |
 | `sphinx.extraChallengePaths` | `[]` | Extra challenge folders provided by your teacher. |
 | `sphinx.lockPrerequisites` | `off` | Lock challenges, tests and quizzes until the units they need are practised: `half` or `all` of each unit's challenges solved. A subject's `subject.json` can turn it on too; the stricter applies. Lessons, exams and the teacher view are never locked. |
