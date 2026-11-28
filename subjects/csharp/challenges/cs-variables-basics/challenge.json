@@ -1,0 +1,56 @@
+{
+  "title": "Greeting with Variables",
+  "topic": "CsBasics",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "variables-basics",
+  "hints": [
+    "int.Parse(Console.ReadLine()) reads the next line and turns it into an int.",
+    "Use $\"…\" to put variables in text: $\"Hello, {name}!\"",
+    "Do the math inside the braces: {age + 1}."
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Saudação com variáveis",
+      "hints": [
+        "int.Parse(Console.ReadLine()) lê a próxima linha e a transforma num int.",
+        "Use $\"…\" para pôr variáveis no texto: $\"Hello, {name}!\"",
+        "Faça a conta dentro das chaves: {age + 1}."
+      ],
+      "mustContain": [
+        "Guarde a idade em uma variável int."
+      ]
+    }
+  },
+  "mustContain": [
+    {
+      "pattern": "\\bint\\s+\\w+\\s*=",
+      "message": "Store the age in an int variable."
+    }
+  ],
+  "tests": [
+    {
+      "input": "Ada\n36\n",
+      "output": "Hello, Ada!\nNext year you will be 37 years old.\n"
+    },
+    {
+      "input": "Linus\n20\n",
+      "output": "Hello, Linus!\nNext year you will be 21 years old.\n"
+    },
+    {
+      "input": "Grace\n0\n",
+      "output": "Hello, Grace!\nNext year you will be 1 years old.\n",
+      "hidden": true
+    },
+    {
+      "input": "Alan\n99\n",
+      "output": "Hello, Alan!\nNext year you will be 100 years old.\n",
+      "hidden": true
+    },
+    {
+      "input": "Mia\n17\n",
+      "output": "Hello, Mia!\nNext year you will be 18 years old.\n",
+      "hidden": true
+    }
+  ]
+}

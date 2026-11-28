@@ -157,6 +157,14 @@ export async function compileCSharp(file: string, sdk: DotnetSdk | undefined): P
     if (build.spawnError) {
       return { ok: false, kind: 'toolMissing', message: dotnetMissing() };
     }
+    // A file with no statements has no entry point: say so plainly instead of "no suitable static Main method".
+    if (!errors.length && /\bCS5001\b/.test(raw)) {
+      const message = tr(
+        'CS5001: the program has no statements to run yet. Write at least one line of code, such as Console.WriteLine("Hi");',
+        'CS5001: o programa ainda não tem nenhuma instrução para rodar. Escreva pelo menos uma linha de código, como Console.WriteLine("Oi");',
+      );
+      return { ok: false, kind: 'compileError', errors: [{ line: 1, column: 1, message }], raw: `${name}(1,1): ${message}` };
+    }
     return { ok: false, kind: 'compileError', errors, raw: errors.length ? errors.map((e) => `${name}(${e.line},${e.column}): ${e.message}`).join('\n') : raw };
   }
   return { ok: true, outDir, dll: path.join(outDir, `${path.parse(name).name}.dll`), warnings };

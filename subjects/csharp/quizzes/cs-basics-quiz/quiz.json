@@ -1,0 +1,150 @@
+{
+  "title": "C# Basics Quiz",
+  "topic": "CsBasics",
+  "description": "Types, operators and strings. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which type is the best choice to store a price like `19.99`?",
+      "options": [
+        "int",
+        "double",
+        "char",
+        "bool"
+      ],
+      "answer": 1,
+      "explanation": "`double` stores numbers with decimals. `int` only stores whole numbers."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "An `int` variable can hold a value such as `2.5`.",
+      "answer": false,
+      "explanation": "`int` holds whole numbers only. Use `double` for decimals."
+    },
+    {
+      "type": "output",
+      "code": "int a = 7;\nint b = 2;\nConsole.WriteLine(a / b);",
+      "answer": "3",
+      "explanation": "Dividing two `int`s drops the decimals: `7 / 2` is `3`. Write `7.0 / 2` or `(double)a / b` to get `3.5`."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(7 % 3);",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "2.33"
+      ],
+      "answer": 1,
+      "explanation": "`%` gives the remainder of a division: 7 = 2 × 3 + **1**."
+    },
+    {
+      "type": "short",
+      "prompt": "Which keyword declares a value that can never change, such as `___ int Max = 10;`?",
+      "answer": [
+        "const"
+      ],
+      "explanation": "`const int Max = 10;` is fixed when the program is compiled and can't be reassigned."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which of these are **number** types?",
+      "options": [
+        "int",
+        "string",
+        "double",
+        "bool",
+        "long"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "`int` and `long` hold whole numbers (`long` holds bigger ones) and `double` holds decimals. `string` is text and `bool` is true or false."
+    },
+    {
+      "type": "output",
+      "code": "string s = \"code\";\nConsole.WriteLine(s.Length + s.ToUpper());",
+      "answer": "4CODE",
+      "explanation": "`s.Length` is `4` (a property, with no parentheses), and `+` with a string joins them: `\"4\" + \"CODE\"`."
+    },
+    {
+      "type": "output",
+      "code": "string a = \"hi\";\nstring b = \"hi\";\nConsole.WriteLine(a == b);",
+      "answer": "True",
+      "explanation": "In C#, `==` between two strings compares their text, so it is `True` (unlike Java, where `==` compares objects). A `bool` prints as `True` or `False`, with a capital letter."
+    },
+    {
+      "type": "short",
+      "prompt": "What is the value of `10 + 2 * 3`?",
+      "answer": [
+        "16"
+      ],
+      "explanation": "Multiplication happens before addition: `2 * 3 = 6`, then `10 + 6 = 16`."
+    },
+    {
+      "type": "output",
+      "code": "double price = 2.5;\nConsole.WriteLine($\"Total: {price * 3:F2}\");",
+      "answer": "Total: 7.50",
+      "explanation": "`$\"…\"` puts values inside the text, and `:F2` shows two decimals: `7.5` becomes `7.50`."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de fundamentos do C#",
+      "description": "Tipos, operadores e strings. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "prompt": "Qual é o melhor tipo para guardar um preço como `19.99`?",
+          "options": [
+            "int",
+            "double",
+            "char",
+            "bool"
+          ],
+          "explanation": "`double` guarda números com casas decimais. `int` só guarda números inteiros."
+        },
+        {
+          "prompt": "Uma variável `int` consegue guardar um valor como `2.5`.",
+          "explanation": "`int` só guarda números inteiros. Use `double` para decimais."
+        },
+        {
+          "explanation": "Dividir dois `int` descarta os decimais: `7 / 2` é `3`. Escreva `7.0 / 2` ou `(double)a / b` para ter `3.5`."
+        },
+        {
+          "explanation": "`%` dá o resto de uma divisão: 7 = 2 × 3 + **1**."
+        },
+        {
+          "prompt": "Qual palavra-chave declara um valor que nunca muda, como `___ int Max = 10;`?",
+          "explanation": "`const int Max = 10;` fica fixo quando o programa é compilado e não pode receber outro valor."
+        },
+        {
+          "prompt": "Quais destes são tipos **numéricos**?",
+          "options": [
+            "int",
+            "string",
+            "double",
+            "bool",
+            "long"
+          ],
+          "explanation": "`int` e `long` guardam números inteiros (`long` guarda maiores) e `double` guarda decimais. `string` é texto e `bool` é verdadeiro ou falso."
+        },
+        {
+          "explanation": "`s.Length` é `4` (uma propriedade, sem parênteses), e `+` com uma string junta os dois: `\"4\" + \"CODE\"`."
+        },
+        {
+          "explanation": "Em C#, `==` entre duas strings compara o texto, então dá `True` (ao contrário do Java, em que `==` compara objetos). Um `bool` é impresso como `True` ou `False`, com letra maiúscula."
+        },
+        {
+          "prompt": "Qual é o valor de `10 + 2 * 3`?",
+          "explanation": "A multiplicação vem antes da soma: `2 * 3 = 6`, depois `10 + 6 = 16`."
+        },
+        {
+          "explanation": "`$\"…\"` põe valores dentro do texto, e `:F2` mostra duas casas decimais: `7.5` vira `7.50`."
+        }
+      ]
+    }
+  }
+}

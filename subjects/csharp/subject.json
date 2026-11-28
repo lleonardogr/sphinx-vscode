@@ -1,0 +1,18 @@
+{
+  "id": "csharp",
+  "title": "Introduction to Programming (C#)",
+  "kind": "programming",
+  "language": "csharp",
+  "order": 1.5,
+  "group": "Introduction to Programming",
+  "units": [
+    { "key": "CsBasics", "title": "Basics", "icon": "symbol-variable" }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Introdução à programação (C#)",
+      "group": "Introdução à programação",
+      "units": { "CsBasics": "Fundamentos" }
+    }
+  }
+}

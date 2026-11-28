@@ -11,6 +11,7 @@ import { extractZip, findImportables, findSolutions } from '../../importCore';
 import { validateChallenges } from '../../validator';
 import { findSubject } from '../../subjects';
 import { findCCompiler } from '../../cRunner';
+import { MIN_DOTNET_MAJOR, findDotnet } from '../../csRunner';
 import { writeChallengeTemplate } from '../../authoring';
 import { dialogs, test, waitFor } from './harness';
 
@@ -53,9 +54,9 @@ test('Java 25+ is available to the extension', async () => {
 
 test('loads the built-in challenges, quizzes, lessons and exams', () => {
   assert.equal(api.challenges().filter((c) => !c.dir.includes(`${path.sep}subjects${path.sep}`)).length, 101);
-  assert.equal(api.challenges().length, 199);
-  assert.equal(api.quizzes().length, 33);
-  assert.equal(api.lessons().length, 50);
+  assert.equal(api.challenges().length, 206);
+  assert.equal(api.quizzes().length, 34);
+  assert.equal(api.lessons().length, 52);
   assert.deepEqual(api.exams().map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam', 'cs-exam-1', 'cs-final-exam', 'exam-1', 'exam-2', 'final-exam', 'sample-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'c').map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'cs').map((e) => e.id).sort(), ['cs-exam-1', 'cs-final-exam']);
@@ -289,7 +290,7 @@ test('CS Fundamentals: switch subject, lessons first, prerequisites shown, then 
     // Prerequisites: in the description, and with progress in the tooltip.
     const b2d = api.tree.getTreeItem(items[1] as never);
     assert.equal(b2d.description, 'Easy · needs Loops');
-    assert.match((b2d.tooltip as vscode.MarkdownString).value, /Needs:\n- Java Programming · Loops \(\d+\/12 solved\)/);
+    assert.match((b2d.tooltip as vscode.MarkdownString).value, /Needs:\n- Introduction to Programming \(Java\) · Loops \(\d+\/12 solved\)/);
   } finally {
     await vscode.commands.executeCommand('sphinx.switchSubject', 'java');
   }
@@ -378,7 +379,7 @@ test('the teacher view lists the teacher\'s exams, own content and tools, edits 
   const label = (n: unknown) => String(t.getTreeItem(n as never).label);
   const [exams, content, subjects, tools] = t.getChildren();
   assert.deepEqual([exams, content, subjects, tools].map(label), ['My Exams', 'My Challenges, Quizzes & Lessons', 'Subjects & Units', 'Tools']);
-  assert.deepEqual(t.getChildren(subjects).map(label), ['Java Programming', 'CS Fundamentals', 'C Programming', 'Data Structures & Algorithms']);
+  assert.deepEqual(t.getChildren(subjects).map(label), ['Introduction to Programming (Java)', 'Introduction to Programming (C#)', 'CS Fundamentals', 'C Programming', 'Data Structures & Algorithms']);
   assert.deepEqual(t.getChildren(exams).map(label).sort(), ['C Exam 1: Foundations', 'C Final Exam', 'CS Exam 1: Data Representation', 'CS Final Exam', 'Class Exam', 'Exam 1: Basics to Strings', 'Exam 2: Building Blocks', 'Final Exam', 'Sample Exam: Java Basics']);
   const exam = (title: string) => t.getChildren(exams).find((n) => label(n) === title)!;
   assert.match(String(t.getTreeItem(exam('Exam 1: Basics to Strings') as never).description), /^Built-in · 4 questions · 100 pts · \d+ min$/);
@@ -611,7 +612,7 @@ test("a teacher creates a subject, adds units to it and to Java, and fills a new
     assert.deepEqual(findSubject('chemistry')!.units.map((u) => u.key), ['AtomsAndMolecules', 'Bonds']);
 
     // A unit added to Java goes in my-challenges/java and comes after the 11 built-in units.
-    answers({ '(1/2)': 'Java Programming', 'added units go': 'my-challenges' }, { '(2/2)': 'Files' });
+    answers({ '(1/2)': 'Introduction to Programming (Java)', 'added units go': 'my-challenges' }, { '(2/2)': 'Files' });
     await vscode.commands.executeCommand('sphinx.createUnit');
     const java = findSubject('java')!;
     assert.equal(java.units.length, 12);
@@ -699,7 +700,7 @@ test('with prerequisite locks on, a student must practise the units an item need
     // Binary to Decimal needs Java's Loops unit, which the test student has barely started.
     assert.equal((b2d().iconPath as vscode.ThemeIcon).id, 'lock');
     assert.match(String(b2d().description), /locked$/);
-    assert.match((b2d().tooltip as vscode.MarkdownString).value, /🔒 Opens once you have practised:\n- Java Programming · Loops: solve 6 of 12/);
+    assert.match((b2d().tooltip as vscode.MarkdownString).value, /🔒 Opens once you have practised:\n- Introduction to Programming \(Java\) · Loops: solve 6 of 12/);
 
     // Opening it explains why, and offers the next Loops challenge, which opens in Java.
     const b2dCode = api.codePath(challenge('binary-to-decimal'));
@@ -786,6 +787,23 @@ test('a new challenge in a C unit gets C templates that validate, and one in a J
         assert.deepEqual(c.problems, [], c.id);
       }
       assert.equal(JSON.parse(read(path.join(folder, 'add-c', 'challenge.json'))).tests[0].output, '7\n');
+    }
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('a new challenge in a C# unit gets C# templates that validate', async () => {
+  assert.equal(findSubject('csharp')?.language, 'csharp');
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-template-'));
+  try {
+    writeChallengeTemplate(path.join(folder, 'add-cs'), 'Add in C#', 'CsBasics', 'Easy', 1);
+    assert.deepEqual(fs.readdirSync(path.join(folder, 'add-cs')).sort(), ['Solution.cs', 'Starter.cs', 'challenge.json', 'description.md']);
+    assert.match(read(path.join(folder, 'add-cs', 'description.md')), /Console\.ReadLine\(\)/);
+    if (((await findDotnet())?.major ?? 0) >= MIN_DOTNET_MAJOR) {
+      const report = await validateChallenges([folder], { generate: true });
+      assert.deepEqual(report.challenges[0].problems, []);
+      assert.equal(JSON.parse(read(path.join(folder, 'add-cs', 'challenge.json'))).tests[0].output, '7\n');
     }
   } finally {
     fs.rmSync(folder, { recursive: true, force: true });

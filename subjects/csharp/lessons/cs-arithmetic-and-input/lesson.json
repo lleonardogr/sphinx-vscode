@@ -1,0 +1,41 @@
+{
+  "title": "Arithmetic and Input",
+  "topic": "CsBasics",
+  "order": 2,
+  "challenges": [
+    "cs-arithmetic-operators",
+    "cs-rectangle-area",
+    "cs-temperature-converter",
+    "cs-time-converter",
+    "cs-split-the-bill"
+  ],
+  "objectives": [
+    "Predict what + - * / and % give with whole numbers, and get decimals when you need them.",
+    "Turn a line the user typed into a number, and round or format the result."
+  ],
+  "readings": [
+    {
+      "title": "Work with Numbers: Introductory tutorial",
+      "source": "Microsoft Learn (A tour of C#)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/numbers-in-csharp",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "Integer math, the order of operations, then \"Work with the double type\". You can skip the decimal type for now. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Aritmética e entrada",
+      "objectives": [
+        "Prever o que + - * / e % dão com números inteiros, e conseguir as casas decimais quando precisar.",
+        "Transformar uma linha digitada em número, e arredondar ou formatar o resultado."
+      ],
+      "readings": [
+        {
+          "lookFor": "Matemática com inteiros, a ordem das operações, depois \"Trabalhar com o tipo double\". Pode pular o tipo decimal por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

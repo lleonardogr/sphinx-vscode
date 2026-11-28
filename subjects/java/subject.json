@@ -1,8 +1,9 @@
 {
   "id": "java",
-  "title": "Java Programming",
+  "title": "Introduction to Programming (Java)",
   "kind": "programming",
   "order": 1,
+  "group": "Introduction to Programming",
   "units": [
     { "key": "Basics", "title": "Basics", "icon": "symbol-variable", "aliases": ["Variables"] },
     { "key": "Conditionals", "title": "Conditionals", "icon": "git-compare" },
@@ -18,7 +19,8 @@
   ],
   "translations": {
     "pt-br": {
-      "title": "Programação em Java",
+      "title": "Introdução à programação (Java)",
+      "group": "Introdução à programação",
       "units": {
         "Basics": "Fundamentos",
         "Conditionals": "Condicionais",

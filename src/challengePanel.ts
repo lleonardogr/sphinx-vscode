@@ -299,7 +299,7 @@ export class ChallengePanel {
   }
 }
 
-/** "Needs: Java Programming · Loops · 4/12" badges under the title; green when the unit is done. */
+/** "Needs: Introduction to Programming (Java) · Loops · 4/12" badges under the title; green when the unit is done. */
 export function requirementsHtml(reqs: Requirement[]): string {
   if (!reqs.length) {
     return '';

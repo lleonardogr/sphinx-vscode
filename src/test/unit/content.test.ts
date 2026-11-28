@@ -38,6 +38,19 @@ describe('built-in content', () => {
     assert.equal(java.length, 101);
   });
 
+  it('keeps each C# challenge on the tests of the Java challenge it comes from', () => {
+    // The C# path reuses Java's problems ("basedOn"): only the code changes, so the tests must not drift.
+    const csharp = challenges.filter((c) => subjectOf(c) === 'csharp');
+    assert.ok(csharp.length >= 7);
+    for (const c of csharp) {
+      const basedOn = JSON.parse(fs.readFileSync(path.join(c.dir, 'challenge.json'), 'utf8')).basedOn as string;
+      const original = java.find((j) => j.id === basedOn);
+      assert.ok(original, `${c.id}: basedOn "${basedOn}" is not a Java challenge`);
+      const tests = (x: typeof c) => x.tests.map((t) => ({ input: t.input, output: t.output, hidden: !!t.hidden }));
+      assert.deepEqual(tests(c), tests(original), `${c.id} has different tests from ${basedOn}`);
+    }
+  });
+
   it('uses unique ids', () => {
     const ids = challenges.map((c) => c.id);
     assert.equal(new Set(ids).size, ids.length);

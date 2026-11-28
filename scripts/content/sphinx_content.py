@@ -400,6 +400,19 @@ def java_exercise(title, title_pt, task, task_pt, signature, default, todo, todo
                        starter('pt', todo_pt), program('pt', body))
 
 
+def csharp_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt, body, checks, before=''):
+    """nb_exercise() for a C# method, like java_exercise(): checks are (label, label_pt, call, expected) tuples run
+    with Check(). In a C# file the statements come first, so the checks go on top, then the method (a local
+    function), then `before` (records and classes, which must come last)."""
+    def program(lang, inside):
+        lines = '\n'.join(f'Check({_literal(lp if lang == "pt" else le)}, {call}, {exp});' for le, lp, call, exp in checks)
+        types = f'\n\n{before.strip()}' if before.strip() else ''
+        return f'{lines}\n\n{signature}\n{{\n{_indent(inside)}\n}}{types}'
+    starter = lambda lang, todo_text: program(lang, f'// TODO: {todo_text}' + (f'\nreturn {default};' if default is not None else ''))
+    return nb_exercise(title, title_pt, task, task_pt, starter('en', todo), program('en', body),
+                       starter('pt', todo_pt), program('pt', body))
+
+
 def c_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt, body, checks, before=''):
     """nb_exercise() for a C function, like java_exercise(). checks: (label, label_pt, call, expected) tuples;
     an expected value in double quotes is compared with check_str, anything else with check_int. A check can also
@@ -421,6 +434,32 @@ def c_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt
 
 
 _NB_CHECK = {
+    'csharp': {
+        'en': """// shared: Check(...) prints ✓ or ✗; the exercises below use it
+void Check(string what, object actual, object expected)
+{
+    if (object.Equals(actual, expected))
+    {
+        Console.WriteLine($"✓ {what}");
+    }
+    else
+    {
+        Console.WriteLine($"✗ {what}: expected {expected}, got {actual}");
+    }
+}""",
+        'pt-br': """// shared: Check(...) imprime ✓ ou ✗; os exercícios abaixo usam
+void Check(string what, object actual, object expected)
+{
+    if (object.Equals(actual, expected))
+    {
+        Console.WriteLine($"✓ {what}");
+    }
+    else
+    {
+        Console.WriteLine($"✗ {what}: esperado {expected}, veio {actual}");
+    }
+}""",
+    },
     'java': {
         'en': """// shared: check(...) prints ✓ or ✗; the exercises below use it
 void check(String what, Object actual, Object expected) {
@@ -519,7 +558,7 @@ def _nb_cell(kind, text, language='java'):
 
 def _unit_challenges(subject_dir, unit):
     """The challenges of a unit, then the test that closes it, in path order: from the subject's folder, and from the
-    repository's top-level challenges/ and tests/ (Java Programming's content lives there)."""
+    repository's top-level challenges/ and tests/ (Introduction to Programming (Java)'s content lives there)."""
     found = []
     for kind, base in [(k, os.path.join(d, k)) for d in (subject_dir, REPO) for k in ('challenges', 'tests')]:
         for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
@@ -567,8 +606,7 @@ def lesson_notebook(folder, insert=None, practice=True, steps=None):
     pt_meta = meta.get('translations', {}).get('pt-br', {})
     subject_dir = os.path.dirname(os.path.dirname(d))
     subject = json.load(open(os.path.join(subject_dir, 'subject.json'), encoding='utf8'))
-    language = 'c' if subject.get('language') == 'c' else 'java'
-    ext = 'c' if language == 'c' else 'java'
+    language = subject.get('language') if subject.get('language') in ('c', 'csharp') else 'java'
     insert = insert or {}
     for lang, md_file, out_file in (('en', 'lesson.md', 'lesson.ipynb'), ('pt-br', 'lesson.pt-br.md', 'lesson.pt-br.ipynb')):
         pick = (lambda en, pt: pt) if lang == 'pt-br' else (lambda en, pt: en)

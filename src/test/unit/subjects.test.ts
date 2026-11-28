@@ -7,18 +7,19 @@ import { loadLesson, parseReadings, readingMinutes, resolveLessonImages } from '
 import { readingProblems, validateChallenges } from '../../validator';
 import { buildPath, nextInPath, pathItemId, pathSequence, requirementStatus, solvedToUnlock, subjectOf, unitKey, unitName, unmetRequirements } from '../../path';
 import { QuizQuestion, isCorrect, loadQuiz, parseNumberAnswer } from '../../quizzes';
-import { addTeacherSubjects, allSubjects, findSubject, findUnit, loadSubjects, removeUnitFromSubjectFile, setSubjects, stricterLock, subjectContentRoots } from '../../subjects';
+import { addTeacherSubjects, allSubjects, subjectGroup, findSubject, findUnit, loadSubjects, removeUnitFromSubjectFile, setSubjects, stricterLock, subjectContentRoots } from '../../subjects';
 import { ROOT, tempDir } from './helpers';
 
 describe('subjects', () => {
   it('loads the built-in subjects in switcher order', () => {
-    assert.deepEqual(allSubjects().map((s) => s.id), ['java', 'cs', 'c', 'dsa']);
+    assert.deepEqual(allSubjects().map((s) => s.id), ['java', 'csharp', 'cs', 'c', 'dsa']);
     assert.equal(findSubject('java')!.units.length, 11);
     assert.equal(findSubject('cs')!.units.length, 8);
     assert.equal(findSubject('cs')!.kind, 'theory');
     assert.equal(findSubject('c')!.units.length, 9);
     assert.equal(findSubject('dsa')!.kind, 'theory');
-    assert.deepEqual(['java', 'cs', 'c', 'dsa'].map((id) => findSubject(id)!.language), ['java', 'java', 'c', 'java']);
+    assert.deepEqual(['java', 'csharp', 'cs', 'c', 'dsa'].map((id) => findSubject(id)!.language), ['java', 'csharp', 'java', 'c', 'java']);
+    assert.deepEqual(allSubjects().map(subjectGroup), ['Introduction to Programming', 'Introduction to Programming', undefined, undefined, undefined]);
   });
 
   it('finds units by key or alias, across subjects', () => {
@@ -227,7 +228,7 @@ describe('lessons and the path', () => {
     const all = [c('a', 'Loops'), c('b', 'Loops'), c('c', 'Strings')];
     const status = requirementStatus(['Loops', 'Nope'], all, (id) => id === 'a');
     assert.deepEqual(status, [
-      { unit: 'Loops', label: 'Java Programming · Loops', solved: 1, total: 2 },
+      { unit: 'Loops', label: 'Introduction to Programming (Java) · Loops', solved: 1, total: 2 },
       { unit: 'Nope', label: 'Nope', solved: 0, total: 0 },
     ]);
   });

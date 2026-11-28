@@ -310,6 +310,10 @@ With a compiler that can't add memory checks, such as MinGW gcc or a clang for M
 
 **Rules** (`mustContain`, `mustNotContain`) work on C code too, for example to forbid `strlen` in a challenge about counting characters.
 
+**More reference solutions.** Every `Solution*.c` is checked against every test, so a second solution written differently, such as `Solution.alt.c`, catches mistakes in the expected outputs. Reference solutions must compile **without warnings**: the validator reports any, since students would see them. Mark a deliberate `switch` fall-through with a `// fall through` comment, which GCC accepts.
+
+**Quizzes:** a quiz in a C unit runs its "what does this code print?" questions as C (see [Quizzes](quizzes.md)). The two Java starter styles don't apply: C has one starter.
+
 ## C# challenges
 
 A challenge can also be written in **C#**: put a `Starter.cs` and a `Solution.cs` in its folder (or set `"language": "csharp"` in `challenge.json`). Students write `Main.cs`, a single C# file with **top-level statements**: no `class Program` or `Main` method, just the code, reading input with `Console.ReadLine()` and printing with `Console.WriteLine`. Everything else is the same as in Java: `challenge.json`, `description.md`, tests, hints, rules and bonus goals (`Solution.bonus.<id>.cs`).
@@ -329,20 +333,21 @@ double-it/
 
 Notebook lessons can have **C# cells** (`"languageId": "csharp"`, or `"language_info": {"name": "csharp"}` for the whole notebook). Statements run as they are; `// shared` cells are added **after** the cell's statements, since C# types must follow them. Quiz snippets in C# (`"language": "csharp"`) also run as they are.
 
-**More reference solutions.** Every `Solution*.c` is checked against every test, so a second solution written differently, such as `Solution.alt.c`, catches mistakes in the expected outputs. Reference solutions must compile **without warnings**: the validator reports any, since students would see them. Mark a deliberate `switch` fall-through with a `// fall through` comment, which GCC accepts.
-
-**Quizzes:** a quiz in a C unit runs its "what does this code print?" questions as C (see [Quizzes](quizzes.md)). The two Java starter styles don't apply: C has one starter.
-
 ## Subjects, lessons and prerequisites
 
-Sphinx teaches more than one **subject**. Each has its own units, learning path and progress counter, and students switch between them with **Switch Subject…** (📚) at the top of the sidebar, whose header shows the subject they're in. Two subjects ship with the extension:
+Sphinx teaches more than one **subject**. Each has its own units, learning path and progress counter, and students switch between them with **Switch Subject…** (📚) at the top of the sidebar, whose header shows the subject they're in. These subjects ship with the extension:
 
 | Subject | Id | Units (the keys for `topic`), in teaching order |
 |---------|----|-------------------------------------------------|
-| Java Programming | `java` | `Basics`, `Conditionals`, `Loops`, `Strings`, `Methods`, `Arrays`, `Collections`, `OOP`, `Exceptions`, `Recursion`, `Streams` |
+| Introduction to Programming (Java) | `java` | `Basics`, `Conditionals`, `Loops`, `Strings`, `Methods`, `Arrays`, `Collections`, `OOP`, `Exceptions`, `Recursion`, `Streams` |
+| Introduction to Programming (C#) | `csharp` | `CsBasics` (more units on the way, following Java's) |
 | CS Fundamentals | `cs` | `Computers`, `NumberSystems`, `BitsBytes`, `NumberRepresentation`, `TextMedia`, `Logic`, `Algorithms`, `Networks` |
+| C Programming | `c` | see `subjects/c/subject.json` |
+| Data Structures & Algorithms | `dsa` | see `subjects/dsa/subject.json` |
 
-**The unit decides the subject.** A challenge with `"topic": "NumberSystems"` is listed in CS Fundamentals and one with `"topic": "Loops"` in Java Programming. Unit keys are unique across subjects, so nothing else is needed. Content without a unit goes to the **Others** section of Java Programming, or of the subject named in `"subject"` (for example `"subject": "cs"`). An exam is listed under the subject most of its questions come from, unless its `exam.json` has a `"subject"`.
+**The same course in two languages.** The two *Introduction to Programming* subjects teach the same class, in Java and in C#, and solve the same problems: a C# challenge names the Java one it comes from with `"basedOn"` and keeps its statement and tests, with C# starters, hints and rules. Subjects with the same `"group"` in `subject.json` (here `"Introduction to Programming"`, translated under `translations.pt-br.group`) are listed together under that title in **Switch Subject…**, so a student picks the language once.
+
+**The unit decides the subject.** A challenge with `"topic": "NumberSystems"` is listed in CS Fundamentals and one with `"topic": "Loops"` in Introduction to Programming (Java). Unit keys are unique across subjects, so nothing else is needed. Content without a unit goes to the **Others** section of Introduction to Programming (Java), or of the subject named in `"subject"` (for example `"subject": "cs"`). An exam is listed under the subject most of its questions come from, unless its `exam.json` has a `"subject"`.
 
 A unit appears as soon as it has content, and keeps its number even when earlier units are empty.
 
@@ -366,7 +371,7 @@ my-challenges/
 │   ├── lessons/
 │   ├── challenges/
 │   └── quizzes/
-└── java/                     ← units added to Java Programming
+└── java/                     ← units added to Introduction to Programming (Java)
     ├── subject.json
     └── lessons/
 ```
@@ -389,7 +394,7 @@ my-challenges/
 - `language`: `java` (the default) or `c`. **Create New Challenge** writes C templates (`Starter.c` and `Solution.c`) for the units of a C subject.
 - Each unit has a `key`, unique across all subjects (content refers to it in `topic`), a `title`, and optionally a [codicon](https://microsoft.github.io/vscode-codicons/dist/codicon.html) name in `icon`.
 
-**Deleting a subject or a unit:** the teacher view's **Subjects & Units** section lists every subject and its units. Right-click one of your own subjects, or a unit you created (in your subject or added to a built-in one), and choose **Delete**. A subject goes with everything in its folder; a unit goes with its lessons, challenges, quizzes and tests, and is removed from its `subject.json`. Folders go to the Trash (imported ones are removed from Sphinx's library). A subject's only unit can't be deleted on its own: delete the subject. Built-in subjects and units (Java Programming, CS Fundamentals, C Programming) can't be deleted.
+**Deleting a subject or a unit:** the teacher view's **Subjects & Units** section lists every subject and its units. Right-click one of your own subjects, or a unit you created (in your subject or added to a built-in one), and choose **Delete**. A subject goes with everything in its folder; a unit goes with its lessons, challenges, quizzes and tests, and is removed from its `subject.json`. Folders go to the Trash (imported ones are removed from Sphinx's library). A subject's only unit can't be deleted on its own: delete the subject. Built-in subjects and units (the Introduction to Programming subjects, CS Fundamentals, C Programming, Data Structures & Algorithms) can't be deleted.
 
 **Sharing a subject:** **Export a Pack** lists your subjects (and the units you added to built-in ones) under **Your subjects**. Each one travels whole, with everything in its folder. Students import the pack as usual, and the subject appears in their **Switch Subject…**. **Validate Challenges in a Folder…** on your content folder checks your subjects too.
 
@@ -467,7 +472,7 @@ Challenges, quizzes and lessons can list the units a student should know first:
 "requires": ["Loops"],
 ```
 
-The sidebar shows *needs Loops* next to the item, and the panel shows **Needs: Java Programming · Loops · 7/12**, with the student's progress in that unit (green once every challenge in it is solved). By default prerequisites are advice: nothing is locked. They can name a unit of any subject, which is how a CS Fundamentals challenge says which Java it needs. The validator rejects unit names that don't exist.
+The sidebar shows *needs Loops* next to the item, and the panel shows **Needs: Introduction to Programming (Java) · Loops · 7/12**, with the student's progress in that unit (green once every challenge in it is solved). By default prerequisites are advice: nothing is locked. They can name a unit of any subject, which is how a CS Fundamentals challenge says which Java it needs. The validator rejects unit names that don't exist.
 
 #### Prerequisite locks
 

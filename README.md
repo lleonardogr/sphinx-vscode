@@ -13,7 +13,7 @@
 
 > *Like the sphinx of the legend, Sphinx asks you questions, and you only pass if you answer them right.*
 
-Coding challenges checked by tests, right inside VS Code, in **English or Portuguese**, running fully offline on the student's machine, with optional **AI hints** from a local model or your own API key. Two subjects ship with it: **Java Programming**, from the basic syntax to data structures, object-oriented programming and the Stream API, and **CS Fundamentals**, the theory new students need about how computers work, starting with number systems. A third, **C Programming**, takes students who know Java down to pointers, memory and linked lists. A fourth, **Data Structures & Algorithms**, has just started: it teaches what makes a solution fast enough, with tests big enough to tell.
+Coding challenges checked by tests, right inside VS Code, in **English or Portuguese**, running fully offline on the student's machine, with optional **AI hints** from a local model or your own API key. **Introduction to Programming** comes in two languages, **Java** and **C#**: the same course, from the basic syntax to data structures, object-oriented programming and the Stream API (the C# version is starting with its first unit). **CS Fundamentals** teaches the theory new students need about how computers work, starting with number systems. **C Programming** takes students who know Java down to pointers, memory and linked lists. **Data Structures & Algorithms** has just started: it teaches what makes a solution fast enough, with tests big enough to tell.
 
 📘 **Guides:** [Creating your own challenges](docs/creating-challenges.md) · [Tests](docs/creating-challenges.md#tests-mixed-challenges) · [Quizzes](docs/quizzes.md) · [Exams](docs/exams.md) · [AI hints](docs/ai-hints.md) · [Content guide](docs/content-guide.md)
 
@@ -63,7 +63,7 @@ Two **tests** close the stages with a bigger program that mixes units: **Program
 
 ![A CS Fundamentals lesson, Place Value and Binary, with a diagram of the byte 10110010 adding up to 178, and the Number Systems unit in the sidebar](media/screenshots/lesson.png)
 
-Each item shows the Java it needs, with your progress: for example **Needs: Java Programming · Loops · 7/12**. Nothing is locked.
+Each item shows the Java it needs, with your progress: for example **Needs: Introduction to Programming (Java) · Loops · 7/12**. Nothing is locked.
 
 ## C Programming
 
@@ -122,7 +122,7 @@ The fourth subject, for students who know Java's arrays, collections and methods
 - **Create your own challenges**: **Create New Challenge** sets up a ready-to-edit example, `challenge.json` gets autocomplete and validation, and **Validate Challenges** checks your tests and fills in the expected outputs. No Node.js needed. See [Creating your own challenges](docs/creating-challenges.md).
 - **Back up and restore**: **Back Up Progress…** (in the sidebar's `…` menu) saves your progress, your code and the packs you imported in one `.zip`. **Restore Progress from a Backup…** brings it back on another computer or after reinstalling, merged with what is already there: nothing is lost, and an exam already taken is never replaced.
 - **Command line**: a `sphinx` command in VS Code's terminal to validate content, test a solution, build a pack and verify exam results (see [Command line](#command-line)).
-- **Subjects**: Java Programming, CS Fundamentals, C Programming and Data Structures & Algorithms, each with its own learning path. **Switch Subject…** (📚) changes the one in the sidebar, and its name is shown in the sidebar header.
+- **Subjects**: Introduction to Programming in Java and in C# (grouped together in the switcher), CS Fundamentals, C Programming and Data Structures & Algorithms, each with its own learning path. **Switch Subject…** (📚) changes the one in the sidebar, and its name is shown in the sidebar header.
 - **Lessons**: short pages to read before a unit's quiz and challenges, with a reading time, a ✓ once read, and a button to the next item.
 - **Notebook lessons**: every unit's guide, in all four subjects, opens as a notebook in VS Code's notebook editor. Students follow a step-by-step storyboard of the idea (a value leaving a stack, a variable in the stack and its object in the heap), run and change small Java (JDK 25 or newer) or C experiments, and do short exercises whose tests print ✓, with no Jupyter or kernel to install (Sphinx runs the cells with the JDK and C compiler the challenges use). The notebook ends with the unit's challenges, the real practice.
 - **Bonus goals**: a challenge can offer up to 3 optional, harder goals (solve it without loops, fast enough for a huge input…), checked when it passes. Earned goals become stars in the panel, the sidebar and the unit's guide.

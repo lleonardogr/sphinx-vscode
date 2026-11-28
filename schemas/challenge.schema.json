@@ -80,7 +80,7 @@
       "items": {
         "type": "string"
       },
-      "description": "Units the student should know first, by unit key (for example \"Loops\" from Java Programming). Shown with the student's progress in each unit; never enforced."
+      "description": "Units the student should know first, by unit key (for example \"Loops\" from Introduction to Programming (Java)). Shown with the student's progress in each unit; never enforced."
     },
     "subject": {
       "type": "string",

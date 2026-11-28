@@ -160,7 +160,7 @@ export function nextInPath(groups: PathGroup[], id: string): PathItem | undefine
 export interface Requirement {
   /** The unit key, e.g. "Loops". */
   unit: string;
-  /** "Java Programming · Loops" in the current language (or the key, when it is not a known unit). */
+  /** "Introduction to Programming (Java) · Loops" in the current language (or the key, when it is not a known unit). */
   label: string;
   solved: number;
   total: number;

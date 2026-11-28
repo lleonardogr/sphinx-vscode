@@ -17,7 +17,7 @@ import { importContent, libraryRoots, removeImported } from './importer';
 import { QuizController, QuizProgress } from './quizController';
 import { QuizDefinition, loadQuizzes } from './quizzes';
 import { PathItem, Requirement, TESTS_TOPIC, buildPath, nextInPath, pathItemTitle, requirementStatus, solvedToUnlock, subjectOf, unitKey, unmetRequirements } from './path';
-import { DEFAULT_SUBJECT, LockRule, SubjectDef, UnitDef, addTeacherSubjects, stricterLock, allSubjects, findSubject, loadSubjects, removeUnitFromSubjectFile, setSubjects, subjectContentRoots, subjectTitle } from './subjects';
+import { DEFAULT_SUBJECT, LockRule, SubjectDef, UnitDef, addTeacherSubjects, stricterLock, allSubjects, findSubject, loadSubjects, removeUnitFromSubjectFile, setSubjects, subjectContentRoots, subjectGroup, subjectTitle } from './subjects';
 import { LessonDefinition, loadLessons } from './lessons';
 import { LessonPanel, LessonProgress } from './lessonPanel';
 import { CONTROLLER_ID, copyLessonNotebook, lessonNotebookFile, registerNotebookController } from './notebook';
@@ -1589,18 +1589,37 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     vscode.commands.registerCommand('sphinx.switchSubject', async (arg?: string) => {
       let id = typeof arg === 'string' ? arg : undefined;
       if (!id) {
-        const pick = await vscode.window.showQuickPick(
-          allSubjects().map((s) => {
-            const mine = challenges.filter((c) => subjectOf(c) === s.id);
-            return {
-              label: `${s.kind === 'theory' ? '$(book)' : '$(code)'} ${subjectTitle(s)}`,
-              description: s.id === tree.subject ? tr('(current)', '(atual)') : '',
-              detail: `${plural(s.units.length, ['unit', 'units'], ['unidade', 'unidades'])} · ${progress.solvedCount(mine.map((c) => c.id))}/${mine.length} ${tr('challenges solved', 'desafios resolvidos')}`,
-              id: s.id,
-            };
-          }),
-          { title: tr('Choose a subject', 'Escolha uma matéria') },
-        );
+        // Subjects of one group (versions of a course in different languages) are listed together under its title.
+        const item = (s: SubjectDef) => {
+          const mine = challenges.filter((c) => subjectOf(c) === s.id);
+          return {
+            label: `${s.kind === 'theory' ? '$(book)' : '$(code)'} ${subjectTitle(s)}`,
+            description: s.id === tree.subject ? tr('(current)', '(atual)') : '',
+            detail: `${plural(s.units.length, ['unit', 'units'], ['unidade', 'unidades'])} · ${progress.solvedCount(mine.map((c) => c.id))}/${mine.length} ${tr('challenges solved', 'desafios resolvidos')}`,
+            id: s.id,
+          };
+        };
+        const items: (vscode.QuickPickItem & { id?: string })[] = [];
+        const done = new Set<string>();
+        let lastGroup: string | undefined;
+        for (const s of allSubjects()) {
+          if (done.has(s.id)) {
+            continue;
+          }
+          const group = subjectGroup(s);
+          const members = group ? allSubjects().filter((o) => subjectGroup(o) === group) : [s];
+          // A group gets its title; the subjects after a group get one "Other subjects" title.
+          const title = group ?? (lastGroup ? tr('Other subjects', 'Outras matérias') : undefined);
+          if (title && title !== lastGroup) {
+            items.push({ label: title, kind: vscode.QuickPickItemKind.Separator });
+          }
+          lastGroup = title;
+          for (const m of members) {
+            items.push(item(m));
+            done.add(m.id);
+          }
+        }
+        const pick = await vscode.window.showQuickPick(items, { title: tr('Choose a subject', 'Escolha uma matéria') });
         id = pick?.id;
       }
       if (id && findSubject(id)) {

@@ -27,13 +27,18 @@
     "language": {
       "enum": [
         "java",
-        "c"
+        "c",
+        "csharp"
       ],
-      "description": "The language of the subject's challenges (default java). Create New Challenge writes C templates for a C subject's units."
+      "description": "The language of the subject's challenges (default java). Create New Challenge writes C or C# templates for the subject's units."
     },
     "order": {
       "type": "number",
       "description": "Position in the subject switcher."
+    },
+    "group": {
+      "type": "string",
+      "description": "Subjects with the same group, such as one course in several languages, are listed together under this title in Switch Subject… Translate it under translations.<lang>.group."
     },
     "lockPrerequisites": {
       "enum": [
@@ -87,6 +92,9 @@
             "additionalProperties": {
               "type": "string"
             }
+          },
+          "group": {
+            "type": "string"
           }
         }
       }

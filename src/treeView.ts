@@ -266,7 +266,7 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
     return `\n\n🔒 ${tr('Opens once you have practised', 'Abre quando você tiver praticado')}:\n${lines.join('\n')}`;
   }
 
-  /** "Needs: Java Programming · Loops (4/12 solved)" lines for a tooltip. */
+  /** "Needs: Introduction to Programming (Java) · Loops (4/12 solved)" lines for a tooltip. */
   private requirementsText(requires: string[]): string {
     if (!requires.length) {
       return '';
