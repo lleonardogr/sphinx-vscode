@@ -1,0 +1,54 @@
+{
+  "title": "Sum Until Zero (do-while)",
+  "topic": "CsLoops",
+  "difficulty": "Easy",
+  "order": 4,
+  "basedOn": "sum-until-zero",
+  "hints": [
+    "Declare number before the do, so the while condition can see it.",
+    "Inside, read a number; count and add it only when it isn't 0."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bdo\\s*\\{",
+      "message": "Use a do-while loop: do { ... } while (condition);"
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Somar até o zero (do-while)",
+      "hints": [
+        "Declare number antes do do, para a condição do while enxergar a variável.",
+        "Dentro, leia um número; conte e some só quando não for 0."
+      ],
+      "mustContain": [
+        "Use um laço do-while: do { ... } while (condição);"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n3\n-2\n0\n",
+      "output": "Count: 3\nSum: 6\n"
+    },
+    {
+      "input": "0\n",
+      "output": "Count: 0\nSum: 0\n"
+    },
+    {
+      "input": "10\n0\n",
+      "output": "Count: 1\nSum: 10\n",
+      "hidden": true
+    },
+    {
+      "input": "-1\n-1\n-1\n0\n",
+      "output": "Count: 3\nSum: -3\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n200\n300\n400\n0\n",
+      "output": "Count: 4\nSum: 1000\n",
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Sum from 1 to N",
+  "topic": "CsLoops",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "sum-1-to-n",
+  "hints": [
+    "Start a variable sum at 0, before the loop.",
+    "Inside the loop, add i: sum += i."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\b(for|while)\\b",
+      "message": "Use a loop (for or while)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Soma de 1 a N",
+      "hints": [
+        "Comece uma variável sum em 0, antes do laço.",
+        "Dentro do laço, some i: sum += i."
+      ],
+      "mustContain": [
+        "Use um laço (for ou while)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n",
+      "output": "15\n"
+    },
+    {
+      "input": "10\n",
+      "output": "55\n"
+    },
+    {
+      "input": "1\n",
+      "output": "1\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n",
+      "output": "5050\n",
+      "hidden": true
+    },
+    {
+      "input": "10000\n",
+      "output": "50005000\n",
+      "hidden": true
+    }
+  ]
+}

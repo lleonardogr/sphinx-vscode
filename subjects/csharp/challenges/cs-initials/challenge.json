@@ -1,0 +1,50 @@
+{
+  "title": "Initials",
+  "topic": "CsStrings",
+  "difficulty": "Easy",
+  "order": 3,
+  "basedOn": "initials",
+  "hints": [
+    "Split(' ', StringSplitOptions.RemoveEmptyEntries) gives the words, skipping extra spaces.",
+    "word[0] is the first letter, and char.ToUpper(word[0]) its uppercase."
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Iniciais",
+      "hints": [
+        "Split(' ', StringSplitOptions.RemoveEmptyEntries) dá as palavras, pulando espaços a mais.",
+        "word[0] é a primeira letra, e char.ToUpper(word[0]) sua maiúscula."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "Ana Lima\n",
+      "output": "A.L.\n"
+    },
+    {
+      "input": "maria clara souza\n",
+      "output": "M.C.S.\n"
+    },
+    {
+      "input": "Bob\n",
+      "output": "B.\n",
+      "hidden": true
+    },
+    {
+      "input": "  joão   pedro  \n",
+      "output": "J.P.\n",
+      "hidden": true
+    },
+    {
+      "input": "ada byron king lovelace\n",
+      "output": "A.B.K.L.\n",
+      "hidden": true
+    },
+    {
+      "input": "X y Z\n",
+      "output": "X.Y.Z.\n",
+      "hidden": true
+    }
+  ]
+}

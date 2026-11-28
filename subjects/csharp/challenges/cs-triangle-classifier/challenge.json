@@ -1,0 +1,102 @@
+{
+  "title": "Triangle Classifier",
+  "topic": "CsConditionals",
+  "difficulty": "Medium",
+  "order": 8,
+  "basedOn": "triangle-classifier",
+  "hints": [
+    "Test \"not a triangle\" first, so the other tests only see real triangles.",
+    "All three equal is also \"two equal\": test Equilateral before Isosceles."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bif\\b",
+      "message": "Use an if statement."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Classificador de triângulos",
+      "hints": [
+        "Teste \"não é triângulo\" primeiro, para os outros testes só verem triângulos de verdade.",
+        "Os três iguais também é \"dois iguais\": teste Equilateral antes de Isosceles."
+      ],
+      "mustContain": [
+        "Use uma instrução if."
+      ],
+      "bonus": [
+        {
+          "title": "Lados enormes",
+          "description": "Lados de até 2.000.000.000. Dois deles somados não cabem mais num `int`: `b + c` estoura e fica negativo, e triângulos de verdade saem como `Not a triangle`.",
+          "hint": "Leia os lados como long, ou compare sem somar: a >= b + c é o mesmo que a - b >= c."
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3 3 3\n",
+      "output": "Equilateral\n"
+    },
+    {
+      "input": "3 4 5\n",
+      "output": "Scalene\n"
+    },
+    {
+      "input": "5 5 8\n",
+      "output": "Isosceles\n",
+      "hidden": true
+    },
+    {
+      "input": "1 2 3\n",
+      "output": "Not a triangle\n",
+      "hidden": true
+    },
+    {
+      "input": "0 4 4\n",
+      "output": "Not a triangle\n",
+      "hidden": true
+    },
+    {
+      "input": "2 7 2\n",
+      "output": "Not a triangle\n",
+      "hidden": true
+    },
+    {
+      "input": "4 7 4\n",
+      "output": "Isosceles\n",
+      "hidden": true
+    },
+    {
+      "input": "-3 4 5\n",
+      "output": "Not a triangle\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "huge-sides",
+      "title": "Huge sides",
+      "description": "Sides up to 2,000,000,000. Two of them added together no longer fit in an `int`: `b + c` overflows and turns negative, and real triangles come out as `Not a triangle`.",
+      "hint": "Read the sides as long, or compare without adding: a >= b + c is the same as a - b >= c.",
+      "tests": [
+        {
+          "input": "2000000000 2000000000 2000000000\n",
+          "output": "Equilateral\n"
+        },
+        {
+          "input": "2000000000 1999999999 1999999999\n",
+          "output": "Isosceles\n"
+        },
+        {
+          "input": "1000000000 1000000000 2000000000\n",
+          "output": "Not a triangle\n"
+        },
+        {
+          "input": "2000000000 1500000000 1600000000\n",
+          "output": "Scalene\n"
+        }
+      ]
+    }
+  ]
+}

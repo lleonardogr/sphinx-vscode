@@ -1,0 +1,64 @@
+{
+  "title": "Day of the Week",
+  "topic": "CsConditionals",
+  "difficulty": "Easy",
+  "order": 4,
+  "basedOn": "day-of-week",
+  "hints": [
+    "Each case ends with break; default catches every other number.",
+    "Or use a switch expression: day switch { 1 => \"Monday\", …, _ => \"Invalid day\" }."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bswitch\\b",
+      "message": "Use a switch."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Dia da semana",
+      "hints": [
+        "Cada case termina com break; o default pega todos os outros números.",
+        "Ou use um switch como expressão: day switch { 1 => \"Monday\", …, _ => \"Invalid day\" }."
+      ],
+      "mustContain": [
+        "Use um switch."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "1\n",
+      "output": "Monday\n"
+    },
+    {
+      "input": "5\n",
+      "output": "Friday\n"
+    },
+    {
+      "input": "7\n",
+      "output": "Sunday\n",
+      "hidden": true
+    },
+    {
+      "input": "3\n",
+      "output": "Wednesday\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "output": "Invalid day\n",
+      "hidden": true
+    },
+    {
+      "input": "8\n",
+      "output": "Invalid day\n",
+      "hidden": true
+    },
+    {
+      "input": "-1\n",
+      "output": "Invalid day\n",
+      "hidden": true
+    }
+  ]
+}

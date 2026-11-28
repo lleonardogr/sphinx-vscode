@@ -1,0 +1,71 @@
+{
+  "title": "Shipping Cost",
+  "topic": "CsConditionals",
+  "difficulty": "Hard",
+  "order": 9,
+  "basedOn": "shipping-cost",
+  "hints": [
+    "Check the weight first, and stop with return when it is invalid or too heavy.",
+    "Then build the price step by step: base price, price *= 1.5 for distance, price *= 2 for express.",
+    "Free shipping only applies to standard orders: !express && order >= 200."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bif\\b",
+      "message": "Use an if statement."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Custo do frete",
+      "hints": [
+        "Confira o peso primeiro, e pare com return quando for inválido ou pesado demais.",
+        "Depois monte o preço passo a passo: preço base, price *= 1.5 pela distância, price *= 2 para express.",
+        "O frete grátis só vale para pedidos standard: !express && order >= 200."
+      ],
+      "mustContain": [
+        "Use uma instrução if."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2.5\n120\nstandard\n100.00\n",
+      "output": "Shipping: 12.50\n"
+    },
+    {
+      "input": "0.8\n600\nexpress\n50.00\n",
+      "output": "Shipping: 24.00\n"
+    },
+    {
+      "input": "0\n10\nstandard\n20.00\n",
+      "output": "Invalid weight\n",
+      "hidden": true
+    },
+    {
+      "input": "31\n10\nstandard\n20.00\n",
+      "output": "Too heavy\n",
+      "hidden": true
+    },
+    {
+      "input": "30\n1000\nexpress\n300.00\n",
+      "output": "Shipping: 60.00\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n500\nstandard\n200.00\n",
+      "output": "Shipping: free\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n501\nexpress\n200.00\n",
+      "output": "Shipping: 24.00\n",
+      "hidden": true
+    },
+    {
+      "input": "12.3\n50\nstandard\n199.99\n",
+      "output": "Shipping: 20.00\n",
+      "hidden": true
+    }
+  ]
+}

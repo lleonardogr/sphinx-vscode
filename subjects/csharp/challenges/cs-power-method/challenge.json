@@ -1,0 +1,102 @@
+{
+  "title": "Power (Method)",
+  "topic": "CsMethods",
+  "difficulty": "Medium",
+  "order": 4,
+  "basedOn": "power-method",
+  "hints": [
+    "Start the result at 1 and multiply it by b, exponent times.",
+    "Keep the result in a long: 2^60 doesn't fit in an int."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\blong\\s+Power\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write the method long Power(int b, int exponent)."
+    },
+    {
+      "pattern": "\\b(for|while)\\b",
+      "message": "Multiply with a loop."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "Math\\s*\\.\\s*Pow",
+      "message": "Multiply with a loop instead of Math.Pow."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Potência (método)",
+      "hints": [
+        "Comece o resultado em 1 e multiplique por b, exponent vezes.",
+        "Guarde o resultado num long: 2^60 não cabe num int."
+      ],
+      "mustContain": [
+        "Escreva o método long Power(int b, int exponent).",
+        "Multiplique com um laço."
+      ],
+      "mustNotContain": [
+        "Multiplique com um laço em vez de Math.Pow."
+      ],
+      "bonus": [
+        {
+          "title": "Potência rápida",
+          "description": "Divida o expoente pela metade a cada passo em vez de multiplicar uma vez por unidade: 2^60 leva 6 passos, não 60.",
+          "hint": "b^10 = (b^5)² e b^5 = b · b^4. Eleve a base ao quadrado enquanto divide o expoente pela metade, e multiplique-a no resultado quando o expoente for ímpar.",
+          "mustContain": [
+            "Divida o expoente pela metade a cada passo (/ 2 ou >> 1).",
+            "Verifique se o expoente é ímpar (% 2 ou & 1)."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2 10\n",
+      "output": "2^10 = 1024\n"
+    },
+    {
+      "input": "3 4\n",
+      "output": "3^4 = 81\n"
+    },
+    {
+      "input": "5 0\n",
+      "output": "5^0 = 1\n",
+      "hidden": true
+    },
+    {
+      "input": "-2 3\n",
+      "output": "-2^3 = -8\n",
+      "hidden": true
+    },
+    {
+      "input": "10 18\n",
+      "output": "10^18 = 1000000000000000000\n",
+      "hidden": true
+    },
+    {
+      "input": "7 1\n",
+      "output": "7^1 = 7\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "fast-power",
+      "title": "Fast power",
+      "description": "Halve the exponent at each step instead of multiplying once per unit: 2^60 then takes 6 steps, not 60.",
+      "hint": "b^10 = (b^5)² and b^5 = b · b^4. Square the base while you halve the exponent, and multiply it into the result when the exponent is odd.",
+      "mustContain": [
+        {
+          "pattern": "/=?\\s*2\\b|>>=?\\s*1\\b",
+          "message": "Halve the exponent at each step (/ 2 or >> 1)."
+        },
+        {
+          "pattern": "%\\s*2\\b|&\\s*1\\b",
+          "message": "Check whether the exponent is odd (% 2 or & 1)."
+        }
+      ]
+    }
+  ]
+}

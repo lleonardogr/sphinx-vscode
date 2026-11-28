@@ -1,0 +1,96 @@
+{
+  "title": "Reverse a String",
+  "topic": "CsStrings",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "reverse-string",
+  "hints": [
+    "text[i] is the character at position i; positions go from 0 to text.Length - 1.",
+    "Loop from the last position down to 0, adding each character to a new string."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Use a loop to go through the characters."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bReverse\\s*\\(",
+      "message": "Reverse the text with your own loop, not Reverse()."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Inverter uma String",
+      "hints": [
+        "text[i] é o caractere na posição i; as posições vão de 0 a text.Length - 1.",
+        "Faça um laço da última posição até 0, juntando cada caractere numa string nova."
+      ],
+      "mustContain": [
+        "Use um laço para percorrer os caracteres."
+      ],
+      "mustNotContain": [
+        "Inverta o texto com seu próprio laço, não com Reverse()."
+      ],
+      "bonus": [
+        {
+          "title": "Troque num char[]",
+          "description": "Montar uma string um caractere por vez com `+=` copia o texto todo a cada passo. Transforme o texto num `char[]` com `ToCharArray()` e inverta no lugar, trocando das duas pontas para o meio.",
+          "hint": "Dois índices, left = 0 e right = Length - 1, andando um em direção ao outro; new string(letters) volta o array para texto.",
+          "mustContain": [
+            "Transforme o texto num char[] com ToCharArray()."
+          ],
+          "mustNotContain": [
+            "Troque os caracteres dentro do array, sem += nem StringBuilder."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "hello\n",
+      "output": "olleh\n"
+    },
+    {
+      "input": "Java is fun\n",
+      "output": "nuf si avaJ\n"
+    },
+    {
+      "input": "a\n",
+      "output": "a\n",
+      "hidden": true
+    },
+    {
+      "input": "racecar\n",
+      "output": "racecar\n",
+      "hidden": true
+    },
+    {
+      "input": "12345 !?\n",
+      "output": "?! 54321\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "char-array",
+      "title": "Swap in a char[]",
+      "description": "Building a string one character at a time with `+=` copies the whole text on every step. Turn the text into a `char[]` with `ToCharArray()` and reverse it in place, swapping from both ends towards the middle.",
+      "hint": "Two indexes, left = 0 and right = Length - 1, moving towards each other; new string(letters) turns the array back into text.",
+      "mustContain": [
+        {
+          "pattern": "ToCharArray",
+          "message": "Turn the text into a char[] with ToCharArray()."
+        }
+      ],
+      "mustNotContain": [
+        {
+          "pattern": "StringBuilder|\\+=|\\bReverse\\s*\\(",
+          "message": "Swap the characters inside the array, without += or StringBuilder."
+        }
+      ]
+    }
+  ]
+}

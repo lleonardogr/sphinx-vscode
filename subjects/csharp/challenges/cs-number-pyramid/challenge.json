@@ -1,0 +1,59 @@
+{
+  "title": "Number Pyramid",
+  "topic": "CsLoops",
+  "difficulty": "Medium",
+  "order": 9,
+  "basedOn": "number-pyramid",
+  "hints": [
+    "An outer loop for the rows, and inside it two loops: one counting up to row, one counting back down.",
+    "Build each row in a StringBuilder, or Console.Write the numbers and end with Console.WriteLine()."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bfor\\b|\\bwhile\\b",
+      "message": "Use loops to build the pyramid."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Pirâmide de números",
+      "hints": [
+        "Um laço de fora para as linhas, e dentro dele dois laços: um subindo até row e outro descendo.",
+        "Monte cada linha num StringBuilder, ou use Console.Write nos números e termine com Console.WriteLine()."
+      ],
+      "mustContain": [
+        "Use laços para montar a pirâmide."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\n",
+      "output": "1\n1 2 1\n1 2 3 2 1\n"
+    },
+    {
+      "input": "1\n",
+      "output": "1\n"
+    },
+    {
+      "input": "4\n",
+      "output": "1\n1 2 1\n1 2 3 2 1\n1 2 3 4 3 2 1\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n",
+      "output": "1\n1 2 1\n1 2 3 2 1\n1 2 3 4 3 2 1\n1 2 3 4 5 4 3 2 1\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n",
+      "output": "1\n1 2 1\n",
+      "hidden": true
+    },
+    {
+      "input": "9\n",
+      "output": "1\n1 2 1\n1 2 3 2 1\n1 2 3 4 3 2 1\n1 2 3 4 5 4 3 2 1\n1 2 3 4 5 6 5 4 3 2 1\n1 2 3 4 5 6 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8 9 8 7 6 5 4 3 2 1\n",
+      "hidden": true
+    }
+  ]
+}

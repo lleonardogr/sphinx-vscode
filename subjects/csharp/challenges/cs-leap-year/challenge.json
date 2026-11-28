@@ -1,0 +1,64 @@
+{
+  "title": "Leap Year",
+  "topic": "CsConditionals",
+  "difficulty": "Medium",
+  "order": 6,
+  "basedOn": "leap-year",
+  "hints": [
+    "year % 4 == 0 tests \"divisible by 4\".",
+    "Combine the rules: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bif\\b",
+      "message": "Use an if statement."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Ano bissexto",
+      "hints": [
+        "year % 4 == 0 testa \"divisível por 4\".",
+        "Combine as regras: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+      ],
+      "mustContain": [
+        "Use uma instrução if."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2024\n",
+      "output": "Leap year\n"
+    },
+    {
+      "input": "2023\n",
+      "output": "Not a leap year\n"
+    },
+    {
+      "input": "1900\n",
+      "output": "Not a leap year\n",
+      "hidden": true
+    },
+    {
+      "input": "2000\n",
+      "output": "Leap year\n",
+      "hidden": true
+    },
+    {
+      "input": "2100\n",
+      "output": "Not a leap year\n",
+      "hidden": true
+    },
+    {
+      "input": "2400\n",
+      "output": "Leap year\n",
+      "hidden": true
+    },
+    {
+      "input": "1996\n",
+      "output": "Leap year\n",
+      "hidden": true
+    }
+  ]
+}

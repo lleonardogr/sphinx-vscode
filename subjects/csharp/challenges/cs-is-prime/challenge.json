@@ -1,0 +1,56 @@
+{
+  "title": "Prime Numbers (Method)",
+  "topic": "CsMethods",
+  "difficulty": "Medium",
+  "order": 3,
+  "basedOn": "is-prime",
+  "hints": [
+    "Numbers below 2 are not prime: return false right away.",
+    "Try divisors d from 2 while d * d <= n; if n % d == 0, return false.",
+    "If no divisor was found, return true after the loop."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bbool\\s+IsPrime\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+      "message": "Keep the method bool IsPrime(int n)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Números primos (método)",
+      "hints": [
+        "Números menores que 2 não são primos: return false logo de cara.",
+        "Teste divisores d a partir de 2 enquanto d * d <= n; se n % d == 0, return false.",
+        "Se nenhum divisor apareceu, return true depois do laço."
+      ],
+      "mustContain": [
+        "Mantenha o método bool IsPrime(int n)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "4\n2 3 4 5\n",
+      "output": "2 is prime\n3 is prime\n4 is not prime\n5 is prime\n"
+    },
+    {
+      "input": "3\n9 11 15\n",
+      "output": "9 is not prime\n11 is prime\n15 is not prime\n"
+    },
+    {
+      "input": "4\n0 1 -7 2\n",
+      "output": "0 is not prime\n1 is not prime\n-7 is not prime\n2 is prime\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n97 100 121 7919 1000003\n",
+      "output": "97 is prime\n100 is not prime\n121 is not prime\n7919 is prime\n1000003 is prime\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n1 2 49 53 1000000007\n",
+      "output": "1 is not prime\n2 is prime\n49 is not prime\n53 is prime\n1000000007 is prime\n",
+      "hidden": true
+    }
+  ]
+}

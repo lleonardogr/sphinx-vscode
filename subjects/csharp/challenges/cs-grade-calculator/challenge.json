@@ -1,0 +1,74 @@
+{
+  "title": "Grade Calculator",
+  "topic": "CsConditionals",
+  "difficulty": "Easy",
+  "order": 3,
+  "basedOn": "grade-calculator",
+  "hints": [
+    "Test from the highest grade down: score >= 90 first.",
+    "With else if, each test only runs when the ones above it were false, so score >= 80 already means 80 to 89."
+  ],
+  "mustContain": [
+    {
+      "pattern": "else\\s+if",
+      "message": "Use an if / else if chain."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Calculadora de conceitos",
+      "hints": [
+        "Teste da nota mais alta para a mais baixa: score >= 90 primeiro.",
+        "Com else if, cada teste só roda quando os de cima deram falso, então score >= 80 já quer dizer de 80 a 89."
+      ],
+      "mustContain": [
+        "Use uma cadeia de if / else if."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "95\n",
+      "output": "A\n"
+    },
+    {
+      "input": "82\n",
+      "output": "B\n"
+    },
+    {
+      "input": "90\n",
+      "output": "A\n",
+      "hidden": true
+    },
+    {
+      "input": "89\n",
+      "output": "B\n",
+      "hidden": true
+    },
+    {
+      "input": "70\n",
+      "output": "C\n",
+      "hidden": true
+    },
+    {
+      "input": "60\n",
+      "output": "D\n",
+      "hidden": true
+    },
+    {
+      "input": "59\n",
+      "output": "F\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "output": "F\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n",
+      "output": "A\n",
+      "hidden": true
+    }
+  ]
+}

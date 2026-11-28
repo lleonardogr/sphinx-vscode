@@ -1,0 +1,88 @@
+{
+  "title": "GCD and LCM",
+  "topic": "CsMethods",
+  "difficulty": "Medium",
+  "order": 5,
+  "basedOn": "gcd-lcm",
+  "hints": [
+    "Euclid: while b != 0, replace (a, b) with (b, a % b); then a is the GCD.",
+    "LCM = a / GCD × b. Turn a into a long first: (long)a / Gcd(a, b) * b, or the product overflows an int."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bint\\s+Gcd\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write the method int Gcd(int a, int b)."
+    },
+    {
+      "pattern": "\\blong\\s+Lcm\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write the method long Lcm(int a, int b)."
+    },
+    {
+      "pattern": "\\bLcm\\s*\\([^)]*\\)\\s*(\\{[^}]*|=>[^;]*)\\bGcd\\s*\\(",
+      "message": "Lcm must call Gcd."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "MDC e MMC",
+      "hints": [
+        "Euclides: enquanto b != 0, troque (a, b) por (b, a % b); no fim, a é o MDC.",
+        "MMC = a / MDC × b. Transforme a em long antes: (long)a / Gcd(a, b) * b, senão o produto estoura o int."
+      ],
+      "mustContain": [
+        "Escreva o método int Gcd(int a, int b).",
+        "Escreva o método long Lcm(int a, int b).",
+        "Lcm precisa chamar Gcd."
+      ],
+      "bonus": [
+        {
+          "title": "Gcd recursivo",
+          "description": "Escreva `Gcd` como um método recursivo, com a regra de Euclides: o MDC de `a` e `b` é o MDC de `b` e `a % b`.",
+          "hint": "O caso base é b == 0: aí a resposta é a.",
+          "mustContain": [
+            "Gcd deve retornar uma chamada a si mesmo: Gcd(b, a % b)."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\n12 18\n7 5\n",
+      "output": "GCD = 6, LCM = 36\nGCD = 1, LCM = 35\n"
+    },
+    {
+      "input": "1\n100 75\n",
+      "output": "GCD = 25, LCM = 300\n"
+    },
+    {
+      "input": "3\n1 1\n13 13\n6 35\n",
+      "output": "GCD = 1, LCM = 1\nGCD = 13, LCM = 13\nGCD = 1, LCM = 210\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n1000000 999999\n2147483647 2\n",
+      "output": "GCD = 1, LCM = 999999000000\nGCD = 1, LCM = 4294967294\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n48 180\n17 51\n",
+      "output": "GCD = 12, LCM = 720\nGCD = 17, LCM = 51\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "recursive-gcd",
+      "title": "Recursive Gcd",
+      "description": "Write `Gcd` as a recursive method, with Euclid's rule: the GCD of `a` and `b` is the GCD of `b` and `a % b`.",
+      "hint": "The base case is b == 0: then the answer is a.",
+      "mustContain": [
+        {
+          "pattern": "return\\s+Gcd\\s*\\(|[?:]\\s*Gcd\\s*\\(|=>\\s*Gcd\\s*\\(",
+          "message": "Gcd must return a call to itself: Gcd(b, a % b)."
+        }
+      ]
+    }
+  ]
+}
