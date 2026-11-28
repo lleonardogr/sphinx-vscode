@@ -1,0 +1,77 @@
+{
+  "title": "Student Report",
+  "topic": "Tests",
+  "unit": "CsLinq",
+  "difficulty": "Hard",
+  "order": 6,
+  "basedOn": "student-report",
+  "hints": [
+    "grades.GroupBy(g => g.Course).OrderBy(g => g.Key, StringComparer.Ordinal) gives the courses in order.",
+    "The best in a course: OrderByDescending(g => g.Score).ThenBy(g => g.Student, StringComparer.Ordinal).First().",
+    "Average with decimal (g.Average(x => (decimal)x.Score)) so halves round up as in the expected output."
+  ],
+  "skills": [
+    "CsCollections",
+    "CsMethods",
+    "CsOOP",
+    "CsLinq"
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\.(Select|Where|GroupBy|OrderBy)\\s*\\(",
+      "message": "Build the report with LINQ."
+    },
+    {
+      "pattern": "\\brecord\\s+Grade\\b",
+      "message": "Hold each line in a record Grade."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: build the report with LINQ."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Relatório da turma",
+      "hints": [
+        "grades.GroupBy(g => g.Course).OrderBy(g => g.Key, StringComparer.Ordinal) dá as disciplinas em ordem.",
+        "O melhor numa disciplina: OrderByDescending(g => g.Score).ThenBy(g => g.Student, StringComparer.Ordinal).First().",
+        "Faça a média com decimal (g.Average(x => (decimal)x.Score)) para as metades arredondarem para cima como na saída esperada."
+      ],
+      "mustContain": [
+        "Monte o relatório com LINQ.",
+        "Guarde cada linha num record Grade."
+      ],
+      "mustNotContain": [
+        "Sem laços: monte o relatório com LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\nana Math 90\nbruno Math 45\nana Physics 80\ncarla Math 90\nbruno Physics 70\n",
+      "output": "Students: 3, courses: 2\nMath: average 75.0, best ana (90)\nPhysics: average 75.0, best ana (80)\nTop student: carla (average 90.0)\nBelow 60: bruno (Math 45)\n"
+    },
+    {
+      "input": "1\nzoe Art 59\n",
+      "output": "Students: 1, courses: 1\nArt: average 59.0, best zoe (59)\nTop student: zoe (average 59.0)\nBelow 60: zoe (Art 59)\n"
+    },
+    {
+      "input": "6\neva Bio 70\nfabio Bio 70\neva Chem 50\nfabio Chem 50\ngil Bio 100\ngil Chem 0\n",
+      "output": "Students: 3, courses: 2\nBio: average 80.0, best gil (100)\nChem: average 33.3, best eva (50)\nTop student: eva (average 60.0)\nBelow 60: eva (Chem 50), fabio (Chem 50), gil (Chem 0)\n",
+      "hidden": true
+    },
+    {
+      "input": "4\nhana Music 100\nhana Art 100\nivo Music 99\nivo Art 100\n",
+      "output": "Students: 2, courses: 2\nArt: average 100.0, best hana (100)\nMusic: average 99.5, best hana (100)\nTop student: hana (average 100.0)\nBelow 60: none\n",
+      "hidden": true
+    },
+    {
+      "input": "3\njoao History 59\njoao Geography 58\nkai History 60\n",
+      "output": "Students: 2, courses: 2\nGeography: average 58.0, best joao (58)\nHistory: average 59.5, best kai (60)\nTop student: kai (average 60.0)\nBelow 60: joao (Geography 58), joao (History 59)\n",
+      "hidden": true
+    }
+  ]
+}

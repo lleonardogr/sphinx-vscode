@@ -1,0 +1,74 @@
+{
+  "title": "Grade Book Menu",
+  "topic": "Tests",
+  "unit": "CsCollections",
+  "difficulty": "Medium",
+  "order": 3,
+  "basedOn": "grade-book-menu",
+  "hints": [
+    "Keep the grades in a List<int>.",
+    "string Letter(int grade) turns a grade into its letter.",
+    "Print the average with {(double)sum / grades.Count:F2}."
+  ],
+  "skills": [
+    "CsBasics",
+    "CsConditionals",
+    "CsLoops",
+    "CsCollections",
+    "CsMethods"
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bList\\s*<\\s*int\\s*>",
+      "message": "Keep the grades in a List<int>."
+    },
+    {
+      "pattern": "\\b(while|for)\\b",
+      "message": "Read the options in a loop."
+    },
+    {
+      "pattern": "\\bstring\\s+Letter\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write a method string Letter(int grade)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Menu do diário de notas",
+      "hints": [
+        "Guarde as notas numa List<int>.",
+        "string Letter(int grade) transforma uma nota na letra.",
+        "Imprima a média com {(double)sum / grades.Count:F2}."
+      ],
+      "mustContain": [
+        "Guarde as notas numa List<int>.",
+        "Leia as opções num laço.",
+        "Escreva um método string Letter(int grade)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\n1\n80\n1\n95\n1\n120\n3\n4\n0\n",
+      "output": "=== Grade Book ===\n1. Add grade\n2. List grades\n3. Statistics\n4. Letter grades\n0. Exit\nNo grades yet\nAdded 80\nAdded 95\nInvalid grade\nAverage: 87.50\nHighest: 95\nLowest: 80\n80 -> B\n95 -> A\nGoodbye!\n"
+    },
+    {
+      "input": "1\n70\n1\n59\n1\n90\n2\n3\n0\n",
+      "output": "=== Grade Book ===\n1. Add grade\n2. List grades\n3. Statistics\n4. Letter grades\n0. Exit\nAdded 70\nAdded 59\nAdded 90\nGrades: 70, 59, 90\nAverage: 73.00\nHighest: 90\nLowest: 59\nGoodbye!\n"
+    },
+    {
+      "input": "3\n4\n7\n0\n",
+      "output": "=== Grade Book ===\n1. Add grade\n2. List grades\n3. Statistics\n4. Letter grades\n0. Exit\nNo grades yet\nNo grades yet\nInvalid option\nGoodbye!\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n100\n1\n0\n1\n-5\n1\n89\n1\n60\n1\n79\n4\n3\n2\n0\n",
+      "output": "=== Grade Book ===\n1. Add grade\n2. List grades\n3. Statistics\n4. Letter grades\n0. Exit\nAdded 100\nAdded 0\nInvalid grade\nAdded 89\nAdded 60\nAdded 79\n100 -> A\n0 -> F\n89 -> B\n60 -> D\n79 -> C\nAverage: 65.60\nHighest: 100\nLowest: 0\nGrades: 100, 0, 89, 60, 79\nGoodbye!\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n85\n1\n86\n1\n86\n3\nx\n0\n",
+      "output": "=== Grade Book ===\n1. Add grade\n2. List grades\n3. Statistics\n4. Letter grades\n0. Exit\nAdded 85\nAdded 86\nAdded 86\nAverage: 85.67\nHighest: 86\nLowest: 85\nInvalid option\nGoodbye!\n",
+      "hidden": true
+    }
+  ]
+}
