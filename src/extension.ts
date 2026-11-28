@@ -215,7 +215,8 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   /** The C compiler: the sphinx.c.compiler setting and the portable compilers Sphinx downloaded (see cSetup.ts). */
   const cCompilerSetting = () => config().get<string>('c.compiler', '').trim() || undefined;
   const cSetup = new CSetup(path.join(context.globalStorageUri.fsPath, 'compilers'), cCompilerSetting, output, () => refreshCli());
-  const runnerOptions = () => ({ javaHome: javaHome(), cCompiler: cCompilerSetting(), cPortableDirs: cSetup.portableDirs() });
+  const dotnetSetting = () => config().get<string>('csharp.dotnet', '').trim() || undefined;
+  const runnerOptions = () => ({ javaHome: javaHome(), cCompiler: cCompilerSetting(), cPortableDirs: cSetup.portableDirs(), dotnet: dotnetSetting() });
 
   // Experimental: lessons as notebooks, whose Java cells Sphinx runs itself (see notebook.ts).
   /** The lesson each opened notebook copy belongs to, by file path. */
@@ -243,6 +244,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       SPHINX_JAVA_HOME: javaHome(),
       SPHINX_C_COMPILER: cCompilerSetting(),
       SPHINX_C_PORTABLE_DIRS: cSetup.portableDirs().join(path.delimiter),
+      SPHINX_DOTNET: dotnetSetting(),
       SPHINX_LANG: config().get<string>('language', 'en'),
     });
   function refreshCli(): void {
@@ -815,7 +817,9 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
 
       if (outcome.kind === 'toolMissing') {
         // For C, the panel shows how to get a compiler (and cSetup offers the portable one on Windows).
-        if (outcome.tool !== 'c') {
+        if (outcome.tool === 'csharp') {
+          await showDotnetMissing(outcome.message);
+        } else if (outcome.tool !== 'c') {
           await showToolMissing(outcome.message);
         }
         return;
@@ -872,6 +876,14 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       vscode.window.showErrorMessage(`Sphinx: ${(e as Error).message}`);
     } finally {
       running.delete(c.id);
+    }
+  }
+
+  /** The .NET SDK is missing or too old: offer its download page. */
+  async function showDotnetMissing(message: string): Promise<void> {
+    const downloadLabel = tr('Download the .NET SDK', 'Baixar o SDK do .NET');
+    if ((await vscode.window.showErrorMessage(message, downloadLabel)) === downloadLabel) {
+      vscode.env.openExternal(vscode.Uri.parse('https://dotnet.microsoft.com/download'));
     }
   }
 

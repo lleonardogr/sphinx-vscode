@@ -64,6 +64,7 @@ function tools(args: Args) {
     javaHome: flag(args, 'java-home') ?? process.env.SPHINX_JAVA_HOME ?? process.env.JAVA_HOME,
     cCompiler: flag(args, 'cc') ?? process.env.SPHINX_C_COMPILER,
     cPortableDirs: portable ? portable.split(path.delimiter).filter(Boolean) : [],
+    dotnet: flag(args, 'dotnet') ?? process.env.SPHINX_DOTNET,
   };
 }
 
