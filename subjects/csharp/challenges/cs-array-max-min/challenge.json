@@ -1,0 +1,73 @@
+{
+  "title": "Largest and Smallest",
+  "topic": "CsArrays",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "array-max-min",
+  "hints": [
+    "Start max and min with numbers[0], not with 0: all the numbers could be negative.",
+    "Compare each element with both."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\[\\s*\\]",
+      "message": "Store the numbers in an array."
+    },
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Go through the array with a loop."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bSort\\s*\\(|Math\\s*\\.\\s*(Max|Min)|\\.Max\\s*\\(|\\.Min\\s*\\(",
+      "message": "Find them with your own loop, without Sort, Max or Min."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Maior e menor",
+      "hints": [
+        "Comece max e min com numbers[0], não com 0: todos os números podem ser negativos.",
+        "Compare cada elemento com os dois."
+      ],
+      "mustContain": [
+        "Guarde os números num array.",
+        "Percorra o array com um laço."
+      ],
+      "mustNotContain": [
+        "Ache os dois com seu próprio laço, sem Sort, Max nem Min."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n3 9 1 7 5\n",
+      "output": "Max: 9\nMin: 1\n"
+    },
+    {
+      "input": "4\n10 20 30 40\n",
+      "output": "Max: 40\nMin: 10\n"
+    },
+    {
+      "input": "3\n-5 -1 -9\n",
+      "output": "Max: -1\nMin: -9\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n7\n",
+      "output": "Max: 7\nMin: 7\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n4 4 4 4 4\n",
+      "output": "Max: 4\nMin: 4\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n0 -100 100 50 -50 1\n",
+      "output": "Max: 100\nMin: -100\n",
+      "hidden": true
+    }
+  ]
+}

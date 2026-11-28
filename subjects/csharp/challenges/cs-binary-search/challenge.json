@@ -1,0 +1,101 @@
+{
+  "title": "Binary Search",
+  "topic": "CsArrays",
+  "difficulty": "Hard",
+  "order": 10,
+  "basedOn": "binary-search",
+  "hints": [
+    "Keep low, high and steps for each search, and count a step every time you compute mid.",
+    "Stop with break when numbers[mid] is the value."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\[\\s*\\]",
+      "message": "Store the numbers in an array."
+    },
+    {
+      "pattern": "\\bwhile\\b|\\bfor\\b",
+      "message": "Search with a loop."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "BinarySearch|IndexOf|\\bContains\\s*\\(",
+      "message": "Write the binary search yourself."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Busca binária",
+      "hints": [
+        "Guarde low, high e steps para cada busca, e conte um passo cada vez que calcular mid.",
+        "Pare com break quando numbers[mid] for o valor."
+      ],
+      "mustContain": [
+        "Guarde os números num array.",
+        "Busque com um laço."
+      ],
+      "mustNotContain": [
+        "Escreva a busca binária você mesmo."
+      ],
+      "bonus": [
+        {
+          "title": "Busca recursiva",
+          "description": "Escreva a busca como um método que chama a si mesmo na metade onde o valor pode estar, com as mesmas contagens de passos. Os únicos laços que sobram são os que leem a entrada.",
+          "hint": "Search(value, low, high): um intervalo vazio (low > high) quer dizer não achado; senão olhe o mid e chame Search de novo numa metade. Conte os passos numa variável declarada antes.",
+          "mustContain": [
+            "Escreva a busca como um método que chama a si mesmo."
+          ],
+          "mustNotContain": [
+            "Sem laço while: a recursão faz as divisões ao meio."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "7\n2 5 8 12 16 23 38\n3\n23\n2\n7\n",
+      "output": "23 found at index 5, steps: 2\n2 found at index 0, steps: 3\n7 not found, steps: 3\n"
+    },
+    {
+      "input": "1\n10\n2\n10\n11\n",
+      "output": "10 found at index 0, steps: 1\n11 not found, steps: 1\n"
+    },
+    {
+      "input": "10\n1 2 3 4 5 6 7 8 9 10\n4\n1\n10\n5\n11\n",
+      "output": "1 found at index 0, steps: 3\n10 found at index 9, steps: 4\n5 found at index 4, steps: 1\n11 not found, steps: 4\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n-40 -10 0 10 40\n3\n-40\n-41\n41\n",
+      "output": "-40 found at index 0, steps: 2\n-41 not found, steps: 2\n41 not found, steps: 3\n",
+      "hidden": true
+    },
+    {
+      "input": "8\n3 6 9 12 15 18 21 24\n2\n24\n4\n",
+      "output": "24 found at index 7, steps: 4\n4 not found, steps: 3\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "recursive",
+      "title": "Recursive search",
+      "description": "Write the search as a method that calls itself on the half where the value can be, with the same step counts. The only loops left are the ones that read the input.",
+      "hint": "Search(value, low, high): an empty range (low > high) means not found; otherwise look at mid and call Search again on one half. Count the steps in a variable declared before it.",
+      "mustContain": [
+        {
+          "pattern": "\\b(?!(?:if|for|foreach|while|switch|catch|return|using|lock)\\b)(\\w+)\\s*\\([^()]*\\)\\s*\\{(?:(?!\\n\\})[\\s\\S])*?\\b\\1\\s*\\(",
+          "message": "Write the search as a method that calls itself."
+        }
+      ],
+      "mustNotContain": [
+        {
+          "pattern": "\\bwhile\\b",
+          "message": "No while loop: the recursion does the halving."
+        }
+      ]
+    }
+  ]
+}

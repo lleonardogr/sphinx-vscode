@@ -1,0 +1,102 @@
+{
+  "title": "Second Largest",
+  "topic": "CsArrays",
+  "difficulty": "Medium",
+  "order": 6,
+  "basedOn": "second-largest",
+  "hints": [
+    "Track two values: largest and second, plus a bool found for whether second exists yet.",
+    "A bigger number pushes largest down to second; a number between them replaces second; a copy of largest changes nothing."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\[\\s*\\]",
+      "message": "Store the numbers in an array."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bSort\\s*\\(|\\bOrderBy|\\bDistinct\\s*\\(|\\.Max\\s*\\(|\\.Min\\s*\\(",
+      "message": "Go through the array yourself: no Sort, OrderBy, Distinct, Max or Min."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Segundo maior",
+      "hints": [
+        "Acompanhe dois valores: largest e second, mais um bool found dizendo se second já existe.",
+        "Um número maior empurra largest para second; um número entre os dois substitui second; uma cópia de largest não muda nada."
+      ],
+      "mustContain": [
+        "Guarde os números num array."
+      ],
+      "mustNotContain": [
+        "Percorra o array você mesmo: sem Sort, OrderBy, Distinct, Max nem Min."
+      ],
+      "bonus": [
+        {
+          "title": "Uma passada, sem array",
+          "description": "Use um só laço e nenhum array de `int` ou lista: atualize os dois marcadores ao ler cada número.",
+          "hint": "Converta cada número dentro do mesmo laço que o compara.",
+          "mustNotContain": [
+            "Use só um laço.",
+            "Não guarde os números: sem array de int nem lista."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n4 9 2 9 7\n",
+      "output": "Second largest: 7\n"
+    },
+    {
+      "input": "3\n5 5 5\n",
+      "output": "No second largest\n"
+    },
+    {
+      "input": "2\n1 2\n",
+      "output": "Second largest: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n42\n",
+      "output": "No second largest\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n-5 -1 -3 -1 -8 -2\n",
+      "output": "Second largest: -2\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n10 9 8 7 6\n",
+      "output": "Second largest: 9\n",
+      "hidden": true
+    },
+    {
+      "input": "4\n-2147483648 -2147483648 -2147483648 0\n",
+      "output": "Second largest: -2147483648\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "one-pass",
+      "title": "One pass, no array",
+      "description": "Use a single loop and no `int` array or list: update the two trackers as you read each number.",
+      "hint": "Parse each number inside the same loop that compares it.",
+      "mustNotContain": [
+        {
+          "pattern": "\\b(for|foreach|while)\\b[\\s\\S]*\\b(for|foreach|while)\\b",
+          "message": "Use only one loop."
+        },
+        {
+          "pattern": "\\bnew\\s+int\\s*\\[|\\bList\\b|\\bToArray\\b",
+          "message": "Don't store the numbers: no int array or list."
+        }
+      ]
+    }
+  ]
+}

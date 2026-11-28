@@ -1,0 +1,65 @@
+{
+  "title": "Ticket Queue (Queue)",
+  "topic": "CsCollections",
+  "difficulty": "Medium",
+  "order": 6,
+  "basedOn": "ticket-queue",
+  "hints": [
+    "line.Enqueue(name) joins at the back; line.Count is then their position.",
+    "line.TryDequeue(out string next) takes the person at the front, or returns false when nobody is waiting.",
+    "A foreach over the queue (or string.Join) goes from front to back."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bQueue\\s*<",
+      "message": "Use a Queue<string>."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bList\\s*<|RemoveAt\\s*\\(\\s*0\\s*\\)",
+      "message": "Use a Queue, not a List."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Fila de atendimento (Queue)",
+      "hints": [
+        "line.Enqueue(name) entra no fim; line.Count é então a posição.",
+        "line.TryDequeue(out string next) tira a pessoa da frente, ou devolve false quando ninguém espera.",
+        "Um foreach na fila (ou string.Join) vai da frente para o fim."
+      ],
+      "mustContain": [
+        "Use uma Queue<string>."
+      ],
+      "mustNotContain": [
+        "Use uma Queue, não uma List."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "6\narrive Ana\narrive Bia\nstatus\nserve\narrive Caio\nstatus\n",
+      "output": "Ana joined at position 1\nBia joined at position 2\nWaiting: Ana, Bia\nServing Ana\nCaio joined at position 2\nWaiting: Bia, Caio\n"
+    },
+    {
+      "input": "2\nserve\nstatus\n",
+      "output": "No one waiting\nWaiting: nobody\n"
+    },
+    {
+      "input": "7\narrive A\nserve\nserve\narrive B\narrive C\narrive D\nstatus\n",
+      "output": "A joined at position 1\nServing A\nNo one waiting\nB joined at position 1\nC joined at position 2\nD joined at position 3\nWaiting: B, C, D\n",
+      "hidden": true
+    },
+    {
+      "input": "5\narrive Zed\nstatus\nserve\nstatus\nserve\n",
+      "output": "Zed joined at position 1\nWaiting: Zed\nServing Zed\nWaiting: nobody\nNo one waiting\n",
+      "hidden": true
+    },
+    {
+      "input": "4\narrive P1\narrive P2\nserve\nserve\n",
+      "output": "P1 joined at position 1\nP2 joined at position 2\nServing P1\nServing P2\n",
+      "hidden": true
+    }
+  ]
+}

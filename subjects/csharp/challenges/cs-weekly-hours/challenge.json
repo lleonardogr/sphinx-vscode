@@ -1,0 +1,61 @@
+{
+  "title": "Weekly Study Hours (enum)",
+  "topic": "CsCollections",
+  "difficulty": "Medium",
+  "order": 7,
+  "basedOn": "weekly-hours",
+  "hints": [
+    "Start every day at 0: foreach (Day day in Enum.GetValues<Day>()) hours[day] = 0;",
+    "Enum.Parse<Day>(\"MONDAY\") turns the text into a Day.",
+    "Go through Enum.GetValues<Day>() again to print in week order and find the busiest day (use > so the earliest day wins a tie)."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\benum\\s+Day\\b",
+      "message": "Keep the Day enum."
+    },
+    {
+      "pattern": "Dictionary\\s*<\\s*Day\\s*,",
+      "message": "Add up the hours in a Dictionary<Day, int>."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Horas de estudo na semana (enum)",
+      "hints": [
+        "Comece cada dia em 0: foreach (Day day in Enum.GetValues<Day>()) hours[day] = 0;",
+        "Enum.Parse<Day>(\"MONDAY\") transforma o texto num Day.",
+        "Percorra Enum.GetValues<Day>() de novo para imprimir na ordem da semana e achar o dia mais cheio (use > para o dia mais cedo ganhar um empate)."
+      ],
+      "mustContain": [
+        "Mantenha o enum Day.",
+        "Some as horas num Dictionary<Day, int>."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\nMONDAY 2\nWEDNESDAY 5\nMONDAY 1\n",
+      "output": "MONDAY: 3\nTUESDAY: 0\nWEDNESDAY: 5\nTHURSDAY: 0\nFRIDAY: 0\nSATURDAY: 0\nSUNDAY: 0\nBusiest: WEDNESDAY\n"
+    },
+    {
+      "input": "1\nSUNDAY 8\n",
+      "output": "MONDAY: 0\nTUESDAY: 0\nWEDNESDAY: 0\nTHURSDAY: 0\nFRIDAY: 0\nSATURDAY: 0\nSUNDAY: 8\nBusiest: SUNDAY\n"
+    },
+    {
+      "input": "4\nFRIDAY 3\nTUESDAY 3\nFRIDAY 1\nTUESDAY 1\n",
+      "output": "MONDAY: 0\nTUESDAY: 4\nWEDNESDAY: 0\nTHURSDAY: 0\nFRIDAY: 4\nSATURDAY: 0\nSUNDAY: 0\nBusiest: TUESDAY\n",
+      "hidden": true
+    },
+    {
+      "input": "7\nSUNDAY 1\nSATURDAY 2\nFRIDAY 3\nTHURSDAY 4\nWEDNESDAY 5\nTUESDAY 6\nMONDAY 7\n",
+      "output": "MONDAY: 7\nTUESDAY: 6\nWEDNESDAY: 5\nTHURSDAY: 4\nFRIDAY: 3\nSATURDAY: 2\nSUNDAY: 1\nBusiest: MONDAY\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nMONDAY 1\nSUNDAY 1\n",
+      "output": "MONDAY: 1\nTUESDAY: 0\nWEDNESDAY: 0\nTHURSDAY: 0\nFRIDAY: 0\nSATURDAY: 0\nSUNDAY: 1\nBusiest: MONDAY\n",
+      "hidden": true
+    }
+  ]
+}

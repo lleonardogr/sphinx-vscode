@@ -1,0 +1,89 @@
+{
+  "title": "Word Frequency (Dictionary)",
+  "topic": "CsCollections",
+  "difficulty": "Medium",
+  "order": 4,
+  "basedOn": "word-frequency",
+  "hints": [
+    "A SortedDictionary<string, int> keeps the words in alphabetical order.",
+    "counts[word] = counts.GetValueOrDefault(word) + 1; adds one.",
+    "foreach (var (word, count) in counts) lists each pair."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\b(Sorted)?Dictionary\\b",
+      "message": "Count the words in a Dictionary."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Frequência de palavras (Dictionary)",
+      "hints": [
+        "Um SortedDictionary<string, int> mantém as palavras em ordem alfabética.",
+        "counts[word] = counts.GetValueOrDefault(word) + 1; soma um.",
+        "foreach (var (word, count) in counts) lista cada par."
+      ],
+      "mustContain": [
+        "Conte as palavras num Dictionary."
+      ],
+      "bonus": [
+        {
+          "title": "Com LINQ",
+          "description": "Conte as palavras com o `GroupBy` do LINQ, sem nenhum laço (o Java faz isso com um stream e `Collectors.groupingBy`).",
+          "hint": "words.GroupBy(w => w).ToDictionary(g => g.Key, g => g.Count()) conta; um SortedDictionary feito a partir dele ordena, e Select com string.Join(\"\\n\", …) imprime.",
+          "mustContain": [
+            "Agrupe as palavras com GroupBy."
+          ],
+          "mustNotContain": [
+            "Sem laços: deixe o LINQ contar."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "the cat and the hat\n",
+      "output": "and: 1\ncat: 1\nhat: 1\nthe: 2\n"
+    },
+    {
+      "input": "b a b a c\n",
+      "output": "a: 2\nb: 2\nc: 1\n"
+    },
+    {
+      "input": "Hello hello HELLO\n",
+      "output": "hello: 3\n",
+      "hidden": true
+    },
+    {
+      "input": "one\n",
+      "output": "one: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "z y x z y z\n",
+      "output": "x: 1\ny: 2\nz: 3\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "streams",
+      "title": "With LINQ",
+      "description": "Count the words with LINQ's `GroupBy`, without any loop (Java does this with a stream and `Collectors.groupingBy`).",
+      "hint": "words.GroupBy(w => w).ToDictionary(g => g.Key, g => g.Count()) counts; a SortedDictionary built from it sorts, and Select plus string.Join(\"\\n\", …) prints.",
+      "mustContain": [
+        {
+          "pattern": "\\bGroupBy\\b",
+          "message": "Group the words with GroupBy."
+        }
+      ],
+      "mustNotContain": [
+        {
+          "pattern": "\\b(for|foreach|while)\\b",
+          "message": "No loops: let LINQ count."
+        }
+      ]
+    }
+  ]
+}

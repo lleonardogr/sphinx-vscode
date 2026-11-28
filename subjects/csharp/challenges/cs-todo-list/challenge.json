@@ -1,0 +1,54 @@
+{
+  "title": "To-Do List (List<T>)",
+  "topic": "CsCollections",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "todo-list",
+  "hints": [
+    "items.Add(x) adds at the end; items.Remove(x) removes the first x and returns true when it found one.",
+    "items.Count is the size; string.Join(\", \", items) prints the list."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bList\\s*<",
+      "message": "Keep the items in a List<string>."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Lista de tarefas (List<T>)",
+      "hints": [
+        "items.Add(x) adiciona no fim; items.Remove(x) tira o primeiro x e devolve true quando achou.",
+        "items.Count é o tamanho; string.Join(\", \", items) imprime a lista."
+      ],
+      "mustContain": [
+        "Guarde os itens numa List<string>."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "6\nadd milk\nadd eggs\nprint\nremove milk\ncount\nprint\n",
+      "output": "milk, eggs\nRemoved milk\nItems: 1\neggs\n"
+    },
+    {
+      "input": "3\nprint\nremove bread\ncount\n",
+      "output": "(empty)\nbread not found\nItems: 0\n"
+    },
+    {
+      "input": "5\nadd a\nadd a\nremove a\nprint\ncount\n",
+      "output": "Removed a\na\nItems: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "4\nadd x\nremove x\nremove x\nprint\n",
+      "output": "Removed x\nx not found\n(empty)\n",
+      "hidden": true
+    },
+    {
+      "input": "7\nadd pen\nadd cup\nadd pen\nremove pen\nprint\ncount\nremove cup\n",
+      "output": "Removed pen\ncup, pen\nItems: 2\nRemoved cup\n",
+      "hidden": true
+    }
+  ]
+}

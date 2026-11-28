@@ -1,0 +1,65 @@
+{
+  "title": "Phone Book (SortedDictionary)",
+  "topic": "CsCollections",
+  "difficulty": "Medium",
+  "order": 5,
+  "basedOn": "phone-book",
+  "hints": [
+    "A SortedDictionary<string, string> keeps the names sorted, so list needs no sorting.",
+    "book.ContainsKey(name) tells whether to print Added or Updated; book[name] = number does both.",
+    "book.Remove(name) returns false when the name wasn't there."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bSorted(Dictionary|List)\\b",
+      "message": "Keep the contacts in a SortedDictionary."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bSort\\s*\\(|\\bOrderBy",
+      "message": "Let the SortedDictionary keep the order: no sorting."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Agenda telefônica (SortedDictionary)",
+      "hints": [
+        "Um SortedDictionary<string, string> mantém os nomes ordenados, então list não precisa ordenar.",
+        "book.ContainsKey(name) diz se é Added ou Updated; book[name] = number faz os dois.",
+        "book.Remove(name) devolve false quando o nome não estava lá."
+      ],
+      "mustContain": [
+        "Guarde os contatos num SortedDictionary."
+      ],
+      "mustNotContain": [
+        "Deixe o SortedDictionary manter a ordem: sem ordenar."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "6\nadd Maria 5551234\nadd Ana 5559876\nfind Maria\nadd Maria 5550000\nlist\nfind Bruno\n",
+      "output": "Added Maria\nAdded Ana\nMaria: 5551234\nUpdated Maria\nAna: 5559876\nMaria: 5550000\nBruno not found\n"
+    },
+    {
+      "input": "3\nlist\nremove Ana\nfind Ana\n",
+      "output": "Phone book is empty\nAna not found\nAna not found\n"
+    },
+    {
+      "input": "7\nadd Zoe 1\nadd adam 2\nadd Bob 3\nlist\nremove Bob\nremove Bob\nlist\n",
+      "output": "Added Zoe\nAdded adam\nAdded Bob\nBob: 3\nZoe: 1\nadam: 2\nRemoved Bob\nBob not found\nZoe: 1\nadam: 2\n",
+      "hidden": true
+    },
+    {
+      "input": "4\nadd X 111\nremove X\nlist\nfind X\n",
+      "output": "Added X\nRemoved X\nPhone book is empty\nX not found\n",
+      "hidden": true
+    },
+    {
+      "input": "5\nadd Carla 900\nadd Carla 900\nadd Beto 800\nfind Carla\nlist\n",
+      "output": "Added Carla\nUpdated Carla\nAdded Beto\nCarla: 900\nBeto: 800\nCarla: 900\n",
+      "hidden": true
+    }
+  ]
+}
