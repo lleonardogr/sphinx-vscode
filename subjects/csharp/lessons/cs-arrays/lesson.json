@@ -1,0 +1,43 @@
+{
+  "title": "Arrays",
+  "topic": "CsArrays",
+  "order": 1,
+  "challenges": [
+    "cs-array-sum",
+    "cs-array-max-min",
+    "cs-reverse-array",
+    "cs-count-occurrences",
+    "cs-above-average",
+    "cs-second-largest",
+    "cs-rotate-array"
+  ],
+  "objectives": [
+    "Create arrays, read and write their elements by index, and walk them with for and foreach.",
+    "Know that an array variable holds a reference, so two variables can share one array."
+  ],
+  "readings": [
+    {
+      "title": "Arrays",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Single-dimensional arrays\" and \"Array element types\"; the other kinds come in the 2D lesson. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Arrays",
+      "objectives": [
+        "Criar arrays, ler e escrever seus elementos pelo índice, e percorrê-los com for e foreach.",
+        "Saber que uma variável de array guarda uma referência, então duas variáveis podem dividir um array."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Matrizes unidimensionais\" e \"Tipos de elemento de matriz\"; os outros tipos vêm na lição de arrays 2D. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

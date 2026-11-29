@@ -1,0 +1,38 @@
+{
+  "title": "Searching and Sorting",
+  "topic": "CsArrays",
+  "order": 2,
+  "challenges": [
+    "cs-bubble-sort",
+    "cs-binary-search"
+  ],
+  "objectives": [
+    "Sort an array with bubble sort, swapping neighbours, and know when it can stop.",
+    "Search a sorted array with binary search, halving the range at each step."
+  ],
+  "readings": [
+    {
+      "title": "Sorting",
+      "source": "VisuAlgo (National University of Singapore)",
+      "url": "https://visualgo.net/en/sorting",
+      "type": "interactive",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Pick Bubble Sort and run it on a small array, watching the swaps; then try Insertion Sort. The site is in English."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Buscar e ordenar",
+      "objectives": [
+        "Ordenar um array com o bubble sort, trocando vizinhos, e saber quando ele pode parar.",
+        "Buscar num array ordenado com a busca binária, cortando o intervalo pela metade a cada passo."
+      ],
+      "readings": [
+        {
+          "lookFor": "Escolha Bubble Sort e rode num array pequeno, observando as trocas; depois tente Insertion Sort. O site é em inglês."
+        }
+      ]
+    }
+  }
+}
