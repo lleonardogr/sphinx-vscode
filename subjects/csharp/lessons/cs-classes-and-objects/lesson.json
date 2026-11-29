@@ -1,0 +1,40 @@
+{
+  "title": "Classes and Objects",
+  "topic": "CsOOP",
+  "order": 1,
+  "challenges": [
+    "cs-person-class",
+    "cs-rectangle-class",
+    "cs-book-tostring",
+    "cs-id-generator"
+  ],
+  "objectives": [
+    "Write a class with fields, a constructor, methods and properties, and create objects from it.",
+    "Override ToString, and tell instance members from static ones."
+  ],
+  "readings": [
+    {
+      "title": "Classes",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Reference types\", \"Declaring classes\", \"Creating objects\" and \"Constructors and initialization\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Classes e objetos",
+      "objectives": [
+        "Escrever uma classe com campos, construtor, métodos e propriedades, e criar objetos a partir dela.",
+        "Sobrescrever ToString, e diferenciar membros de instância dos static."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Tipos de referência\", \"Declarando classes\", \"Criando objetos\" e \"Construtores e inicialização\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

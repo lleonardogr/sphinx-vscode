@@ -1,0 +1,39 @@
+{
+  "title": "Records, Enums and Equality",
+  "topic": "CsOOP",
+  "order": 4,
+  "challenges": [
+    "cs-points-as-records",
+    "cs-coins-enum",
+    "cs-equal-points"
+  ],
+  "objectives": [
+    "Use records for data, enums for fixed sets of values, and structs for small values.",
+    "Know when == compares references and when it compares values, and override Equals and GetHashCode."
+  ],
+  "readings": [
+    {
+      "title": "Introduction to record types in C#",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"When to use records\" and \"Value equality\"; then skim the enum page linked from \"Enumeration types\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Records, enums e igualdade",
+      "objectives": [
+        "Usar records para dados, enums para conjuntos fixos de valores, e structs para valores pequenos.",
+        "Saber quando == compara referências e quando compara valores, e sobrescrever Equals e GetHashCode."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Quando usar records\" e \"Igualdade de valor\"; depois passe os olhos na página de enums. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

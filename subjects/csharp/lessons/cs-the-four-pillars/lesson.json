@@ -1,0 +1,39 @@
+{
+  "title": "The Four Pillars of OOP",
+  "topic": "CsOOP",
+  "order": 2,
+  "challenges": [
+    "cs-bank-account",
+    "cs-shapes-inheritance",
+    "cs-payroll"
+  ],
+  "objectives": [
+    "Protect an object's data (encapsulation) and share code through a base class (inheritance).",
+    "Override virtual and abstract methods so one call runs each object's own version (polymorphism, abstraction)."
+  ],
+  "readings": [
+    {
+      "title": "Polymorphism",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read the first example (shapes) and \"Virtual members\"; then skim the Object-oriented programming overview page linked at the top. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Os quatro pilares da OO",
+      "objectives": [
+        "Proteger os dados de um objeto (encapsulamento) e compartilhar código por uma classe base (herança).",
+        "Sobrescrever métodos virtual e abstract para uma chamada rodar a versão de cada objeto (polimorfismo, abstração)."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia o primeiro exemplo (formas) e \"Membros virtuais\"; depois passe os olhos na página de visão geral de programação orientada a objetos, no link do topo. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}
