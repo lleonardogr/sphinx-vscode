@@ -1,0 +1,39 @@
+{
+  "title": "Characters and Indexes",
+  "topic": "CsStrings",
+  "order": 1,
+  "challenges": [
+    "cs-reverse-string",
+    "cs-count-vowels",
+    "cs-palindrome"
+  ],
+  "objectives": [
+    "Read characters by index, from the start (s[0]) and from the end (s[^1]), and walk a string with a loop.",
+    "Use char helpers like char.IsLetter and char.ToUpper, and remember that strings never change."
+  ],
+  "readings": [
+    {
+      "title": "Strings and string literals",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "Read up to \"Accessing individual characters\", including \"Immutability of strings\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Caracteres e índices",
+      "objectives": [
+        "Ler caracteres pelo índice, do começo (s[0]) e do fim (s[^1]), e percorrer uma string com um laço.",
+        "Usar ajudantes de char como char.IsLetter e char.ToUpper, e lembrar que strings nunca mudam."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia até \"Acessando caracteres individuais\", incluindo \"Imutabilidade de strings\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

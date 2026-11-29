@@ -1,0 +1,40 @@
+{
+  "title": "Parameters and Return Values",
+  "topic": "CsMethods",
+  "order": 1,
+  "challenges": [
+    "cs-max-of-three",
+    "cs-temperature-table",
+    "cs-power-method",
+    "cs-is-prime"
+  ],
+  "objectives": [
+    "Write methods with parameters that return a value, and call them.",
+    "Know that parameters get copies of values, and use default values and expression bodies."
+  ],
+  "readings": [
+    {
+      "title": "Methods in C#",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/methods",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "Read \"Method signatures\", \"Method invocation\" and \"Return values\"; skip the parts about classes for now. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Parâmetros e retorno",
+      "objectives": [
+        "Escrever métodos com parâmetros que devolvem um valor, e chamá-los.",
+        "Saber que os parâmetros recebem cópias dos valores, e usar valores padrão e corpos de expressão."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Assinaturas de método\", \"Invocação de método\" e \"Valores de retorno\"; pule as partes sobre classes por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}
