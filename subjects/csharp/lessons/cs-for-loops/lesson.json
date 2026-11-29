@@ -1,0 +1,40 @@
+{
+  "title": "for Loops",
+  "topic": "CsLoops",
+  "order": 1,
+  "challenges": [
+    "cs-count-to-n",
+    "cs-sum-1-to-n",
+    "cs-factorial",
+    "cs-fizzbuzz"
+  ],
+  "objectives": [
+    "Repeat code a known number of times with for, counting up or down.",
+    "Keep a running total or product across the rounds of a loop."
+  ],
+  "readings": [
+    {
+      "title": "Iteration statements",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"The for statement\" and \"The foreach statement\"; the while sections come in the next lesson. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Laços for",
+      "objectives": [
+        "Repetir código um número conhecido de vezes com for, contando para cima ou para baixo.",
+        "Manter um total ou produto acumulado ao longo das voltas de um laço."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"A instrução for\" e \"A instrução foreach\"; as seções de while vêm na próxima lição. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "if, else and Logic",
+  "topic": "CsConditionals",
+  "order": 1,
+  "challenges": [
+    "cs-even-or-odd",
+    "cs-largest-of-three",
+    "cs-grade-calculator",
+    "cs-leap-year",
+    "cs-triangle-classifier",
+    "cs-shipping-cost"
+  ],
+  "objectives": [
+    "Choose between paths with if, else if and else, in the right order.",
+    "Combine conditions with &&, || and !, and compare numbers and strings."
+  ],
+  "readings": [
+    {
+      "title": "Branches and loops: Introductory tutorial",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/branches-and-loops",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Make decisions using the if statement\" and \"Make if and else work together\", with && and ||. Stop before the loops. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "if, else e lógica",
+      "objectives": [
+        "Escolher entre caminhos com if, else if e else, na ordem certa.",
+        "Combinar condições com &&, || e !, e comparar números e strings."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Tomar decisões usando a instrução if\" e \"Fazer if e else trabalharem juntos\", com && e ||. Pare antes dos laços. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

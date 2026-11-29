@@ -18,3 +18,16 @@ An interpolated string, `$"…"`, puts values inside the text in braces.
 **Watch out:** a variable is created once, with its type (`int year = 1815;`); after that, use only its name (`year = 2015;`).
 
 <!-- readings -->
+
+## Coming from Java?
+
+The same idea, in each language:
+
+| Java | C# |
+|---|---|
+| `System.out.println(x);` or `IO.println(x);` | `Console.WriteLine(x);` |
+| `String name = "Ada";` | `string name = "Ada";` |
+| `boolean ok = true;` | `bool ok = true;` |
+| `"Total: " + total` | `$"Total: {total}"` |
+| `"%.2f".formatted(x)` | `$"{x:F2}"` |
+| `void main() { … }` | just the statements (top-level) |

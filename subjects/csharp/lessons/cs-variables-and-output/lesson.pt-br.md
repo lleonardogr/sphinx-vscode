@@ -18,3 +18,16 @@ Uma string interpolada, `$"…"`, põe valores dentro do texto, entre chaves.
 **Cuidado:** uma variável é criada uma vez, com o tipo (`int year = 1815;`); depois, use só o nome (`year = 2015;`).
 
 <!-- readings -->
+
+## Vindo do Java?
+
+A mesma ideia, em cada linguagem:
+
+| Java | C# |
+|---|---|
+| `System.out.println(x);` or `IO.println(x);` | `Console.WriteLine(x);` |
+| `String name = "Ada";` | `string name = "Ada";` |
+| `boolean ok = true;` | `bool ok = true;` |
+| `"Total: " + total` | `$"Total: {total}"` |
+| `"%.2f".formatted(x)` | `$"{x:F2}"` |
+| `void main() { … }` | só as instruções (nível superior) |

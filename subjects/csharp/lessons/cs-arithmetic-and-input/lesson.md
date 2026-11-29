@@ -16,3 +16,15 @@ Console.WriteLine($"{Math.Round(each)} rounded");
 **Watch out:** `7 / 2` is `3`, not `3.5`. Write `7 / 2.0` when you need the decimals.
 
 <!-- readings -->
+
+## Coming from Java?
+
+The same idea, in each language:
+
+| Java | C# |
+|---|---|
+| `Integer.parseInt(IO.readln())` | `int.Parse(Console.ReadLine())` |
+| `Double.parseDouble(text)` | `double.Parse(text)` |
+| `Math.round(2.5)` is `3` | `Math.Round(2.5)` is `2` (halves go to the even number) |
+| `Math.pow`, `Math.sqrt`, `Math.abs` | `Math.Pow`, `Math.Sqrt`, `Math.Abs` |
+| `NumberFormatException` | `FormatException` (or `OverflowException`) |

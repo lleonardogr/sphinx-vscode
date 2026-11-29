@@ -16,3 +16,15 @@ Console.WriteLine($"{Math.Round(each)} arredondado");
 **Cuidado:** `7 / 2` é `3`, não `3.5`. Escreva `7 / 2.0` quando precisar das casas decimais.
 
 <!-- readings -->
+
+## Vindo do Java?
+
+A mesma ideia, em cada linguagem:
+
+| Java | C# |
+|---|---|
+| `Integer.parseInt(IO.readln())` | `int.Parse(Console.ReadLine())` |
+| `Double.parseDouble(text)` | `double.Parse(text)` |
+| `Math.round(2.5)` é `3` | `Math.Round(2.5)` é `2` (as metades vão para o par) |
+| `Math.pow`, `Math.sqrt`, `Math.abs` | `Math.Pow`, `Math.Sqrt`, `Math.Abs` |
+| `NumberFormatException` | `FormatException` (ou `OverflowException`) |
