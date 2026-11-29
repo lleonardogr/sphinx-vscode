@@ -32,16 +32,17 @@ export function isSharedCell(code: string): boolean {
 export function cellProgram(shared: string[], code: string, isShared = isSharedCell(code), lang: CellLanguage = 'java'): { source: string; firstLine: number } {
   const prefix = shared.length ? `${shared.join('\n\n')}\n\n` : '';
   if (lang === 'csharp') {
-    // C#: top-level statements first, then the shared definitions (types must follow the statements). A cell
-    // needn't use every shared function, so "declared but never used" (CS8321) is off for them. A shared cell on
-    // its own gets a do-nothing statement, so the file still has an entry point.
-    const quiet = '#pragma warning disable CS8321';
-    const after = shared.length ? `\n\n${quiet}\n${shared.join('\n\n')}\n` : '\n';
-    if (isShared) {
-      const head = `_ = 0;\n${after}\n${shared.length ? '' : `${quiet}\n`}`;
-      return { source: `${head}${code}\n`, firstLine: head.split('\n').length };
-    }
-    return { source: `${code.replace(/\n$/, '')}\n${after}`, firstLine: 1 };
+    // C#: types (classes, records…) must come after every top-level statement, and local functions count as
+    // statements. So the shared cells' functions go first, then the cell (its statements, then its own types), then
+    // the shared cells' types. A cell needn't use every shared function, so "declared but never used" (CS8321) is
+    // off for those. A shared cell on its own gets a do-nothing statement, so the file still has an entry point.
+    const parts = shared.map(splitCSharpTypes);
+    const functions = parts.map(([f]) => f.trim()).filter(Boolean);
+    const types = parts.map(([, t]) => t.trim()).filter(Boolean);
+    const head = (functions.length ? `#pragma warning disable CS8321\n${functions.join('\n\n')}\n#pragma warning restore CS8321\n` : '') + (isShared ? '_ = 0;\n' : '');
+    const quietOwn = isShared ? '#pragma warning disable CS8321\n' : '';
+    const tail = types.length ? `\n${types.join('\n\n')}\n` : '';
+    return { source: `${head}${quietOwn}${code.replace(/\n$/, '')}\n${tail}`, firstLine: (head + quietOwn).split('\n').length };
   }
   if (lang === 'c') {
     // C: the usual headers, the shared definitions, then the cell (in int main(void) when it is only statements).
@@ -62,6 +63,27 @@ export function cellProgram(shared: string[], code: string, isShared = isSharedC
   }
   const whole = isWholeProgram(code);
   return { source: prefix + quizProgram(code), firstLine: before + (whole ? 1 : 2) };
+}
+
+/** The first type declaration at the start of a line (class, struct, record, interface or enum, with modifiers). */
+const CSHARP_TYPE = /^(?:(?:public|internal|static|abstract|sealed|partial|file|readonly)\s+)*(?:class|struct|record|interface|enum)\s+[A-Za-z_]/m;
+
+/**
+ * C# code split in two: what comes before its first type declaration (statements and local functions), and the
+ * types from there on, together with the comment lines right above the first one.
+ */
+export function splitCSharpTypes(code: string): [string, string] {
+  const found = CSHARP_TYPE.exec(code);
+  if (!found) {
+    return [code, ''];
+  }
+  const lines = code.slice(0, found.index).split('\n');
+  lines.pop();   // the empty piece before the type's own line
+  while (lines.length && /^\s*\/\//.test(lines[lines.length - 1])) {
+    lines.pop();
+  }
+  const cut = lines.reduce((n, l) => n + l.length + 1, 0);
+  return [code.slice(0, cut), code.slice(cut)];
 }
 
 /** A cell or notebook language id (VS Code's "java", "c", "csharp"; Jupyter's "C#" too), or undefined. */
