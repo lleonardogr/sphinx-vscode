@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { describe, it } from 'node:test';
 import { challengeLanguage, codeFileName, loadChallenge } from '../../challenges';
-import { MIN_DOTNET_MAJOR, checkCSharpSetup, compileCSharp, explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
+import { MIN_DOTNET_MAJOR, checkCSharpSetup, clearDotnetCache, compileCSharp, explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
 import { notebookProblems } from '../../notebookCells';
 import { quizProgram } from '../../quizzes';
 import { runChallengeCode } from '../../runner';
@@ -152,6 +152,22 @@ describe('C# runner', () => {
     assert.deepEqual(fs.readdirSync(dir), ['Main.cs'], 'nothing is added to the student\'s folder');
     if (built.ok) fs.rmSync(built.outDir, { recursive: true, force: true });
     fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('keeps looking past an SDK older than 10, and says why a dotnet that exists cannot start', async (t) => {
+    const real = await findDotnet();
+    if (process.platform === 'win32' || !real || real.major < MIN_DOTNET_MAJOR) return t.skip('needs a .NET 10 SDK and a Unix shell');
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sphinx-fake-dotnet-'));
+    const old = path.join(dir, 'dotnet-old');
+    fs.writeFileSync(old, '#!/bin/sh\necho "8.0.100 [/fake/sdk]"\n', { mode: 0o755 });
+    clearDotnetCache();
+    assert.equal((await findDotnet(old))?.version, real.version, 'an SDK 8 in the setting does not stop the search');
+    const broken = path.join(dir, 'dotnet-broken');
+    fs.writeFileSync(broken, 'not a program', { mode: 0o644 });
+    clearDotnetCache();
+    assert.equal((await findDotnet(broken))?.version, real.version, 'a dotnet that cannot start is skipped');
+    fs.rmSync(dir, { recursive: true, force: true });
+    clearDotnetCache();
   });
 });
 

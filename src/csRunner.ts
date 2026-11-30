@@ -103,31 +103,55 @@ export function newestSdk(listSdks: string): { version: string; major: number } 
   return newest && { version: newest.version, major: newest.key[0] };
 }
 
+/** A candidate that exists but could not start (no permission, a broken file…), kept for the "missing" message. */
+let startupProblem: string | undefined;
+
 async function probe(command: string): Promise<DotnetSdk | undefined> {
   const r = await exec(command, ['--list-sdks'], { cwd: os.tmpdir(), timeoutMs: 30_000, env: dotnetEnvironment() });
-  if (r.spawnError || r.code !== 0) {
+  if (r.spawnError) {
+    // ENOENT means "not here"; anything else (EACCES, EPERM…) means it is here but can't run, which installing
+    // the SDK again won't fix.
+    if ((r.spawnError as NodeJS.ErrnoException).code !== 'ENOENT') {
+      startupProblem ??= `${command}: ${r.spawnError.message}`;
+    }
+    return undefined;
+  }
+  if (r.code !== 0) {
     return undefined;
   }
   const newest = newestSdk(r.stdout);
   return newest && { command, ...newest };
 }
 
-/** The first dotnet with an SDK, preferring the setting; undefined when there is none. */
+/** True for a candidate written as a path (checked on disk first), false for a command name found through PATH. */
+function isPath(candidate: string): boolean {
+  return path.isAbsolute(candidate) || /[\\/]/.test(candidate);
+}
+
+/**
+ * The first dotnet with an SDK new enough (MIN_DOTNET_MAJOR), preferring the setting. When there is none, the first
+ * older SDK found (for the message), or undefined. Only a supported SDK is remembered, so installing one during
+ * the session is picked up on the next run.
+ */
 export function findDotnet(setting?: string): Promise<DotnetSdk | undefined> {
   const key = setting?.trim() ?? '';
   let found = sdkCache.get(key);
   if (!found) {
     found = (async () => {
+      startupProblem = undefined;
+      let outdated: DotnetSdk | undefined;
       for (const candidate of dotnetCandidates(setting)) {
-        if (candidate !== 'dotnet' && !fs.existsSync(candidate)) {
+        if (isPath(candidate) && !fs.existsSync(candidate)) {
           continue;
         }
         const sdk = await probe(candidate);
-        if (sdk) {
+        if (sdk && sdk.major >= MIN_DOTNET_MAJOR) {
           return sdk;
         }
+        outdated ??= sdk;
       }
-      return undefined;
+      sdkCache.delete(key);
+      return outdated;
     })();
     sdkCache.set(key, found);
   }
@@ -136,6 +160,12 @@ export function findDotnet(setting?: string): Promise<DotnetSdk | undefined> {
 
 /** What to tell a student with no SDK, or with one older than .NET 10. */
 export function dotnetMissing(sdk?: DotnetSdk): string {
+  if (!sdk && startupProblem) {
+    return tr(
+      `Found dotnet, but it could not start (${startupProblem}). Check that the file can be run, or point "sphinx.csharp.dotnet" in Settings to a dotnet that works.`,
+      `O dotnet foi encontrado, mas não conseguiu iniciar (${startupProblem}). Confira se o arquivo pode ser executado, ou aponte "sphinx.csharp.dotnet" nas configurações para um dotnet que funcione.`,
+    );
+  }
   return sdk
     ? tr(
         `C# challenges need the .NET ${MIN_DOTNET_MAJOR} SDK or newer, but the newest one installed is ${sdk.version}. Install a newer SDK from https://dotnet.microsoft.com/download, then restart VS Code.`,
@@ -180,8 +210,10 @@ export async function compileCSharp(file: string, sdk: DotnetSdk | undefined): P
   const name = path.basename(file);
   const build = await exec(
     sdk.command,
-    ['build', name, '-o', outDir, '-nologo', '-v', 'q', '-clp:NoSummary', '-p:Nullable=disable', `-p:PreferredUILang=${uiLanguage()}`, `-p:DirectoryBuildPropsPath=${consoleSupportProps()}`],
-    { cwd: path.dirname(file), timeoutMs: 180_000, env: dotnetEnvironment() },
+    ['build', path.resolve(file), '-o', outDir, '-nologo', '-v', 'q', '-clp:NoSummary', '-p:Nullable=disable', `-p:PreferredUILang=${uiLanguage()}`, `-p:DirectoryBuildPropsPath=${consoleSupportProps()}`],
+    // From Sphinx's own folder: the dotnet command picks its SDK from a global.json in the working folder or above,
+    // and one above the student's folder could pin an SDK older than the one checked here.
+    { cwd: outDir, timeoutMs: 180_000, env: dotnetEnvironment() },
   );
   const raw = (build.stdout + build.stderr).trim();
   const { errors, warnings } = parseDotnetOutput(raw, name);
