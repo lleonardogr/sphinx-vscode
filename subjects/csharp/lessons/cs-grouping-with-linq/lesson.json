@@ -1,0 +1,39 @@
+{
+  "title": "Grouping with LINQ",
+  "topic": "CsLinq",
+  "order": 3,
+  "challenges": [
+    "cs-group-by-length",
+    "cs-pass-or-fail",
+    "cs-word-index"
+  ],
+  "objectives": [
+    "Group elements with GroupBy and ToLookup, and summarize each group.",
+    "Flatten nested sequences with SelectMany, and build dictionaries with ToDictionary."
+  ],
+  "readings": [
+    {
+      "title": "Grouping data (C#)",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/grouping-data",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read the GroupBy and ToLookup sections, with the method-syntax examples. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Agrupando com LINQ",
+      "objectives": [
+        "Agrupar elementos com GroupBy e ToLookup, e resumir cada grupo.",
+        "Achatar sequências aninhadas com SelectMany, e montar dicionários com ToDictionary."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia as seções de GroupBy e ToLookup, com os exemplos na sintaxe de métodos. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

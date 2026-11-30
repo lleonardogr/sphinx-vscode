@@ -1,0 +1,39 @@
+{
+  "title": "try and catch",
+  "topic": "CsExceptions",
+  "order": 1,
+  "challenges": [
+    "cs-safe-division",
+    "cs-parse-numbers",
+    "cs-ask-until-valid"
+  ],
+  "objectives": [
+    "Catch the exceptions a program can expect with try and catch, and keep going.",
+    "Pick the right exception types, order the catch blocks, and use finally and TryParse."
+  ],
+  "readings": [
+    {
+      "title": "Exceptions and exception handling",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read the overview and \"Exceptions overview\"; then follow the link to \"Use exceptions\" for try and catch. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "try e catch",
+      "objectives": [
+        "Capturar as exceções que um programa pode esperar com try e catch, e continuar.",
+        "Escolher os tipos certos de exceção, ordenar os blocos catch, e usar finally e TryParse."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia a visão geral e \"Visão geral das exceções\"; depois siga o link para \"Usar exceções\" para ver try e catch. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}
