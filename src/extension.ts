@@ -143,7 +143,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     allowedToOpen(quiz, quiz.title, !!quizProgress.get(quiz.id)),
   );
   const lessonPanel = new LessonPanel(context.extensionUri, (msg, lesson) => void onLessonMessage(msg.type, lesson));
-  const treeView = vscode.window.createTreeView('sphinx.list', { treeDataProvider: tree });
+  const treeView = vscode.window.createTreeView('sphinx.list', { treeDataProvider: tree, showCollapseAll: true });
 
   // Student or teacher view. Both live in the Sphinx sidebar; a context key shows one of them.
   const VIEW_KEY = 'sphinx.view';
@@ -189,7 +189,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   context.subscriptions.push({ dispose: () => classPanel.dispose() });
   /** Exams whose preview was started in this session (later sessions find them through their saved state). */
   const previewing = new Set<string>();
-  const teacherView = vscode.window.createTreeView('sphinx.teacher', { treeDataProvider: teacherTree });
+  const teacherView = vscode.window.createTreeView('sphinx.teacher', { treeDataProvider: teacherTree, showCollapseAll: true });
   const currentView = (): 'student' | 'teacher' => (store.get<string>(VIEW_KEY) === 'teacher' ? 'teacher' : 'student');
   async function setView(view: 'student' | 'teacher'): Promise<void> {
     await store.update(VIEW_KEY, view);
