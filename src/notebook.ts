@@ -10,7 +10,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { Challenge } from './challenges';
 import { tr } from './i18n';
-import { CELL_TIME_LIMIT_MS, CellLanguage, cellChallenge, cellProgram, isSharedCell, runCellSource } from './notebookCells';
+import { CELL_TIME_LIMIT_MS, CellLanguage, cellChallenge, cellLanguageId, cellProgram, isSharedCell, runCellSource } from './notebookCells';
 import { RunOutcome, TestResult } from './runner';
 
 export const CONTROLLER_ID = 'sphinx-java';
@@ -25,10 +25,12 @@ export interface NotebookHost {
   onCellRan(notebook: vscode.NotebookDocument): void;
 }
 
-/** A cell's language: C cells are marked "c" in the notebook; everything else runs as Java. */
+/** A cell's language: C cells are marked "c" and C# cells "csharp"; everything else runs as Java. */
 function cellLanguage(cell: vscode.NotebookCell): CellLanguage {
-  return cell.document.languageId === 'c' ? 'c' : 'java';
+  return cellLanguageId(cell.document.languageId) ?? 'java';
 }
+
+const LANGUAGE_NAMES: Record<CellLanguage, string> = { java: 'Java', c: 'C', csharp: 'C#' };
 
 function problemOutput(outcome: RunOutcome, firstLine: number): vscode.NotebookCellOutput | undefined {
   if (outcome.kind === 'toolMissing') {
@@ -67,7 +69,7 @@ function testLine(r: TestResult): string {
 
 export function registerNotebookController(host: NotebookHost): vscode.NotebookController {
   const controller = vscode.notebooks.createNotebookController(CONTROLLER_ID, 'jupyter-notebook', 'Sphinx');
-  controller.supportedLanguages = ['java', 'c'];
+  controller.supportedLanguages = ['java', 'c', 'csharp'];
   controller.supportsExecutionOrder = true;
   controller.description = tr('Runs Java and C cells with your JDK and C compiler', 'Roda células Java e C com o seu JDK e compilador de C');
   let order = 0;
@@ -137,7 +139,7 @@ export function registerNotebookController(host: NotebookHost): vscode.NotebookC
     const c = host.findChallenge(id);
     const lang = cellLanguage(cell);
     if (!c || c.language !== lang) {
-      await execution.replaceOutput(new vscode.NotebookCellOutput([vscode.NotebookCellOutputItem.stderr(tr(`No ${lang === 'c' ? 'C' : 'Java'} challenge called "${id}".`, `Nenhum desafio em ${lang === 'c' ? 'C' : 'Java'} chamado "${id}".`))]));
+      await execution.replaceOutput(new vscode.NotebookCellOutput([vscode.NotebookCellOutputItem.stderr(tr(`No ${LANGUAGE_NAMES[lang]} challenge called "${id}".`, `Nenhum desafio em ${LANGUAGE_NAMES[lang]} chamado "${id}".`))]));
       return false;
     }
     const outcome = await runCellSource(code, { tests: c.tests, mustContain: c.mustContain, mustNotContain: c.mustNotContain, timeLimitMs: c.timeLimitMs, ...host.runnerOptions() }, lang);

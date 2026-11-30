@@ -34,8 +34,23 @@ describe('built-in content', () => {
     assert.equal(new Set(ids).size, ids.length);
   });
 
-  it('has the 100 challenges of the Java learning path', () => {
-    assert.equal(java.length, 100);
+  it('has the 101 challenges of the Java learning path', () => {
+    assert.equal(java.length, 101);
+  });
+
+  it('keeps each C# challenge on the tests of the Java challenge it comes from', () => {
+    // The C# path reuses Java's problems ("basedOn"): only the code changes, so the tests must not drift.
+    const csharp = challenges.filter((c) => subjectOf(c) === 'csharp');
+    assert.equal(csharp.length, 98, 'every Java challenge and test has its C# version');
+    // A C# record prints as Point { X = 1, Y = 2 }, Java's as Point[x=1, y=2]: same inputs, outputs from C#.
+    const ownOutputs = new Set(['cs-points-as-records']);
+    for (const c of csharp) {
+      const basedOn = JSON.parse(fs.readFileSync(path.join(c.dir, 'challenge.json'), 'utf8')).basedOn as string;
+      const original = java.find((j) => j.id === basedOn) ?? challenges.find((j) => j.id === basedOn && subjectOf(j) === 'java');
+      assert.ok(original, `${c.id}: basedOn "${basedOn}" is not a Java challenge`);
+      const tests = (x: typeof c) => x.tests.map((t) => ({ input: t.input, output: ownOutputs.has(c.id) ? '' : t.output, hidden: !!t.hidden }));
+      assert.deepEqual(tests(c), tests(original), `${c.id} has different tests from ${basedOn}`);
+    }
   });
 
   it('uses unique ids', () => {

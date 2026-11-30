@@ -1,0 +1,38 @@
+{
+  "title": "2D Arrays",
+  "topic": "CsArrays",
+  "order": 3,
+  "challenges": [
+    "cs-matrix-sums",
+    "cs-tic-tac-toe-winner"
+  ],
+  "objectives": [
+    "Store a grid in a rectangular array (int[,]) and walk it with two nested loops.",
+    "Know jagged arrays (int[][]), arrays of rows, and when each kind fits."
+  ],
+  "readings": [
+    {
+      "title": "Arrays",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"Multidimensional arrays\" and \"Jagged arrays\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Arrays 2D",
+      "objectives": [
+        "Guardar uma grade num array retangular (int[,]) e percorrê-la com dois laços aninhados.",
+        "Conhecer os arrays irregulares (int[][]), arrays de linhas, e quando cada tipo serve."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Matrizes multidimensionais\" e \"Matrizes denteadas\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Guess the Number",
+  "topic": "CsLoops",
+  "difficulty": "Medium",
+  "order": 10,
+  "basedOn": "guess-the-number",
+  "hints": [
+    "Keep reading guesses while the guess isn't the secret.",
+    "Count every guess, the right one included."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bwhile\\b|\\bfor\\b",
+      "message": "Use a loop to read the guesses."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Adivinhe o número",
+      "hints": [
+        "Continue lendo palpites enquanto o palpite não for o segredo.",
+        "Conte todos os palpites, inclusive o certo."
+      ],
+      "mustContain": [
+        "Use um laço para ler os palpites."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "42\n50\n25\n42\n",
+      "output": "Too high\nToo low\nCorrect! You needed 3 guesses.\n"
+    },
+    {
+      "input": "7\n7\n",
+      "output": "Correct! You needed 1 guesses.\n"
+    },
+    {
+      "input": "100\n1\n50\n75\n88\n94\n97\n99\n100\n",
+      "output": "Too low\nToo low\nToo low\nToo low\nToo low\nToo low\nToo low\nCorrect! You needed 8 guesses.\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n2\n1\n",
+      "output": "Too high\nCorrect! You needed 2 guesses.\n",
+      "hidden": true
+    },
+    {
+      "input": "60\n30\n90\n60\n",
+      "output": "Too low\nToo high\nCorrect! You needed 3 guesses.\n",
+      "hidden": true
+    },
+    {
+      "input": "13\n12\n14\n13\n",
+      "output": "Too low\nToo high\nCorrect! You needed 3 guesses.\n",
+      "hidden": true
+    }
+  ]
+}

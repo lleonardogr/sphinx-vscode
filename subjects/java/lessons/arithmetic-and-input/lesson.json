@@ -1,0 +1,41 @@
+{
+  "title": "Arithmetic and Input",
+  "topic": "Basics",
+  "order": 2,
+  "challenges": [
+    "arithmetic-operators",
+    "rectangle-area",
+    "temperature-converter",
+    "time-converter",
+    "split-the-bill"
+  ],
+  "objectives": [
+    "Predict what + - * / and % give with whole numbers, and get decimals when you need them.",
+    "Turn a line the user typed into a number, and round or format the result."
+  ],
+  "readings": [
+    {
+      "title": "How to Use Operators in Java",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-use-operators-in-java",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "The arithmetic operators, then the assignment shortcuts (+=, ++). Notice what / does with two ints. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Aritmética e entrada",
+      "objectives": [
+        "Prever o que + - * / e % dão com números inteiros, e conseguir as casas decimais quando precisar.",
+        "Transformar uma linha digitada em número, e arredondar ou formatar o resultado."
+      ],
+      "readings": [
+        {
+          "lookFor": "Os operadores aritméticos, depois os atalhos de atribuição (+=, ++). Repare no que o / faz com dois ints. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  }
+}

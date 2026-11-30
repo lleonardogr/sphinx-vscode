@@ -1,0 +1,83 @@
+{
+  "title": "Title Case",
+  "topic": "CsStrings",
+  "difficulty": "Easy",
+  "order": 4,
+  "basedOn": "title-case",
+  "hints": [
+    "word[..1] is the first letter and word[1..] the rest (ranges).",
+    "Fix each word, then join them back with string.Join(\" \", words)."
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Letras iniciais maiúsculas",
+      "hints": [
+        "word[..1] é a primeira letra e word[1..] o resto (intervalos).",
+        "Arrume cada palavra e junte de volta com string.Join(\" \", words)."
+      ],
+      "bonus": [
+        {
+          "title": "Espaços bagunçados",
+          "description": "Texto de verdade tem espaços duplos e espaços no começo. Mantenha cada espaço exatamente onde está: `  hello   WORLD` vira `  Hello   World`.",
+          "hint": "Vá caractere por caractere, lembrando se o anterior era um espaço."
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "hello world\n",
+      "output": "Hello World\n"
+    },
+    {
+      "input": "the qUICK BROWN fox\n",
+      "output": "The Quick Brown Fox\n"
+    },
+    {
+      "input": "java\n",
+      "output": "Java\n",
+      "hidden": true
+    },
+    {
+      "input": "a b c\n",
+      "output": "A B C\n",
+      "hidden": true
+    },
+    {
+      "input": "LEARNING JAVA IS FUN\n",
+      "output": "Learning Java Is Fun\n",
+      "hidden": true
+    },
+    {
+      "input": "o rato roeu a roupa do rei\n",
+      "output": "O Rato Roeu A Roupa Do Rei\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "messy-spacing",
+      "title": "Messy spacing",
+      "description": "Real text has double spaces and spaces at the start. Keep every space exactly where it is: `  hello   WORLD` becomes `  Hello   World`.",
+      "hint": "Go character by character, remembering whether the previous one was a space.",
+      "tests": [
+        {
+          "input": "  hello   WORLD\n",
+          "output": "  Hello   World\n"
+        },
+        {
+          "input": "one  two\n",
+          "output": "One  Two\n"
+        },
+        {
+          "input": "   lots    of     space\n",
+          "output": "   Lots    Of     Space\n"
+        },
+        {
+          "input": "tRAILING spaces   \n",
+          "output": "Trailing Spaces\n"
+        }
+      ]
+    }
+  ]
+}

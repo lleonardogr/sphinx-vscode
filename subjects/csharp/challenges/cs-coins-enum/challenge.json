@@ -1,0 +1,64 @@
+{
+  "title": "Coins (enum)",
+  "topic": "CsOOP",
+  "difficulty": "Medium",
+  "order": 7,
+  "basedOn": "coins-enum",
+  "hints": [
+    "enum Coin { PENNY = 1, NICKEL = 5, DIME = 10, QUARTER = 25 }",
+    "(int)coin gives its number, here its cents."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\benum\\s+Coin\\b",
+      "message": "Keep the enum Coin."
+    },
+    {
+      "pattern": "PENNY\\s*=\\s*1\\b",
+      "message": "Give each coin its cents: PENNY = 1, …"
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Moedas (enum)",
+      "hints": [
+        "enum Coin { PENNY = 1, NICKEL = 5, DIME = 10, QUARTER = 25 }",
+        "(int)coin dá o número dele, aqui os centavos."
+      ],
+      "mustContain": [
+        "Mantenha o enum Coin.",
+        "Dê a cada moeda os seus centavos: PENNY = 1, …"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "quarter dime dime penny\n",
+      "output": "PENNY x1\nDIME x2\nQUARTER x1\nTotal: 46 cents\n"
+    },
+    {
+      "input": "euro QUARTER\n",
+      "output": "Unknown coin: euro\nQUARTER x1\nTotal: 25 cents\n"
+    },
+    {
+      "input": "penny\n",
+      "output": "PENNY x1\nTotal: 1 cents\n",
+      "hidden": true
+    },
+    {
+      "input": "nickel Nickel NICKEL dime\n",
+      "output": "NICKEL x3\nDIME x1\nTotal: 25 cents\n",
+      "hidden": true
+    },
+    {
+      "input": "peso yen\n",
+      "output": "Unknown coin: peso\nUnknown coin: yen\nTotal: 0 cents\n",
+      "hidden": true
+    },
+    {
+      "input": "quarter quarter quarter quarter penny dime nickel\n",
+      "output": "PENNY x1\nNICKEL x1\nDIME x1\nQUARTER x4\nTotal: 116 cents\n",
+      "hidden": true
+    }
+  ]
+}

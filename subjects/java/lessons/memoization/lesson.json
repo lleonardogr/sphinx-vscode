@@ -1,0 +1,37 @@
+{
+  "title": "Memoization",
+  "topic": "Recursion",
+  "order": 2,
+  "challenges": [
+    "fibonacci"
+  ],
+  "objectives": [
+    "Spot a recursive method that solves the same smaller problems again and again.",
+    "Store each answer the first time (memoization), with a map or an array, to avoid the repeated calls."
+  ],
+  "readings": [
+    {
+      "title": "Recursion Tree and DAG",
+      "source": "VisuAlgo",
+      "url": "https://visualgo.net/en/recursion",
+      "type": "interactive",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Pick a recursion with two calls, such as Fibonacci, and draw its recursion tree: count the repeated nodes. Then switch to the DAG view, which draws each subproblem once, as memoization does."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Memoização",
+      "objectives": [
+        "Perceber um método recursivo que resolve os mesmos problemas menores de novo e de novo.",
+        "Guardar cada resposta na primeira vez (memoização), com um map ou um array, para evitar as chamadas repetidas."
+      ],
+      "readings": [
+        {
+          "lookFor": "Escolha uma recursão com duas chamadas, como Fibonacci, e desenhe a árvore de recursão: conte os nós repetidos. Depois mude para a visão DAG, que desenha cada subproblema uma vez, como a memoização faz."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "C# Exceptions Quiz",
+  "topic": "CsExceptions",
+  "description": "try, catch, finally and throw. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "try\n{\n    int zero = 0;\n    Console.WriteLine(10 / zero);\n}\ncatch (DivideByZeroException)\n{\n    Console.WriteLine(\"oops\");\n}\n",
+      "answer": "oops",
+      "explanation": "Dividing an `int` by zero throws a `DivideByZeroException`, which the `catch` handles."
+    },
+    {
+      "type": "output",
+      "code": "try\n{\n    Console.Write(\"a\");\n    int.Parse(\"x\");\n    Console.Write(\"b\");\n}\ncatch (FormatException)\n{\n    Console.Write(\"c\");\n}\nfinally\n{\n    Console.Write(\"d\");\n}\n",
+      "answer": "acd",
+      "explanation": "The exception skips the rest of the `try`; `finally` always runs at the end."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which exception does `int.Parse(\"99999999999\")` throw?",
+      "options": [
+        "`FormatException`",
+        "`OverflowException`",
+        "`ArgumentException`",
+        "none: it gives `int.MaxValue`"
+      ],
+      "answer": 1,
+      "explanation": "The text is a number, but too big for an `int`. Text that isn't a number gives a `FormatException`."
+    },
+    {
+      "type": "output",
+      "code": "try\n{\n    throw new ArgumentException(\"bad age\");\n}\ncatch (ArgumentException e)\n{\n    Console.WriteLine(e.Message);\n}\n",
+      "answer": "bad age",
+      "explanation": "`e.Message` is the text given when the exception was created."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "C# methods must declare the exceptions they can throw, like Java's `throws`.",
+      "answer": false,
+      "explanation": "C# has no checked exceptions: there is no `throws` clause."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(int.TryParse(\"12a\", out int n) ? n : -1);\n",
+      "answer": "-1",
+      "explanation": "`TryParse` returns `false` instead of throwing when the text isn't a number."
+    },
+    {
+      "type": "choice",
+      "prompt": "In which order should `catch (FormatException)` and `catch (Exception)` be written?",
+      "options": [
+        "`Exception` first",
+        "`FormatException` first",
+        "either order",
+        "they can't be together"
+      ],
+      "answer": 1,
+      "explanation": "The first matching `catch` wins, and `Exception` matches everything, so the specific one goes first. C# refuses the other order."
+    },
+    {
+      "type": "short",
+      "prompt": "Which keyword starts the block that always runs, error or not?",
+      "answer": [
+        "finally"
+      ],
+      "explanation": "`finally` runs after the `try` (and any `catch`), whatever happened."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de exceções em C#",
+      "description": "try, catch, finally e throw. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "Dividir um `int` por zero lança uma `DivideByZeroException`, que o `catch` trata."
+        },
+        {
+          "explanation": "A exceção pula o resto do `try`; o `finally` sempre roda no fim."
+        },
+        {
+          "prompt": "Que exceção `int.Parse(\"99999999999\")` lança?",
+          "options": [
+            "`FormatException`",
+            "`OverflowException`",
+            "`ArgumentException`",
+            "nenhuma: dá `int.MaxValue`"
+          ],
+          "explanation": "O texto é um número, mas grande demais para um `int`. Texto que não é número dá uma `FormatException`."
+        },
+        {
+          "explanation": "`e.Message` é o texto dado quando a exceção foi criada."
+        },
+        {
+          "prompt": "Métodos em C# precisam declarar as exceções que podem lançar, como o `throws` do Java.",
+          "explanation": "O C# não tem exceções verificadas: não existe a cláusula `throws`."
+        },
+        {
+          "explanation": "`TryParse` devolve `false` em vez de lançar exceção quando o texto não é número."
+        },
+        {
+          "prompt": "Em que ordem `catch (FormatException)` e `catch (Exception)` devem ser escritos?",
+          "options": [
+            "`Exception` primeiro",
+            "`FormatException` primeiro",
+            "tanto faz",
+            "não podem ficar juntos"
+          ],
+          "explanation": "O primeiro `catch` que bate ganha, e `Exception` bate com tudo, então o específico vem antes. O C# recusa a outra ordem."
+        },
+        {
+          "prompt": "Qual palavra-chave começa o bloco que sempre roda, com erro ou sem?",
+          "explanation": "`finally` roda depois do `try` (e de algum `catch`), aconteça o que acontecer."
+        }
+      ]
+    }
+  }
+}

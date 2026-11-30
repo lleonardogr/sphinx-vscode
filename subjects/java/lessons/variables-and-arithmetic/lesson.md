@@ -1,22 +1,21 @@
 ## In short
 
-A program runs its lines from top to bottom. A **variable** is a named box for a value, and its **type** says what fits in it: `int` for whole numbers, `double` for numbers with decimals, `String` for text.
+A program runs its lines from top to bottom. `IO.println(...)` prints and ends the line. A **variable** is a named box for a value, and its **type** says what fits in it: `int` (whole numbers), `double` (decimals), `String` (text), `boolean` (true or false), `char` (one character).
 
 ```java
 void main() {
-    String name = IO.readln();
-    int eggs = Integer.parseInt(IO.readln());
+    String name = "Ada";
+    int year = 1815;
+    double height = 1.65;
     IO.println("Hi, " + name + "!");
-    IO.println("Boxes of 6: " + eggs / 6);
-    IO.println("Left over: " + eggs % 6);
-    IO.println("Half a box: " + 6 / 2.0);
+    IO.println(name + " was born in " + year + " and was " + height + " m tall");
+    year = year + 200;
+    IO.println(year);
 }
 ```
 
-- `+` adds numbers and joins text.
-- `/` between two `int`s keeps only the whole part: `17 / 6` is `2`. `%` gives the remainder: `17 % 6` is `5`.
-- `IO.readln()` reads a line as text; `Integer.parseInt` and `Double.parseDouble` turn it into a number.
+`+` joins text with any value. Giving a variable a new value replaces the old one.
 
-**Watch out:** `7 / 2` is `3`, not `3.5`. Write `7 / 2.0` when you need the decimals.
+**Watch out:** a variable is created once, with its type (`int year = 1815;`); after that, use only its name (`year = 2015;`).
 
 <!-- readings -->

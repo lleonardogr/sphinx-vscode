@@ -292,7 +292,7 @@ def reading(title, source, url, type, minutes, look_for, look_for_pt, lang='en')
             {'lookFor': look_for_pt})
 
 
-def reading_guide(folder, *, title, title_pt, topic, order, objectives, objectives_pt, readings, md, md_pt, files=None, requires=None):
+def reading_guide(folder, *, title, title_pt, topic, order, objectives, objectives_pt, readings, md, md_pt, challenges=None, files=None, requires=None):
     """Writes a reading guide: lesson.json, lesson.md and lesson.pt-br.md (with a <!-- readings --> line
     where the cards go), plus extra files such as diagram.svg and diagram.pt-br.svg."""
     assert 3 <= len(objectives) <= 5 and len(objectives) == len(objectives_pt), 'a unit has 3 to 5 objectives, in both languages'
@@ -302,6 +302,8 @@ def reading_guide(folder, *, title, title_pt, topic, order, objectives, objectiv
     meta = {'title': title, 'topic': topic, 'order': order}
     if requires:
         meta['requires'] = requires
+    if challenges:
+        meta['challenges'] = challenges   # the unit's challenges that practise this lesson, shown right after it
     meta.update({'objectives': objectives, 'readings': [r for r, _ in readings],
                  'translations': {'pt-br': {'title': title_pt, 'objectives': objectives_pt, 'readings': [p for _, p in readings]}}})
     _write_json(f'{d}/lesson.json', meta)
@@ -315,7 +317,7 @@ def reading_guide(folder, *, title, title_pt, topic, order, objectives, objectiv
     return d
 
 
-def quick_guide(folder, *, title, title_pt, topic, order, objectives, objectives_pt, readings, md, md_pt, requires=None):
+def quick_guide(folder, *, title, title_pt, topic, order, objectives, objectives_pt, readings, md, md_pt, challenges=None, requires=None):
     """Writes a quick guide, the reading guide of a programming subject: 2 or 3 objectives, 1 reading (plus
     an optional video), and a lesson.md with a short "In short", one code example and a "Watch out" line."""
     assert 2 <= len(objectives) <= 3 and len(objectives) == len(objectives_pt), 'a quick guide has 2 or 3 objectives, in both languages'
@@ -325,6 +327,8 @@ def quick_guide(folder, *, title, title_pt, topic, order, objectives, objectives
     meta = {'title': title, 'topic': topic, 'order': order}
     if requires:
         meta['requires'] = requires
+    if challenges:
+        meta['challenges'] = challenges   # the unit's challenges that practise this lesson, shown right after it
     meta.update({'objectives': objectives, 'readings': [r for r, _ in readings],
                  'translations': {'pt-br': {'title': title_pt, 'objectives': objectives_pt, 'readings': [p for _, p in readings]}}})
     _write_json(f'{d}/lesson.json', meta)
@@ -396,6 +400,19 @@ def java_exercise(title, title_pt, task, task_pt, signature, default, todo, todo
                        starter('pt', todo_pt), program('pt', body))
 
 
+def csharp_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt, body, checks, before=''):
+    """nb_exercise() for a C# method, like java_exercise(): checks are (label, label_pt, call, expected) tuples run
+    with Check(). In a C# file the statements come first, so the checks go on top, then the method (a local
+    function), then `before` (records and classes, which must come last)."""
+    def program(lang, inside):
+        lines = '\n'.join(f'Check({_literal(lp if lang == "pt" else le)}, {call}, {exp});' for le, lp, call, exp in checks)
+        types = f'\n\n{before.strip()}' if before.strip() else ''
+        return f'{lines}\n\n{signature}\n{{\n{_indent(inside)}\n}}{types}'
+    starter = lambda lang, todo_text: program(lang, f'// TODO: {todo_text}' + (f'\nreturn {default};' if default is not None else ''))
+    return nb_exercise(title, title_pt, task, task_pt, starter('en', todo), program('en', body),
+                       starter('pt', todo_pt), program('pt', body))
+
+
 def c_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt, body, checks, before=''):
     """nb_exercise() for a C function, like java_exercise(). checks: (label, label_pt, call, expected) tuples;
     an expected value in double quotes is compared with check_str, anything else with check_int. A check can also
@@ -417,6 +434,32 @@ def c_exercise(title, title_pt, task, task_pt, signature, default, todo, todo_pt
 
 
 _NB_CHECK = {
+    'csharp': {
+        'en': """// shared: Check(...) prints ✓ or ✗; the exercises below use it
+void Check(string what, object actual, object expected)
+{
+    if (object.Equals(actual, expected))
+    {
+        Console.WriteLine($"✓ {what}");
+    }
+    else
+    {
+        Console.WriteLine($"✗ {what}: expected {expected}, got {actual}");
+    }
+}""",
+        'pt-br': """// shared: Check(...) imprime ✓ ou ✗; os exercícios abaixo usam
+void Check(string what, object actual, object expected)
+{
+    if (object.Equals(actual, expected))
+    {
+        Console.WriteLine($"✓ {what}");
+    }
+    else
+    {
+        Console.WriteLine($"✗ {what}: esperado {expected}, veio {actual}");
+    }
+}""",
+    },
     'java': {
         'en': """// shared: check(...) prints ✓ or ✗; the exercises below use it
 void check(String what, Object actual, Object expected) {
@@ -515,7 +558,7 @@ def _nb_cell(kind, text, language='java'):
 
 def _unit_challenges(subject_dir, unit):
     """The challenges of a unit, then the test that closes it, in path order: from the subject's folder, and from the
-    repository's top-level challenges/ and tests/ (Java Programming's content lives there)."""
+    repository's top-level challenges/ and tests/ (Introduction to Programming (Java)'s content lives there)."""
     found = []
     for kind, base in [(k, os.path.join(d, k)) for d in (subject_dir, REPO) for k in ('challenges', 'tests')]:
         for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
@@ -524,9 +567,30 @@ def _unit_challenges(subject_dir, unit):
                 continue
             meta = json.load(open(meta_path, encoding='utf8'))
             if meta.get('topic') == unit or (meta.get('topic') == 'Tests' and meta.get('unit') == unit):
-                found.append((kind == 'tests', meta.get('order', 0), name, meta, os.path.join(base, name)))
+                found.append((kind == 'tests', meta.get('order', 0), meta.get('id', name), meta, os.path.join(base, name)))   # the loader's id
     found = list({f[2]: f for f in found}.values())
     return [(name, meta, folder, is_test) for is_test, _, name, meta, folder in sorted(found)]
+
+
+def _lesson_practice(d, subject_dir, meta):
+    """The challenges a lesson's Practice list shows. A lesson that lists its challenges (lesson.json
+    "challenges") shows those; the unit's last lesson also shows the challenges no lesson lists and the test.
+    Without lists, every lesson shows the whole unit."""
+    unit = _unit_challenges(subject_dir, meta['topic'])
+    siblings = []
+    lessons_dir = os.path.dirname(d)
+    for name in os.listdir(lessons_dir):
+        path = os.path.join(lessons_dir, name, 'lesson.json')
+        if os.path.exists(path):
+            other = json.load(open(path, encoding='utf8'))
+            if other.get('topic') == meta['topic']:
+                siblings.append(other)
+    claimed = {cid for other in siblings for cid in other.get('challenges', [])}
+    if not claimed:
+        return unit
+    last = meta.get('order', 0) == max(o.get('order', 0) for o in siblings)
+    mine = set(meta.get('challenges', []))
+    return [u for u in unit if u[0] in mine or (last and (u[0] not in claimed or u[3]))]
 
 
 def lesson_notebook(folder, insert=None, practice=True, steps=None):
@@ -542,8 +606,7 @@ def lesson_notebook(folder, insert=None, practice=True, steps=None):
     pt_meta = meta.get('translations', {}).get('pt-br', {})
     subject_dir = os.path.dirname(os.path.dirname(d))
     subject = json.load(open(os.path.join(subject_dir, 'subject.json'), encoding='utf8'))
-    language = 'c' if subject.get('language') == 'c' else 'java'
-    ext = 'c' if language == 'c' else 'java'
+    language = subject.get('language') if subject.get('language') in ('c', 'csharp') else 'java'
     insert = insert or {}
     for lang, md_file, out_file in (('en', 'lesson.md', 'lesson.ipynb'), ('pt-br', 'lesson.pt-br.md', 'lesson.pt-br.ipynb')):
         pick = (lambda en, pt: pt) if lang == 'pt-br' else (lambda en, pt: en)
@@ -604,7 +667,7 @@ def lesson_notebook(folder, insert=None, practice=True, steps=None):
         if after.strip():
             cells.append(_nb_cell('markdown', after.strip()))
         if practice and meta.get('topic'):
-            unit = _unit_challenges(subject_dir, meta['topic'])
+            unit = _lesson_practice(d, subject_dir, meta)
             items = []
             for name, cmeta, cfolder, is_test in unit:
                 ctitle = cmeta.get('translations', {}).get('pt-br', {}).get('title', cmeta['title']) if lang == 'pt-br' else cmeta['title']

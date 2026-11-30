@@ -1,0 +1,40 @@
+{
+  "title": "Dictionaries",
+  "topic": "CsCollections",
+  "order": 2,
+  "challenges": [
+    "cs-word-frequency",
+    "cs-phone-book",
+    "cs-weekly-hours",
+    "cs-most-common-words"
+  ],
+  "objectives": [
+    "Map keys to values with Dictionary<K, V>: add, update, look up safely and remove.",
+    "Count with a dictionary, and keep keys sorted with SortedDictionary."
+  ],
+  "readings": [
+    {
+      "title": "Commonly used collection types",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/commonly-used-collection-types",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read the introduction and \"Collections of key/value pairs\", then the table that says which collection to choose. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Dicionários",
+      "objectives": [
+        "Ligar chaves a valores com Dictionary<K, V>: adicionar, atualizar, buscar com segurança e remover.",
+        "Contar com um dicionário, e manter as chaves ordenadas com SortedDictionary."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia a introdução e \"Coleções de pares chave/valor\", depois a tabela que diz qual coleção escolher. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

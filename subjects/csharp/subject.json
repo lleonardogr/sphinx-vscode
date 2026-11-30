@@ -1,0 +1,84 @@
+{
+  "id": "csharp",
+  "title": "Introduction to Programming (C#)",
+  "kind": "programming",
+  "language": "csharp",
+  "order": 1.5,
+  "group": "Introduction to Programming",
+  "units": [
+    {
+      "key": "CsBasics",
+      "title": "Basics",
+      "icon": "symbol-variable"
+    },
+    {
+      "key": "CsConditionals",
+      "title": "Conditionals",
+      "icon": "git-compare"
+    },
+    {
+      "key": "CsLoops",
+      "title": "Loops",
+      "icon": "sync"
+    },
+    {
+      "key": "CsStrings",
+      "title": "Strings & Characters",
+      "icon": "symbol-string"
+    },
+    {
+      "key": "CsMethods",
+      "title": "Methods",
+      "icon": "symbol-method"
+    },
+    {
+      "key": "CsArrays",
+      "title": "Arrays",
+      "icon": "symbol-array"
+    },
+    {
+      "key": "CsCollections",
+      "title": "Collections",
+      "icon": "list-tree"
+    },
+    {
+      "key": "CsOOP",
+      "title": "Object-Oriented Programming",
+      "icon": "symbol-class"
+    },
+    {
+      "key": "CsExceptions",
+      "title": "Exceptions",
+      "icon": "warning"
+    },
+    {
+      "key": "CsRecursion",
+      "title": "Recursion",
+      "icon": "debug-restart"
+    },
+    {
+      "key": "CsLinq",
+      "title": "Lambdas & LINQ",
+      "icon": "filter"
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Introdução à programação (C#)",
+      "group": "Introdução à programação",
+      "units": {
+        "CsBasics": "Fundamentos",
+        "CsConditionals": "Condicionais",
+        "CsLoops": "Laços de repetição",
+        "CsStrings": "Strings e caracteres",
+        "CsMethods": "Métodos",
+        "CsArrays": "Arrays",
+        "CsCollections": "Coleções",
+        "CsOOP": "Orientação a objetos",
+        "CsExceptions": "Exceções",
+        "CsRecursion": "Recursão",
+        "CsLinq": "Lambdas e LINQ"
+      }
+    }
+  }
+}

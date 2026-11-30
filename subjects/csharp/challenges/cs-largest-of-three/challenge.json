@@ -1,0 +1,68 @@
+{
+  "title": "Largest of Three",
+  "topic": "CsConditionals",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "largest-of-three",
+  "hints": [
+    "Keep the largest so far in a variable, starting with a.",
+    "Compare it with b, then with c, and replace it when you find a bigger one."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bif\\b",
+      "message": "Use an if statement."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "Math\\s*\\.\\s*Max",
+      "message": "Compare the numbers with if instead of Math.Max."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "O maior de três",
+      "hints": [
+        "Guarde o maior até agora numa variável, começando com a.",
+        "Compare com b, depois com c, e troque quando achar um maior."
+      ],
+      "mustContain": [
+        "Use uma instrução if."
+      ],
+      "mustNotContain": [
+        "Compare os números com if em vez de Math.Max."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3 9 5\n",
+      "output": "9\n"
+    },
+    {
+      "input": "10 2 7\n",
+      "output": "10\n"
+    },
+    {
+      "input": "4 4 1\n",
+      "output": "4\n",
+      "hidden": true
+    },
+    {
+      "input": "-5 -2 -9\n",
+      "output": "-2\n",
+      "hidden": true
+    },
+    {
+      "input": "1 2 2\n",
+      "output": "2\n",
+      "hidden": true
+    },
+    {
+      "input": "0 0 0\n",
+      "output": "0\n",
+      "hidden": true
+    }
+  ]
+}

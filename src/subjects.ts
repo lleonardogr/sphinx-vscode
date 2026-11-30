@@ -1,4 +1,4 @@
-// Subjects: what students study (Java Programming, CS Fundamentals, …). Each subject is a folder with a
+// Subjects: what students study (Introduction to Programming (Java), CS Fundamentals, …). Each subject is a folder with a
 // subject.json that lists its units in teaching order, with their names and sidebar icons. Content
 // picks its unit with "topic" (or "unit" for tests); a unit belongs to exactly one subject, so the
 // unit decides the subject. No vscode dependency.
@@ -23,9 +23,12 @@ export interface SubjectDef {
   titles: Partial<Record<Lang, string>> & { en: string };
   kind: 'programming' | 'theory';
   /** The language its challenges are written in ("language" in subject.json): new challenges get its templates. */
-  language: 'java' | 'c';
+  language: 'java' | 'c' | 'csharp';
   /** Position in the subject switcher. */
   order: number;
+  /** Subjects that are versions of one course ("group" in subject.json), such as Introduction to Programming in
+   * Java and in C#: the switcher shows them together under the group's title. */
+  group?: Partial<Record<Lang, string>> & { en: string };
   units: UnitDef[];
   dir: string;
   /** True for a subject from a teacher's folder (or an imported pack), false for a built-in one. */
@@ -73,6 +76,11 @@ export function findSubject(id: string | undefined): SubjectDef | undefined {
 /** The subject's name in the current language. */
 export function subjectTitle(s: SubjectDef): string {
   return s.titles[language()] ?? s.titles.en;
+}
+
+/** The subject's group title in the current language, or undefined when it isn't part of a group. */
+export function subjectGroup(s: SubjectDef): string | undefined {
+  return s.group && (s.group[language()] ?? s.group.en);
 }
 
 /** The unit with this key (or alias), its subject and its 0-based position in that subject. */
@@ -161,8 +169,8 @@ function parseSubject(dir: string, own = false): SubjectDef {
   if (!Array.isArray(meta.units)) {
     throw new Error('subject.json needs "units": a list of { "key", "title", "icon" }');
   }
-  const translations: Record<string, { title?: string; units?: Record<string, string> }> = meta.translations ?? {};
-  const titlesFor = (en: string, pick: (t: { title?: string; units?: Record<string, string> }) => string | undefined) => {
+  const translations: Record<string, { title?: string; group?: string; units?: Record<string, string> }> = meta.translations ?? {};
+  const titlesFor = (en: string, pick: (t: { title?: string; group?: string; units?: Record<string, string> }) => string | undefined) => {
     const titles: Partial<Record<Lang, string>> & { en: string } = { en };
     for (const [lang, t] of Object.entries(translations)) {
       const v = pick(t ?? {});
@@ -189,8 +197,9 @@ function parseSubject(dir: string, own = false): SubjectDef {
     id,
     titles: titlesFor(meta.title, (t) => t.title),
     kind: meta.kind === 'theory' ? 'theory' : 'programming',
-    language: meta.language === 'c' ? 'c' : 'java',
+    language: meta.language === 'c' || meta.language === 'csharp' ? meta.language : 'java',
     order: typeof meta.order === 'number' ? meta.order : 100,
+    ...(typeof meta.group === 'string' && meta.group.trim() ? { group: titlesFor(meta.group, (t) => t.group) } : {}),
     units,
     dir,
     own,

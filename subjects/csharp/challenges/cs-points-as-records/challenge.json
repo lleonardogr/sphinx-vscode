@@ -1,0 +1,59 @@
+{
+  "title": "Points as Records",
+  "topic": "CsOOP",
+  "difficulty": "Easy",
+  "order": 4,
+  "basedOn": "points-as-records",
+  "hints": [
+    "Distance: Math.Sqrt(dx * dx + dy * dy), with dx = other.X - X.",
+    "Translate can return new Point(X + dx, Y + dy), or use with: this with { X = X + dx, Y = Y + dy }."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\brecord\\s+Point\\s*\\(\\s*int\\s+X\\s*,\\s*int\\s+Y\\s*\\)",
+      "message": "Keep the record Point(int X, int Y)."
+    },
+    {
+      "pattern": "new\\s+Point\\s*\\(|\\bwith\\s*\\{",
+      "message": "Translate must return a new point."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Pontos como records",
+      "hints": [
+        "Distância: Math.Sqrt(dx * dx + dy * dy), com dx = other.X - X.",
+        "Translate pode devolver new Point(X + dx, Y + dy), ou usar with: this with { X = X + dx, Y = Y + dy }."
+      ],
+      "mustContain": [
+        "Mantenha o record Point(int X, int Y).",
+        "Translate precisa devolver um ponto novo."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "1 2 4 6\n3 4\n",
+      "output": "A = Point { X = 1, Y = 2 }\nB = Point { X = 4, Y = 6 }\nDistance: 5.00\nA moved = Point { X = 4, Y = 6 }\nA moved equals B: True\n"
+    },
+    {
+      "input": "0 0 0 0\n0 0\n",
+      "output": "A = Point { X = 0, Y = 0 }\nB = Point { X = 0, Y = 0 }\nDistance: 0.00\nA moved = Point { X = 0, Y = 0 }\nA moved equals B: True\n"
+    },
+    {
+      "input": "-3 -4 0 0\n1 1\n",
+      "output": "A = Point { X = -3, Y = -4 }\nB = Point { X = 0, Y = 0 }\nDistance: 5.00\nA moved = Point { X = -2, Y = -3 }\nA moved equals B: False\n",
+      "hidden": true
+    },
+    {
+      "input": "10 10 13 14\n0 -5\n",
+      "output": "A = Point { X = 10, Y = 10 }\nB = Point { X = 13, Y = 14 }\nDistance: 5.00\nA moved = Point { X = 10, Y = 5 }\nA moved equals B: False\n",
+      "hidden": true
+    },
+    {
+      "input": "5 -2 5 7\n0 9\n",
+      "output": "A = Point { X = 5, Y = -2 }\nB = Point { X = 5, Y = 7 }\nDistance: 9.00\nA moved = Point { X = 5, Y = 7 }\nA moved equals B: True\n",
+      "hidden": true
+    }
+  ]
+}

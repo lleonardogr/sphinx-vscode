@@ -1,0 +1,94 @@
+{
+  "title": "Most Common Words",
+  "topic": "CsCollections",
+  "difficulty": "Hard",
+  "order": 9,
+  "basedOn": "most-common-words",
+  "hints": [
+    "Regex.Split(text.ToLower(), \"[^a-z]+\") cuts the text into words; skip the empty pieces.",
+    "Count in a Dictionary<string, int>, then copy the pairs to a List and sort it.",
+    "entries.Sort((a, b) => a.Value != b.Value ? b.Value.CompareTo(a.Value) : string.CompareOrdinal(a.Key, b.Key));"
+  ],
+  "mustContain": [
+    {
+      "pattern": "Dictionary\\b",
+      "message": "Count the words in a Dictionary."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Palavras mais comuns",
+      "hints": [
+        "Regex.Split(text.ToLower(), \"[^a-z]+\") corta o texto em palavras; pule os pedaços vazios.",
+        "Conte num Dictionary<string, int>, copie os pares para uma List e ordene.",
+        "entries.Sort((a, b) => a.Value != b.Value ? b.Value.CompareTo(a.Value) : string.CompareOrdinal(a.Key, b.Key));"
+      ],
+      "mustContain": [
+        "Conte as palavras num Dictionary."
+      ],
+      "bonus": [
+        {
+          "title": "Top k com um heap",
+          "description": "Ordenar todas as palavras só para ficar com `k` delas dá mais trabalho que o necessário. Guarde as `k` melhores numa `PriorityQueue` cuja cabeça é a mais fraca delas, e tire-a sempre que a fila passar de `k`.",
+          "hint": "PriorityQueue<string, (int Count, string Word)> tira primeiro a menor prioridade; dê a ela um comparador em que a contagem menor é menor e, para contagens iguais, a palavra que vem depois na ordem alfabética é menor. No fim, tire tudo e imprima ao contrário.",
+          "mustContain": [
+            "Guarde as k palavras do topo numa PriorityQueue."
+          ],
+          "mustNotContain": [
+            "Deixe o heap ordenar: sem ordenação."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\nThe cat and the hat. The END, and the cat!\n",
+      "output": "the: 4\nand: 2\n"
+    },
+    {
+      "input": "3\nbe or not to be\n",
+      "output": "be: 2\nnot: 1\nor: 1\n"
+    },
+    {
+      "input": "1\nHello\n",
+      "output": "hello: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "5\na b c\n",
+      "output": "a: 1\nb: 1\nc: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "3\nIt's a dog-eat-dog world; a DOG's life, it is.\n",
+      "output": "dog: 3\na: 2\nit: 2\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nzeta alpha zeta alpha beta beta\n",
+      "output": "alpha: 2\nbeta: 2\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "priority-queue",
+      "title": "Top k with a heap",
+      "description": "Sorting every word just to keep `k` of them does more work than needed. Keep the best `k` in a `PriorityQueue` whose head is the weakest of them, and push it out whenever the queue grows past `k`.",
+      "hint": "PriorityQueue<string, (int Count, string Word)> dequeues the smallest priority first; give it a comparer where a lower count is smaller and, for equal counts, the word that comes later alphabetically is smaller. At the end, dequeue everything and print it backwards.",
+      "mustContain": [
+        {
+          "pattern": "\\bPriorityQueue\\b",
+          "message": "Keep the top k words in a PriorityQueue."
+        }
+      ],
+      "mustNotContain": [
+        {
+          "pattern": "\\bSort\\s*\\(|\\bOrderBy|\\bSorted(Dictionary|Set|List)\\b",
+          "message": "Let the heap do the ordering: no sorting."
+        }
+      ]
+    }
+  ]
+}

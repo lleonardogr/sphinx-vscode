@@ -1,0 +1,45 @@
+{
+  "title": "Celsius to Fahrenheit",
+  "topic": "CsBasics",
+  "difficulty": "Easy",
+  "order": 5,
+  "basedOn": "temperature-converter",
+  "hints": [
+    "Watch out: 9 / 5 in C# is 1, because both numbers are int! Use 9.0 / 5, or multiply by the double first: celsius * 9 / 5.",
+    "You can format two values at once: $\"{c:F1} C = {f:F1} F\"."
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Celsius para Fahrenheit",
+      "hints": [
+        "Cuidado: 9 / 5 em C# é 1, porque os dois números são int! Use 9.0 / 5, ou multiplique pelo double antes: celsius * 9 / 5.",
+        "Dá para formatar dois valores de uma vez: $\"{c:F1} C = {f:F1} F\"."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "25\n",
+      "output": "25.0 C = 77.0 F\n"
+    },
+    {
+      "input": "100\n",
+      "output": "100.0 C = 212.0 F\n"
+    },
+    {
+      "input": "-40\n",
+      "output": "-40.0 C = -40.0 F\n",
+      "hidden": true
+    },
+    {
+      "input": "36.6\n",
+      "output": "36.6 C = 97.9 F\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "output": "0.0 C = 32.0 F\n",
+      "hidden": true
+    }
+  ]
+}

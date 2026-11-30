@@ -1,0 +1,97 @@
+{
+  "title": "Recursive Factorial",
+  "topic": "CsRecursion",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "recursive-factorial",
+  "hints": [
+    "The base case: when n <= 1, return 1.",
+    "Otherwise return n * Factorial(n - 1)."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\blong\\s+Factorial\\s*\\(\\s*int\\s+\\w+\\s*[,)]",
+      "message": "Write the method long Factorial(int n)."
+    },
+    {
+      "pattern": "Factorial\\s*\\(\\s*\\w+\\s*-\\s*1\\s*[,)]",
+      "message": "Factorial must call itself with n - 1."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: let the recursion repeat."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Fatorial recursivo",
+      "hints": [
+        "O caso base: quando n <= 1, devolva 1.",
+        "Senão, devolva n * Factorial(n - 1)."
+      ],
+      "mustContain": [
+        "Escreva o método long Factorial(int n).",
+        "Factorial precisa chamar a si mesmo com n - 1."
+      ],
+      "mustNotContain": [
+        "Sem laços: deixe a recursão repetir."
+      ],
+      "bonus": [
+        {
+          "title": "Leve o produto junto",
+          "description": "Passe o produto calculado até agora como segundo parâmetro, para a chamada recursiva ser a última coisa que o método faz: `Factorial(n - 1, acc * n)`. Isso é **recursão de cauda**.",
+          "hint": "Dê um valor padrão ao parâmetro, long Factorial(int n, long acc = 1), para Factorial(n) continuar funcionando; o caso base devolve acc.",
+          "mustContain": [
+            "Leve o produto num segundo argumento: Factorial(n - 1, acc * n)."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n",
+      "output": "5! = 120\n"
+    },
+    {
+      "input": "0\n",
+      "output": "0! = 1\n"
+    },
+    {
+      "input": "1\n",
+      "output": "1! = 1\n",
+      "hidden": true
+    },
+    {
+      "input": "10\n",
+      "output": "10! = 3628800\n",
+      "hidden": true
+    },
+    {
+      "input": "20\n",
+      "output": "20! = 2432902008176640000\n",
+      "hidden": true
+    },
+    {
+      "input": "13\n",
+      "output": "13! = 6227020800\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "accumulator",
+      "title": "Carry the product",
+      "description": "Pass the product computed so far as a second parameter, so the recursive call is the very last thing the method does: `Factorial(n - 1, acc * n)`. This is **tail recursion**.",
+      "hint": "Give the parameter a default value, long Factorial(int n, long acc = 1), so Factorial(n) still works; the base case returns acc.",
+      "mustContain": [
+        {
+          "pattern": "Factorial\\s*\\(\\s*\\w+\\s*-\\s*1\\s*,",
+          "message": "Carry the product in a second argument: Factorial(n - 1, acc * n)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Pass or Fail (ToLookup)",
+  "topic": "CsLinq",
+  "difficulty": "Medium",
+  "order": 6,
+  "basedOn": "pass-or-fail",
+  "hints": [
+    "students.ToLookup(s => s.Score >= 60) splits them in two: groups[true] and groups[false].",
+    "A missing key in a lookup gives an empty sequence, not an error.",
+    "students.Average(s => (decimal)s.Score) with :F1 prints the average."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bToLookup\\b|\\bGroupBy\\b",
+      "message": "Split the students with ToLookup (or GroupBy)."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Aprovado ou reprovado (ToLookup)",
+      "hints": [
+        "students.ToLookup(s => s.Score >= 60) divide em dois: groups[true] e groups[false].",
+        "Uma chave que falta num lookup dá uma sequência vazia, não um erro.",
+        "students.Average(s => (decimal)s.Score) com :F1 imprime a média."
+      ],
+      "mustContain": [
+        "Divida os alunos com ToLookup (ou GroupBy)."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "ana:72 bruno:45 carla:60\n",
+      "output": "Passed (2): ana, carla\nFailed (1): bruno\nAverage: 59.0\n"
+    },
+    {
+      "input": "dan:59\n",
+      "output": "Passed (0): none\nFailed (1): dan\nAverage: 59.0\n"
+    },
+    {
+      "input": "a:100 b:100 c:100\n",
+      "output": "Passed (3): a, b, c\nFailed (0): none\nAverage: 100.0\n",
+      "hidden": true
+    },
+    {
+      "input": "x:0 y:59 z:1\n",
+      "output": "Passed (0): none\nFailed (3): x, y, z\nAverage: 20.0\n",
+      "hidden": true
+    },
+    {
+      "input": "eva:61 fabio:30 gil:90 hana:59 ivo:60\n",
+      "output": "Passed (3): eva, gil, ivo\nFailed (2): fabio, hana\nAverage: 60.0\n",
+      "hidden": true
+    }
+  ]
+}

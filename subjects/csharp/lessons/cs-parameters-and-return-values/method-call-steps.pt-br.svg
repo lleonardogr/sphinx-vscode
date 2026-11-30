@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 236" role="img" aria-label="x é 5; chamar AddOne copia 5 para n, n++ deixa n em 6, e quando o método acaba n some e x continua 5">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="228.5" height="234.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">1</text>
+<text x="129.0" y="22" fill="#f59e0b" font-size="10.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">int x = 5;</text>
+<text x="56" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">stack</text>
+<text x="166" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">heap</text>
+<path d="M113 42 L113 184" stroke="#8a94a6" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="10" y="74.0" fill="#f59e0b" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">x</text>
+<rect x="58" y="58" width="48" height="24" rx="4" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="82.0" y="74.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">5</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">x mora no código que chama</text>
+</g>
+<g transform="translate(244 0)">
+<rect x="0.75" y="0.75" width="228.5" height="234.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">2</text>
+<text x="129.0" y="22" fill="#f59e0b" font-size="10.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">AddOne(x);</text>
+<text x="56" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">stack</text>
+<text x="166" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">heap</text>
+<path d="M113 42 L113 184" stroke="#8a94a6" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="10" y="74.0" fill="#3b82f6" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">x</text>
+<rect x="58" y="58" width="48" height="24" rx="4" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="82.0" y="74.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">5</text>
+<text x="10" y="104.0" fill="#f59e0b" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">n</text>
+<rect x="58" y="88" width="48" height="24" rx="4" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="82.0" y="104.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">5</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">A chamada copia 5 para o</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">parâmetro n</text>
+</g>
+<g transform="translate(488 0)">
+<rect x="0.75" y="0.75" width="228.5" height="234.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">3</text>
+<text x="129.0" y="22" fill="#f59e0b" font-size="10.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">n++;</text>
+<text x="56" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">stack</text>
+<text x="166" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">heap</text>
+<path d="M113 42 L113 184" stroke="#8a94a6" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="10" y="74.0" fill="#3b82f6" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">x</text>
+<rect x="58" y="58" width="48" height="24" rx="4" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="82.0" y="74.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">5</text>
+<text x="10" y="104.0" fill="#f59e0b" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">n</text>
+<rect x="58" y="88" width="48" height="24" rx="4" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="82.0" y="104.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">6</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">n++ muda só a cópia</text>
+</g>
+<g transform="translate(732 0)">
+<rect x="0.75" y="0.75" width="228.5" height="234.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">4</text>
+<text x="129.0" y="22" fill="#f59e0b" font-size="10.5" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">Console.WriteLine(x);</text>
+<text x="56" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">stack</text>
+<text x="166" y="50" fill="#8a94a6" font-size="11" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">heap</text>
+<path d="M113 42 L113 184" stroke="#8a94a6" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="10" y="74.0" fill="#3b82f6" font-size="11" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">x</text>
+<rect x="58" y="58" width="48" height="24" rx="4" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="82.0" y="74.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">5</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">O método acaba; n some e x</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">continua 5</text>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "title": "LINQ Pipelines",
+  "topic": "CsLinq",
+  "order": 2,
+  "challenges": [
+    "cs-even-squares",
+    "cs-stream-statistics",
+    "cs-name-list",
+    "cs-top-scorers"
+  ],
+  "objectives": [
+    "Chain LINQ methods (Where, Select, OrderBy, Distinct, Take) into a pipeline without loops.",
+    "Finish a pipeline with an aggregate (Count, Sum, Max, Average) or ToList, and know that queries run lazily."
+  ],
+  "readings": [
+    {
+      "title": "Language Integrated Query (LINQ)",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read the overview and the first query examples; we use the method syntax (numbers.Where(…)), not the query syntax (from … where …). The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Pipelines de LINQ",
+      "objectives": [
+        "Encadear métodos do LINQ (Where, Select, OrderBy, Distinct, Take) num pipeline sem laços.",
+        "Terminar um pipeline com um agregado (Count, Sum, Max, Average) ou ToList, e saber que as consultas rodam de forma preguiçosa."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia a visão geral e os primeiros exemplos de consulta; usamos a sintaxe de métodos (numbers.Where(…)), não a de consulta (from … where …). Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

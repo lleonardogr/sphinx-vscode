@@ -1,0 +1,68 @@
+{
+  "title": "Max of Three (Method)",
+  "topic": "CsMethods",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "max-of-three",
+  "hints": [
+    "Keep the biggest so far in a variable, starting with a, then compare it with b and c.",
+    "End the method with return biggest;"
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bint\\s+Max\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write the method int Max(int a, int b, int c)."
+    },
+    {
+      "pattern": "\\breturn\\b",
+      "message": "Max must return the biggest number."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "Math\\s*\\.\\s*Max",
+      "message": "Compare the numbers yourself instead of using Math.Max."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Maior de três (método)",
+      "hints": [
+        "Guarde o maior até agora numa variável, começando com a, e compare com b e c.",
+        "Termine o método com return biggest;"
+      ],
+      "mustContain": [
+        "Escreva o método int Max(int a, int b, int c).",
+        "Max precisa devolver o maior número."
+      ],
+      "mustNotContain": [
+        "Compare os números você mesmo em vez de usar Math.Max."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\n1 2 3\n9 4 7\n5 5 5\n",
+      "output": "Max: 3\nMax: 9\nMax: 5\n"
+    },
+    {
+      "input": "1\n-3 -8 -1\n",
+      "output": "Max: -1\n"
+    },
+    {
+      "input": "2\n10 30 20\n0 -1 -2\n",
+      "output": "Max: 30\nMax: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "3\n7 7 2\n2 7 7\n-5 0 -5\n",
+      "output": "Max: 7\nMax: 7\nMax: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n2147483647 0 -2147483648\n",
+      "output": "Max: 2147483647\n",
+      "hidden": true
+    }
+  ]
+}

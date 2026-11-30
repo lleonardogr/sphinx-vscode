@@ -1,0 +1,104 @@
+{
+  "title": "C# Methods Quiz",
+  "topic": "CsMethods",
+  "description": "Parameters, return values and overloading. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "Console.WriteLine(Square(4));\n\nint Square(int n)\n{\n    return n * n;\n}\n",
+      "answer": "16",
+      "explanation": "`Square(4)` returns 4 × 4, and the value is printed where the call was."
+    },
+    {
+      "type": "output",
+      "code": "int x = 5;\nAddOne(x);\nConsole.WriteLine(x);\n\nvoid AddOne(int n)\n{\n    n++;\n}\n",
+      "answer": "5",
+      "explanation": "The method gets a **copy** of `x`: changing `n` doesn't change `x`."
+    },
+    {
+      "type": "output",
+      "code": "int x = 5;\nAddOne(ref x);\nConsole.WriteLine(x);\n\nvoid AddOne(ref int n)\n{\n    n++;\n}\n",
+      "answer": "6",
+      "explanation": "With `ref`, the method works on the variable itself, not a copy. (Java has no `ref`.)"
+    },
+    {
+      "type": "choice",
+      "prompt": "What does a method declared as `void` return?",
+      "options": [
+        "`0`",
+        "`null`",
+        "nothing",
+        "an empty string"
+      ],
+      "answer": 2,
+      "explanation": "`void` means the method returns no value; it is called only for what it does."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(Greet(\"Ana\"));\nConsole.WriteLine(Greet(\"Bia\", \"Hello\"));\n\nstring Greet(string name, string greeting = \"Hi\") => $\"{greeting}, {name}!\";\n",
+      "answer": "Hi, Ana!\nHello, Bia!",
+      "explanation": "A parameter with a default value (`= \"Hi\"`) can be left out of the call."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Two local functions in the same top-level code can share a name if their parameters differ.",
+      "answer": false,
+      "explanation": "Local functions can't be overloaded. Overloading works for methods declared in a class."
+    },
+    {
+      "type": "short",
+      "prompt": "Which keyword sends a value back from a method?",
+      "answer": [
+        "return"
+      ],
+      "explanation": "`return value;` ends the method and gives the value to the caller."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(Max(3, 9));\n\nint Max(int a, int b) => a > b ? a : b;\n",
+      "answer": "9",
+      "explanation": "`=>` writes a method whose body is a single expression."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de métodos em C#",
+      "description": "Parâmetros, valores de retorno e sobrecarga. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "`Square(4)` devolve 4 × 4, e o valor é impresso onde estava a chamada."
+        },
+        {
+          "explanation": "O método recebe uma **cópia** de `x`: mudar `n` não muda `x`."
+        },
+        {
+          "explanation": "Com `ref`, o método trabalha na própria variável, não numa cópia. (O Java não tem `ref`.)"
+        },
+        {
+          "prompt": "O que um método declarado como `void` devolve?",
+          "options": [
+            "`0`",
+            "`null`",
+            "nada",
+            "uma string vazia"
+          ],
+          "explanation": "`void` quer dizer que o método não devolve valor; ele é chamado só pelo que faz."
+        },
+        {
+          "explanation": "Um parâmetro com valor padrão (`= \"Hi\"`) pode ficar de fora da chamada."
+        },
+        {
+          "prompt": "Duas funções locais no mesmo código de nível superior podem ter o mesmo nome se os parâmetros forem diferentes.",
+          "explanation": "Funções locais não podem ser sobrecarregadas. A sobrecarga funciona para métodos declarados numa classe."
+        },
+        {
+          "prompt": "Qual palavra-chave manda um valor de volta de um método?",
+          "explanation": "`return valor;` termina o método e entrega o valor a quem chamou."
+        },
+        {
+          "explanation": "`=>` escreve um método cujo corpo é uma única expressão."
+        }
+      ]
+    }
+  }
+}

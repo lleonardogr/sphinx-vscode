@@ -1,0 +1,111 @@
+{
+  "title": "Recursive Digit Sum",
+  "topic": "CsRecursion",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "recursive-digit-sum",
+  "hints": [
+    "DigitSum: a one-digit number is its own sum; otherwise the last digit (n % 10) plus DigitSum(n / 10).",
+    "DigitalRoot: a one-digit number is its own root; otherwise DigitalRoot(DigitSum(n))."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bint\\s+DigitSum\\s*\\(\\s*long\\s+\\w+\\s*\\)",
+      "message": "Write int DigitSum(long n)."
+    },
+    {
+      "pattern": "\\bint\\s+DigitalRoot\\s*\\(\\s*long\\s+\\w+\\s*\\)",
+      "message": "Write int DigitalRoot(long n)."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: let the recursion repeat."
+    },
+    {
+      "pattern": "ToString|ToCharArray|\\.Split\\s*\\(",
+      "message": "Work with the number, not its text."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Soma dos dígitos recursiva",
+      "hints": [
+        "DigitSum: um número de um dígito é a própria soma; senão, o último dígito (n % 10) mais DigitSum(n / 10).",
+        "DigitalRoot: um número de um dígito é a própria raiz; senão, DigitalRoot(DigitSum(n))."
+      ],
+      "mustContain": [
+        "Escreva int DigitSum(long n).",
+        "Escreva int DigitalRoot(long n)."
+      ],
+      "mustNotContain": [
+        "Sem laços: deixe a recursão repetir.",
+        "Trabalhe com o número, não com o texto dele."
+      ],
+      "bonus": [
+        {
+          "title": "O atalho do % 9",
+          "description": "Calcule `DigitalRoot` em um passo, sem chamar `DigitSum` nem a si mesmo.",
+          "hint": "Anote as raízes digitais de 1 a 20 e compare com os restos da divisão por 9. Cuidado com os múltiplos de 9 e com o 0.",
+          "mustContain": [
+            "Use % 9."
+          ],
+          "mustNotContain": [
+            "DigitalRoot não deve chamar DigitSum nem a si mesmo."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "9875\n",
+      "output": "Digit sum: 29\nDigital root: 2\n"
+    },
+    {
+      "input": "7\n",
+      "output": "Digit sum: 7\nDigital root: 7\n"
+    },
+    {
+      "input": "0\n",
+      "output": "Digit sum: 0\nDigital root: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "999999999999999999\n",
+      "output": "Digit sum: 162\nDigital root: 9\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000000000000000\n",
+      "output": "Digit sum: 1\nDigital root: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "38\n",
+      "output": "Digit sum: 11\nDigital root: 2\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "shortcut",
+      "title": "The % 9 shortcut",
+      "description": "Compute `DigitalRoot` in one step, without calling `DigitSum` or itself.",
+      "hint": "Write down the digital roots of 1 to 20 and compare them with the remainders of dividing by 9. Watch out for multiples of 9 and for 0.",
+      "mustContain": [
+        {
+          "pattern": "%\\s*9\\b",
+          "message": "Use % 9."
+        }
+      ],
+      "mustNotContain": [
+        {
+          "pattern": "DigitalRoot\\s*\\([^)]*\\)\\s*(\\{(?:(?!\\n\\})[\\s\\S])*?|=>[^;]*)\\b(DigitalRoot|DigitSum)\\s*\\(",
+          "message": "DigitalRoot must not call DigitSum or itself."
+        }
+      ]
+    }
+  ]
+}

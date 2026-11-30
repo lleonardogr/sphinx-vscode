@@ -1,0 +1,64 @@
+{
+  "title": "String Compression",
+  "topic": "CsStrings",
+  "difficulty": "Hard",
+  "order": 8,
+  "basedOn": "string-compression",
+  "hints": [
+    "Count how many times the current letter repeats; when the next one is different, append the letter and the count.",
+    "Compare the lengths at the end: compressed.Length < text.Length."
+  ],
+  "mustContain": [
+    {
+      "pattern": "StringBuilder",
+      "message": "Build the compressed text with a StringBuilder."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Compressão de texto",
+      "hints": [
+        "Conte quantas vezes a letra atual se repete; quando a próxima for diferente, junte a letra e a contagem.",
+        "Compare os tamanhos no fim: compressed.Length < text.Length."
+      ],
+      "mustContain": [
+        "Monte o texto comprimido com um StringBuilder."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "aaaabbbc\n",
+      "output": "a4b3c1\n"
+    },
+    {
+      "input": "abc\n",
+      "output": "abc\n"
+    },
+    {
+      "input": "aaaaaaaaaaaa\n",
+      "output": "a12\n",
+      "hidden": true
+    },
+    {
+      "input": "a\n",
+      "output": "a\n",
+      "hidden": true
+    },
+    {
+      "input": "aabbcc\n",
+      "output": "aabbcc\n",
+      "hidden": true
+    },
+    {
+      "input": "aaabbbbbbbbbbbbccd\n",
+      "output": "a3b12c2d1\n",
+      "hidden": true
+    },
+    {
+      "input": "zzzzyzzzz\n",
+      "output": "z4y1z4\n",
+      "hidden": true
+    }
+  ]
+}

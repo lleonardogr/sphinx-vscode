@@ -80,7 +80,7 @@
       "items": {
         "type": "string"
       },
-      "description": "Units the student should know first, by unit key (for example \"Loops\" from Java Programming). Shown with the student's progress in each unit; never enforced."
+      "description": "Units the student should know first, by unit key (for example \"Loops\" from Introduction to Programming (Java)). Shown with the student's progress in each unit; never enforced."
     },
     "subject": {
       "type": "string",
@@ -269,6 +269,10 @@
         },
         "additionalProperties": false
       }
+    },
+    "basedOn": {
+      "type": "string",
+      "description": "The id of the challenge this one translates to another language (a C# challenge made from a Java one). Its tests are expected to stay the same."
     }
   },
   "definitions": {

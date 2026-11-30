@@ -1,11 +1,16 @@
 {
-  "title": "Writing Methods",
+  "title": "Parameters and Return Values",
   "topic": "Methods",
   "order": 1,
+  "challenges": [
+    "max-of-three",
+    "temperature-table",
+    "power-method",
+    "is-prime"
+  ],
   "objectives": [
-    "Split a program into methods with parameters, and call them.",
-    "Return a value from a method, or use void when it only does something.",
-    "Overload a method: same name, different parameters."
+    "Write a method with parameters, call it, and use the value it returns.",
+    "Know that each call has its own copies of the parameters and local variables."
   ],
   "readings": [
     {
@@ -13,34 +18,21 @@
       "source": "freeCodeCamp",
       "url": "https://www.freecodecamp.org/news/java-methods/",
       "type": "article",
-      "minutes": 6,
+      "minutes": 8,
       "lang": "en",
-      "lookFor": "Declaring a method, parameters, return values and void, and calling one from main. Its methods are static because its main is; with Sphinx's void main(), methods don't need static (in the classic style they do)."
-    },
-    {
-      "title": "What is Method Overloading?",
-      "source": "freeCodeCamp, The Java Handbook",
-      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-what-is-method-overloading",
-      "type": "article",
-      "minutes": 3,
-      "lang": "en",
-      "lookFor": "Optional, for Overloaded area(): methods can share a name when their parameters differ in number or type. A different return type alone isn't enough. The section is inside the handbook's Classes chapter; you only need this part."
+      "lookFor": "How a method is declared (return type, name, parameters), how to call it, and the difference between void and a method that returns a value."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Escrevendo métodos",
+      "title": "Parâmetros e retorno",
       "objectives": [
-        "Dividir um programa em métodos com parâmetros, e chamá-los.",
-        "Devolver um valor de um método, ou usar void quando ele só faz algo.",
-        "Sobrecarregar um método: mesmo nome, parâmetros diferentes."
+        "Escrever um método com parâmetros, chamá-lo, e usar o valor que ele devolve.",
+        "Saber que cada chamada tem as próprias cópias dos parâmetros e das variáveis locais."
       ],
       "readings": [
         {
-          "lookFor": "Declarar um método, parâmetros, valores de retorno e void, e chamá-lo a partir do main. Os métodos de lá são static porque o main de lá é; com o void main() do Sphinx, os métodos não precisam de static (no estilo clássico precisam)."
-        },
-        {
-          "lookFor": "Opcional, para area() sobrecarregado: métodos podem ter o mesmo nome quando os parâmetros diferem em quantidade ou tipo. Só mudar o tipo de retorno não basta. A seção fica dentro do capítulo de classes do livro; você só precisa desta parte."
+          "lookFor": "Como um método é declarado (tipo de retorno, nome, parâmetros), como chamá-lo, e a diferença entre void e um método que devolve um valor."
         }
       ]
     }

@@ -1,0 +1,38 @@
+{
+  "title": "Variables and Output",
+  "topic": "CsBasics",
+  "order": 1,
+  "challenges": [
+    "cs-hello-world",
+    "cs-variables-basics"
+  ],
+  "objectives": [
+    "Print text and values with Console.WriteLine and string interpolation.",
+    "Store values in int, double, string, bool and char variables, and change them."
+  ],
+  "readings": [
+    {
+      "title": "Hello World: Introductory tutorial",
+      "source": "Microsoft Learn (A tour of C#)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/hello-world",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Run your first program, then \"Declare and use variables\" and \"Work with strings\", with string interpolation. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Variáveis e saída",
+      "objectives": [
+        "Imprimir textos e valores com Console.WriteLine e interpolação de strings.",
+        "Guardar valores em variáveis int, double, string, bool e char, e mudá-los."
+      ],
+      "readings": [
+        {
+          "lookFor": "Rode o primeiro programa, depois \"Declarar e usar variáveis\" e \"Trabalhar com cadeias de caracteres\", com a interpolação de strings. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

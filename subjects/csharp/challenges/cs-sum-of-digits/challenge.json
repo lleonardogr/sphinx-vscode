@@ -1,0 +1,63 @@
+{
+  "title": "Sum of Digits",
+  "topic": "CsLoops",
+  "difficulty": "Medium",
+  "order": 7,
+  "basedOn": "sum-of-digits",
+  "hints": [
+    "while (n > 0): take the last digit with n % 10, then drop it with n /= 10.",
+    "Zero has no digits to add, so the loop doesn't run and the sum stays 0."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a while loop."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "ToString|ToCharArray|\\.Length\\b|\\.Split\\s*\\(|\\bforeach\\b",
+      "message": "Solve it with % and /, without turning the number into text."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Soma dos dígitos",
+      "hints": [
+        "while (n > 0): pegue o último dígito com n % 10, e depois tire com n /= 10.",
+        "Zero não tem dígitos para somar, então o laço não roda e a soma fica 0."
+      ],
+      "mustContain": [
+        "Use um laço while."
+      ],
+      "mustNotContain": [
+        "Resolva com % e /, sem transformar o número em texto."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "1234\n",
+      "output": "10\n"
+    },
+    {
+      "input": "9\n",
+      "output": "9\n"
+    },
+    {
+      "input": "0\n",
+      "output": "0\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000\n",
+      "output": "1\n",
+      "hidden": true
+    },
+    {
+      "input": "987654321\n",
+      "output": "45\n",
+      "hidden": true
+    }
+  ]
+}

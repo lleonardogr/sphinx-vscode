@@ -1,0 +1,88 @@
+{
+  "title": "Factorial",
+  "topic": "CsLoops",
+  "difficulty": "Medium",
+  "order": 5,
+  "basedOn": "factorial",
+  "hints": [
+    "20! is far bigger than an int can hold: use long.",
+    "Start the product at 1 and multiply by 2, 3, …, n."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\b(for|while)\\b",
+      "message": "Use a loop (for or while)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Fatorial",
+      "hints": [
+        "20! é bem maior do que cabe num int: use long.",
+        "Comece o produto em 1 e multiplique por 2, 3, …, n."
+      ],
+      "mustContain": [
+        "Use um laço (for ou while)."
+      ],
+      "bonus": [
+        {
+          "title": "Proteção contra estouro",
+          "description": "Aceite `n` até 25. A partir de 21!, o resultado não cabe num `long` e vira lixo sem aviso: imprima `Too big for a long` no lugar.",
+          "hint": "Antes de multiplicar por i, confira se factorial > long.MaxValue / i."
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n",
+      "output": "120\n"
+    },
+    {
+      "input": "0\n",
+      "output": "1\n"
+    },
+    {
+      "input": "1\n",
+      "output": "1\n",
+      "hidden": true
+    },
+    {
+      "input": "10\n",
+      "output": "3628800\n",
+      "hidden": true
+    },
+    {
+      "input": "13\n",
+      "output": "6227020800\n",
+      "hidden": true
+    },
+    {
+      "input": "20\n",
+      "output": "2432902008176640000\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "overflow-guard",
+      "title": "Overflow guard",
+      "description": "Accept `n` up to 25. From 21! on, the result doesn't fit in a `long` and silently wraps into nonsense: print `Too big for a long` instead.",
+      "hint": "Before multiplying by i, check whether factorial > long.MaxValue / i.",
+      "tests": [
+        {
+          "input": "21\n",
+          "output": "Too big for a long\n"
+        },
+        {
+          "input": "25\n",
+          "output": "Too big for a long\n"
+        },
+        {
+          "input": "20\n",
+          "output": "2432902008176640000\n"
+        }
+      ]
+    }
+  ]
+}

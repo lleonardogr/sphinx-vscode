@@ -1,0 +1,39 @@
+{
+  "title": "switch and the Ternary Operator",
+  "topic": "CsConditionals",
+  "order": 2,
+  "challenges": [
+    "cs-day-of-week",
+    "cs-weather-label",
+    "cs-month-days"
+  ],
+  "objectives": [
+    "Pick a value by cases with a switch statement or a switch expression.",
+    "Choose between two values in one expression with ? :."
+  ],
+  "readings": [
+    {
+      "title": "switch expression",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/switch-expression",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "The first example and the section on patterns; skip \"case guards\" for now. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "switch e o operador ternário",
+      "objectives": [
+        "Escolher um valor por casos com uma instrução switch ou um switch como expressão.",
+        "Escolher entre dois valores numa só expressão com ? :."
+      ],
+      "readings": [
+        {
+          "lookFor": "O primeiro exemplo e a seção sobre padrões; pule os \"case guards\" por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

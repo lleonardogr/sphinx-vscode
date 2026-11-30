@@ -1,0 +1,61 @@
+{
+  "title": "Balanced Brackets (Stack)",
+  "topic": "CsCollections",
+  "difficulty": "Medium",
+  "order": 8,
+  "basedOn": "balanced-brackets",
+  "hints": [
+    "Push every opening bracket on a Stack<char>.",
+    "For a closing bracket, the stack must not be empty and Pop() must give the matching opener.",
+    "At the end, the stack must be empty."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bStack\\s*<",
+      "message": "Use a Stack<char>."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Colchetes balanceados (pilha)",
+      "hints": [
+        "Empilhe cada colchete de abertura numa Stack<char>.",
+        "Num colchete de fechamento, a pilha não pode estar vazia e Pop() precisa dar o de abertura certo.",
+        "No fim, a pilha precisa estar vazia."
+      ],
+      "mustContain": [
+        "Use uma Stack<char>."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "([]{})\n",
+      "output": "Balanced\n"
+    },
+    {
+      "input": "([)]\n",
+      "output": "Not balanced\n"
+    },
+    {
+      "input": "((\n",
+      "output": "Not balanced\n",
+      "hidden": true
+    },
+    {
+      "input": "))\n",
+      "output": "Not balanced\n",
+      "hidden": true
+    },
+    {
+      "input": "a(b[c]{d}e)f\n",
+      "output": "Balanced\n",
+      "hidden": true
+    },
+    {
+      "input": "no brackets here\n",
+      "output": "Balanced\n",
+      "hidden": true
+    }
+  ]
+}

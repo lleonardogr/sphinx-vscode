@@ -1,0 +1,101 @@
+{
+  "title": "C# Strings Quiz",
+  "topic": "CsStrings",
+  "description": "Characters, indexes and text tools. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "string s = \"hello\";\nConsole.WriteLine(s.Length);\n",
+      "answer": "5",
+      "explanation": "`Length` is a property, without parentheses, and counts every character."
+    },
+    {
+      "type": "output",
+      "code": "string s = \"hello\";\nConsole.WriteLine(s[1]);\n",
+      "answer": "e",
+      "explanation": "Indexes start at 0, so `s[1]` is the second character."
+    },
+    {
+      "type": "output",
+      "code": "string s = \"hello\";\nConsole.WriteLine(s[^1]);\n",
+      "answer": "o",
+      "explanation": "`^1` counts from the end: the last character."
+    },
+    {
+      "type": "output",
+      "code": "string s = \"programming\";\nConsole.WriteLine(s[3..7]);\n",
+      "answer": "gram",
+      "explanation": "A range `[3..7]` takes positions 3, 4, 5 and 6: the end is not included."
+    },
+    {
+      "type": "output",
+      "code": "string s = \"Hi\";\ns.ToUpper();\nConsole.WriteLine(s);\n",
+      "answer": "Hi",
+      "explanation": "Strings never change: `ToUpper()` returns a new string, which this code throws away."
+    },
+    {
+      "type": "output",
+      "code": "Console.WriteLine(string.Join(\"-\", \"a b c\".Split(' ')));\n",
+      "answer": "a-b-c",
+      "explanation": "`Split` cuts the text into `a`, `b` and `c`, and `string.Join` glues them back with `-`."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which is the best way to build a long text from many pieces in a loop?",
+      "options": [
+        "`+=` on a `string`",
+        "a `StringBuilder`",
+        "a `char`",
+        "an `int[]`"
+      ],
+      "answer": 1,
+      "explanation": "`+=` copies the whole string each time; a `StringBuilder` (`using System.Text;`) appends without copying."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "`char.IsDigit('7')` is `true`.",
+      "answer": true,
+      "explanation": "`char.IsDigit` tells whether a character is a digit."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de strings em C#",
+      "description": "Caracteres, índices e ferramentas de texto. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "`Length` é uma propriedade, sem parênteses, e conta todos os caracteres."
+        },
+        {
+          "explanation": "Os índices começam em 0, então `s[1]` é o segundo caractere."
+        },
+        {
+          "explanation": "`^1` conta a partir do fim: o último caractere."
+        },
+        {
+          "explanation": "Um intervalo `[3..7]` pega as posições 3, 4, 5 e 6: o fim não entra."
+        },
+        {
+          "explanation": "Strings nunca mudam: `ToUpper()` devolve uma string nova, que este código joga fora."
+        },
+        {
+          "explanation": "`Split` corta o texto em `a`, `b` e `c`, e `string.Join` os cola de volta com `-`."
+        },
+        {
+          "prompt": "Qual é o melhor jeito de montar um texto longo com muitos pedaços num laço?",
+          "options": [
+            "`+=` numa `string`",
+            "um `StringBuilder`",
+            "um `char`",
+            "um `int[]`"
+          ],
+          "explanation": "`+=` copia a string toda a cada vez; um `StringBuilder` (`using System.Text;`) junta sem copiar."
+        },
+        {
+          "prompt": "`char.IsDigit('7')` é `true`.",
+          "explanation": "`char.IsDigit` diz se um caractere é um dígito."
+        }
+      ]
+    }
+  }
+}

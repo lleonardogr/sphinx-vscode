@@ -216,11 +216,36 @@ int main(void) {
   };
 }
 
-/** Writes a complete, valid example challenge into `dir`, in C for a C subject's units and in Java otherwise. */
+/** The same example challenge in C#, with top-level statements, for the units of a subject whose "language" is "csharp". */
+function csharpTemplates(title: string, topic: string | undefined, difficulty: string, order: number): Record<string, string> {
+  const files = templates(title, topic, difficulty, order);
+  return {
+    'challenge.json': files['challenge.json'],
+    'description.md': files['description.md'].replace(
+      "- \`IO.readln()\` reads a whole line, and \`Integer.parseInt(text)\` turns text into an \`int\`.",
+      '- \`Console.ReadLine()\` reads a whole line, \`Split(\' \')\` cuts it at the spaces, and \`int.Parse(text)\` turns text into an \`int\`.',
+    ),
+    'Starter.cs': `string[] parts = Console.ReadLine().Split(' ');
+int a = int.Parse(parts[0]);
+int b = int.Parse(parts[1]);
+
+// TODO: print the sum
+`,
+    'Solution.cs': `// Reference solution. Never shipped to students.
+string[] parts = Console.ReadLine().Split(' ');
+int a = int.Parse(parts[0]);
+int b = int.Parse(parts[1]);
+Console.WriteLine(a + b);
+`,
+  };
+}
+
+/** Writes a complete, valid example challenge into `dir`, in the language of the unit's subject (Java by default). */
 export function writeChallengeTemplate(dir: string, title: string, topic: string | undefined, difficulty: string, order: number): void {
   fs.mkdirSync(dir, { recursive: true });
-  const c = findUnit(topic)?.subject.language === 'c';
-  for (const [file, content] of Object.entries((c ? cTemplates : templates)(title, topic, difficulty, order))) {
+  const language = findUnit(topic)?.subject.language;
+  const make = language === 'c' ? cTemplates : language === 'csharp' ? csharpTemplates : templates;
+  for (const [file, content] of Object.entries(make(title, topic, difficulty, order))) {
     fs.writeFileSync(path.join(dir, file), content);
   }
 }

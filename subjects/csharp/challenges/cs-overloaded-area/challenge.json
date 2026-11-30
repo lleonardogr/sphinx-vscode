@@ -1,0 +1,64 @@
+{
+  "title": "Overloaded Area()",
+  "topic": "CsMethods",
+  "difficulty": "Medium",
+  "order": 6,
+  "basedOn": "overloaded-area",
+  "hints": [
+    "The circle: Math.PI * radius * radius.",
+    "Heron: s = (a + b + c) / 2, then Math.Sqrt(s * (s - a) * (s - b) * (s - c))."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bdouble\\s+Area\\s*\\(\\s*double\\s+\\w+\\s*\\)",
+      "message": "Write double Area(double radius)."
+    },
+    {
+      "pattern": "\\bdouble\\s+Area\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)",
+      "message": "Write double Area(double width, double height)."
+    },
+    {
+      "pattern": "\\bdouble\\s+Area\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)",
+      "message": "Write double Area(double a, double b, double c)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Area() sobrecarregado",
+      "hints": [
+        "O círculo: Math.PI * radius * radius.",
+        "Heron: s = (a + b + c) / 2, e depois Math.Sqrt(s * (s - a) * (s - b) * (s - c))."
+      ],
+      "mustContain": [
+        "Escreva double Area(double radius).",
+        "Escreva double Area(double width, double height).",
+        "Escreva double Area(double a, double b, double c)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\ncircle 2\nrectangle 3 4.5\ntriangle 3 4 5\n",
+      "output": "Area of the circle: 12.57\nArea of the rectangle: 13.50\nArea of the triangle: 6.00\n"
+    },
+    {
+      "input": "1\ncircle 1\n",
+      "output": "Area of the circle: 3.14\n"
+    },
+    {
+      "input": "2\ntriangle 2 2 2\nrectangle 10 0.5\n",
+      "output": "Area of the triangle: 1.73\nArea of the rectangle: 5.00\n",
+      "hidden": true
+    },
+    {
+      "input": "3\ncircle 0.5\ncircle 10\ntriangle 7 8 9\n",
+      "output": "Area of the circle: 0.79\nArea of the circle: 314.16\nArea of the triangle: 26.83\n",
+      "hidden": true
+    },
+    {
+      "input": "1\nrectangle 1.5 1.5\n",
+      "output": "Area of the rectangle: 2.25\n",
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Array Sum",
+  "topic": "CsArrays",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "array-sum",
+  "hints": [
+    "The starter already fills numbers. Start sum at 0.",
+    "foreach (int number in numbers) visits every element."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\[\\s*\\]",
+      "message": "Store the numbers in an array."
+    },
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Go through the array with a loop."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Soma de um array",
+      "hints": [
+        "O código inicial já preenche numbers. Comece sum em 0.",
+        "foreach (int number in numbers) visita cada elemento."
+      ],
+      "mustContain": [
+        "Guarde os números num array.",
+        "Percorra o array com um laço."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n1 2 3 4 5\n",
+      "output": "15\n"
+    },
+    {
+      "input": "3\n10 -4 6\n",
+      "output": "12\n"
+    },
+    {
+      "input": "1\n42\n",
+      "output": "42\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n0 0 0 0 0 0\n",
+      "output": "0\n",
+      "hidden": true
+    },
+    {
+      "input": "4\n-1 -2 -3 -4\n",
+      "output": "-10\n",
+      "hidden": true
+    }
+  ]
+}

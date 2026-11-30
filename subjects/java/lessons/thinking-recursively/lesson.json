@@ -2,45 +2,37 @@
   "title": "Thinking Recursively",
   "topic": "Recursion",
   "order": 1,
+  "challenges": [
+    "recursive-factorial",
+    "recursive-digit-sum",
+    "recursive-palindrome",
+    "tower-of-hanoi"
+  ],
   "objectives": [
     "Write a recursive method: a base case, and a call on a smaller problem.",
-    "Trace the calls a recursive method makes, and why some repeat.",
-    "Remember results already computed (memoization) to avoid repeated calls."
+    "Trace the calls a recursive method makes on the call stack."
   ],
   "readings": [
     {
       "title": "How Recursion Works — Explained with Flowcharts and a Video",
-      "source": "freeCodeCamp (Beau Carnes)",
+      "source": "freeCodeCamp",
       "url": "https://www.freecodecamp.org/news/how-recursion-works-explained-with-flowcharts-and-a-video-de61f40cb7f9/",
       "type": "article",
-      "minutes": 7,
+      "minutes": 8,
       "lang": "en",
-      "lookFor": "The base case and the recursive case, and how the call stack grows and unwinds in the factorial example. The code is in JavaScript, but reads like Java; the short video in the article explains it again."
-    },
-    {
-      "title": "Recursion Tree and DAG",
-      "source": "VisuAlgo",
-      "url": "https://visualgo.net/en/recursion",
-      "type": "interactive",
-      "minutes": 5,
-      "lang": "en",
-      "lookFor": "Optional: pick Fibonacci from the list and press Run to watch the tree of calls grow. Notice the same calls repeated in light blue: that is why the Fibonacci challenge remembers results. The code is in JavaScript, but reads like Java."
+      "lookFor": "The box-inside-a-box story, the base case and the recursive case, and the call stack drawn as a pile of boxes."
     }
   ],
   "translations": {
     "pt-br": {
-      "title": "Pensando de forma recursiva",
+      "title": "Pensando recursivamente",
       "objectives": [
-        "Escrever um método recursivo: um caso base, e uma chamada num problema menor.",
-        "Acompanhar as chamadas que um método recursivo faz, e por que algumas se repetem.",
-        "Guardar resultados já calculados (memoização) para evitar chamadas repetidas."
+        "Escrever um método recursivo: um caso base, e uma chamada com um problema menor.",
+        "Acompanhar as chamadas que um método recursivo faz na pilha de chamadas."
       ],
       "readings": [
         {
-          "lookFor": "O caso base e o caso recursivo, e como a pilha de chamadas cresce e desfaz no exemplo do fatorial. O código é em JavaScript, mas se lê como Java; o vídeo curto do artigo explica de novo."
-        },
-        {
-          "lookFor": "Opcional: escolha Fibonacci na lista e clique em Run para ver a árvore de chamadas crescer. Repare nas mesmas chamadas repetidas em azul-claro: é por isso que o desafio Fibonacci guarda resultados. O código é em JavaScript, mas se lê como Java."
+          "lookFor": "A história da caixa dentro da caixa, o caso base e o caso recursivo, e a pilha de chamadas desenhada como uma pilha de caixas."
         }
       ]
     }

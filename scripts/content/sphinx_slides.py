@@ -34,7 +34,8 @@ class Panel:
     def text(self, x, y, s, color=GRAY, size=13, anchor='middle', bold=False, mono=False):
         weight = ' font-weight="700"' if bold else ''
         family = MONO if mono else FONT
-        self.parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" text-anchor="{anchor}" font-family="{family}"{weight}>{escape(str(s))}</text>')
+        keep = ' xml:space="preserve"' if mono and (str(s).startswith(' ') or '  ' in str(s)) else ''   # code keeps its spacing
+        self.parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" text-anchor="{anchor}" font-family="{family}"{weight}{keep}>{escape(str(s))}</text>')
         return self
 
     def arrow(self, x1, y1, x2, y2, color=GRAY, width=1.5):
@@ -228,7 +229,8 @@ def list_panel(values, caption, head_label='head', highlight=(), freed=()):
 
 
 def tree_panel(nodes, edges, caption, highlight=(), dim=()):
-    """A small tree: nodes maps a key to (x, y) in the panel; edges are (parent, child) pairs."""
+    """A small tree: nodes maps a key to (x, y) in the panel; edges are (parent, child) pairs. A node shows its key up
+    to a "#", so "f3#2" draws a second node labelled f3."""
     p = Panel(caption)
     for a, b in edges:
         (x1, y1), (x2, y2) = nodes[a], nodes[b]
@@ -237,7 +239,7 @@ def tree_panel(nodes, edges, caption, highlight=(), dim=()):
         p.line(x1 + ux, y1 + uy, x2 - ux, y2 - uy, GRAY)
     for key, (x, y) in nodes.items():
         color = AMBER if key in highlight else (GRAY if key in dim else BLUE)
-        p.circle(x, y, 14, key, color, 12)
+        p.circle(x, y, 14, str(key).split('#')[0], color, 12)
     return p
 
 

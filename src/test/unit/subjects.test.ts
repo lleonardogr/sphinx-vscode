@@ -5,20 +5,22 @@ import { describe, it } from 'node:test';
 import { Challenge } from '../../challenges';
 import { loadLesson, parseReadings, readingMinutes, resolveLessonImages } from '../../lessons';
 import { readingProblems, validateChallenges } from '../../validator';
-import { buildPath, nextInPath, pathItemId, requirementStatus, solvedToUnlock, subjectOf, unitKey, unitName, unmetRequirements } from '../../path';
+import { buildPath, nextInPath, pathItemId, pathSequence, requirementStatus, solvedToUnlock, subjectOf, unitKey, unitName, unmetRequirements } from '../../path';
 import { QuizQuestion, isCorrect, loadQuiz, parseNumberAnswer } from '../../quizzes';
-import { addTeacherSubjects, allSubjects, findSubject, findUnit, loadSubjects, removeUnitFromSubjectFile, setSubjects, stricterLock, subjectContentRoots } from '../../subjects';
+import { addTeacherSubjects, allSubjects, subjectGroup, findSubject, findUnit, loadSubjects, removeUnitFromSubjectFile, setSubjects, stricterLock, subjectContentRoots } from '../../subjects';
 import { ROOT, tempDir } from './helpers';
 
 describe('subjects', () => {
   it('loads the built-in subjects in switcher order', () => {
-    assert.deepEqual(allSubjects().map((s) => s.id), ['java', 'cs', 'c', 'dsa']);
+    assert.deepEqual(allSubjects().map((s) => s.id), ['java', 'csharp', 'cs', 'c', 'dsa']);
     assert.equal(findSubject('java')!.units.length, 11);
     assert.equal(findSubject('cs')!.units.length, 8);
     assert.equal(findSubject('cs')!.kind, 'theory');
     assert.equal(findSubject('c')!.units.length, 9);
+    assert.equal(findSubject('csharp')!.units.length, findSubject('java')!.units.length, 'the C# course has every unit of the Java one');
     assert.equal(findSubject('dsa')!.kind, 'theory');
-    assert.deepEqual(['java', 'cs', 'c', 'dsa'].map((id) => findSubject(id)!.language), ['java', 'java', 'c', 'java']);
+    assert.deepEqual(['java', 'csharp', 'cs', 'c', 'dsa'].map((id) => findSubject(id)!.language), ['java', 'csharp', 'java', 'c', 'java']);
+    assert.deepEqual(allSubjects().map(subjectGroup), ['Introduction to Programming', 'Introduction to Programming', undefined, undefined, undefined]);
   });
 
   it('finds units by key or alias, across subjects', () => {
@@ -172,6 +174,18 @@ describe('lessons and the path', () => {
     assert.ok(cs.some((w) => w.includes('aim for 150 to 250')) && cs.some((w) => w.includes('2 objectives; a unit has 3 to 5')), cs.join('\n'));
   });
 
+  it('checks the challenges a lesson lists: they must exist, in its unit', async () => {
+    const reading = { title: 'T', source: 'S', url: 'https://example.org/a', type: 'article', minutes: 5, lang: 'en', lookFor: 'L' };
+    const dir = path.join(tempDir(), 'classes');
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, 'lesson.json'), JSON.stringify({ title: 'Classes', topic: 'OOP', order: 1, objectives: ['One', 'Two'], readings: [reading], challenges: ['person-class', 'fizzbuzz', 'no-such-challenge'] }));
+    fs.writeFileSync(path.join(dir, 'lesson.md'), `## In short\n\n${'word '.repeat(70)}\n\n<!-- readings -->\n`);
+    const report = (await validateChallenges([path.dirname(dir)], { referenceRoots: [path.join(ROOT, 'challenges')] })).challenges[0];
+    assert.ok(!report.problems.some((p) => p.includes('person-class')), report.problems.join('\n'));
+    assert.ok(report.problems.some((p) => p.includes('"fizzbuzz", which is in the unit "Loops", not "OOP"')), report.problems.join('\n'));
+    assert.ok(report.problems.some((p) => p.includes('doesn\'t exist: "no-such-challenge"')), report.problems.join('\n'));
+  });
+
   it('loads relative images from the lesson folder only', () => {
     const dir = lessonFolder();
     const toUri = (file: string) => `webview://${path.relative(dir, file)}`;
@@ -193,12 +207,32 @@ describe('lessons and the path', () => {
     assert.deepEqual(buildPath([challenge], [], [lesson], 'java'), []);
   });
 
+  it('lists each lesson with the challenges it names, then the others, the quiz and the tests', () => {
+    const lessonAt = (id: string, order: number, challenges: string[]) => {
+      const dir = path.join(tempDir(), id);
+      fs.mkdirSync(dir);
+      fs.writeFileSync(path.join(dir, 'lesson.json'), JSON.stringify({ title: id, topic: 'NumberSystems', order, challenges }));
+      fs.writeFileSync(path.join(dir, 'lesson.md'), '## In short\n\nText.');
+      return loadLesson(dir, 'en');
+    };
+    const ch = (id: string, order: number) => ({ id, title: id, topic: 'NumberSystems', order, unit: undefined, requires: [] }) as unknown as Challenge;
+    const first = lessonAt('place-value', 1, ['b2d', 'd2b']);
+    const second = lessonAt('hexadecimal', 2, ['h2d']);
+    assert.deepEqual(first.challenges, ['b2d', 'd2b']);
+    const groups = buildPath([ch('b2d', 1), ch('h2d', 2), ch('d2b', 3), ch('converter', 4)], [], [second, first], 'cs');
+    assert.deepEqual(pathSequence(groups).map(pathItemId), ['place-value', 'b2d', 'd2b', 'hexadecimal', 'h2d', 'converter']);
+    assert.equal(pathItemId(nextInPath(groups, 'd2b')!), 'hexadecimal', '"next" follows the same order');
+    // A challenge two lessons both list appears once, after the first, so "next" can't loop.
+    const twice = buildPath([ch('b2d', 1), ch('h2d', 2)], [], [lessonAt('one', 1, ['b2d']), lessonAt('two', 2, ['b2d', 'h2d'])], 'cs');
+    assert.deepEqual(pathSequence(twice).map(pathItemId), ['one', 'b2d', 'two', 'h2d']);
+  });
+
   it('reports progress in each prerequisite unit', () => {
     const c = (id: string, topic: string) => ({ id, topic, title: id, order: 0, requires: [] }) as unknown as Challenge;
     const all = [c('a', 'Loops'), c('b', 'Loops'), c('c', 'Strings')];
     const status = requirementStatus(['Loops', 'Nope'], all, (id) => id === 'a');
     assert.deepEqual(status, [
-      { unit: 'Loops', label: 'Java Programming · Loops', solved: 1, total: 2 },
+      { unit: 'Loops', label: 'Introduction to Programming (Java) · Loops', solved: 1, total: 2 },
       { unit: 'Nope', label: 'Nope', solved: 0, total: 0 },
     ]);
   });

@@ -1,0 +1,39 @@
+{
+  "title": "Lists and Sets",
+  "topic": "CsCollections",
+  "order": 1,
+  "challenges": [
+    "cs-todo-list",
+    "cs-unique-words",
+    "cs-first-occurrences"
+  ],
+  "objectives": [
+    "Keep a growing sequence in a List<T>: add, remove, index and count.",
+    "Keep unique values in a HashSet<T>, and know what it remembers and what it doesn't."
+  ],
+  "readings": [
+    {
+      "title": "Collections: Introductory tutorial",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/list-collection",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Do the tutorial up to \"Search and sort lists\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Listas e conjuntos",
+      "objectives": [
+        "Guardar uma sequência que cresce numa List<T>: adicionar, remover, indexar e contar.",
+        "Guardar valores únicos num HashSet<T>, e saber o que ele lembra e o que não."
+      ],
+      "readings": [
+        {
+          "lookFor": "Faça o tutorial até \"Pesquisar e classificar listas\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

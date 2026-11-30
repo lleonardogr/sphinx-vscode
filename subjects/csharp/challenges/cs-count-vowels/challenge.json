@@ -1,0 +1,78 @@
+{
+  "title": "Count Vowels",
+  "topic": "CsStrings",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "count-vowels",
+  "hints": [
+    "foreach (char c in text) goes through every character.",
+    "Lowercase the text first, then \"aeiou\".Contains(c) tells whether c is a vowel."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Use a loop to go through the characters."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Contar vogais",
+      "hints": [
+        "foreach (char c in text) passa por cada caractere.",
+        "Passe o texto para minúsculas antes, e \"aeiou\".Contains(c) diz se c é vogal."
+      ],
+      "mustContain": [
+        "Use um laço para percorrer os caracteres."
+      ],
+      "bonus": [
+        {
+          "title": "Sem if",
+          "description": "Conte as vogais sem nenhum `if`.",
+          "hint": "Um switch no caractere, ou some o resultado de uma comparação virada número: \"aeiou\".Contains(c) ? 1 : 0.",
+          "mustNotContain": [
+            "Sem if: tente um switch."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "Hello World\n",
+      "output": "3\n"
+    },
+    {
+      "input": "Programming in Java\n",
+      "output": "6\n"
+    },
+    {
+      "input": "rhythm\n",
+      "output": "0\n",
+      "hidden": true
+    },
+    {
+      "input": "AEIOU aeiou\n",
+      "output": "10\n",
+      "hidden": true
+    },
+    {
+      "input": "xyz 123\n",
+      "output": "0\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "no-if",
+      "title": "Without if",
+      "description": "Count the vowels without any `if`.",
+      "hint": "A switch on the character, or add the result of a comparison turned into a number: \"aeiou\".Contains(c) ? 1 : 0.",
+      "mustNotContain": [
+        {
+          "pattern": "\\bif\\b",
+          "message": "No if: try a switch."
+        }
+      ]
+    }
+  ]
+}

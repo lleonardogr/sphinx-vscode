@@ -1,0 +1,66 @@
+{
+  "title": "Ask Until Valid",
+  "topic": "CsExceptions",
+  "difficulty": "Medium",
+  "order": 3,
+  "basedOn": "ask-until-valid",
+  "hints": [
+    "ParseAge: int age = int.Parse(text); then throw new ArgumentException($\"Out of range: {age}\") when it is outside 0 to 120.",
+    "Catch the parse errors first (FormatException, and OverflowException for huge numbers), then ArgumentException, printing e.Message.",
+    "break leaves the while (true) loop once an age is accepted."
+  ],
+  "mustContain": [
+    {
+      "pattern": "throw\\s+new\\s+ArgumentException\\s*\\(",
+      "message": "ParseAge must throw an ArgumentException."
+    },
+    {
+      "pattern": "catch[^{]*\\bFormatException\\b",
+      "message": "Catch the FormatException for text that isn't a number."
+    },
+    {
+      "pattern": "\\bint\\s+ParseAge\\s*\\(\\s*string\\s+\\w+\\s*\\)",
+      "message": "Keep the method int ParseAge(string text)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Pergunte até ser válido",
+      "hints": [
+        "ParseAge: int age = int.Parse(text); e throw new ArgumentException($\"Out of range: {age}\") quando estiver fora de 0 a 120.",
+        "Capture primeiro os erros de conversão (FormatException, e OverflowException para números enormes), depois ArgumentException, imprimindo e.Message.",
+        "break sai do laço while (true) assim que uma idade for aceita."
+      ],
+      "mustContain": [
+        "ParseAge precisa lançar uma ArgumentException.",
+        "Capture a FormatException para texto que não é número.",
+        "Mantenha o método int ParseAge(string text)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "twenty\n130\n25\n",
+      "output": "Not a number: twenty\nOut of range: 130\nAge accepted: 25\n"
+    },
+    {
+      "input": "0\n",
+      "output": "Age accepted: 0\n"
+    },
+    {
+      "input": "-1\n121\n120\n",
+      "output": "Out of range: -1\nOut of range: 121\nAge accepted: 120\n",
+      "hidden": true
+    },
+    {
+      "input": "abc\n12abc\n4 2\n42\n99\n",
+      "output": "Not a number: abc\nNot a number: 12abc\nNot a number: 4 2\nAge accepted: 42\n",
+      "hidden": true
+    },
+    {
+      "input": " 18 \n",
+      "output": "Age accepted: 18\n",
+      "hidden": true
+    }
+  ]
+}

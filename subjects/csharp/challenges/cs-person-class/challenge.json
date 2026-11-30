@@ -1,0 +1,66 @@
+{
+  "title": "Your First Class",
+  "topic": "CsOOP",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "person-class",
+  "hints": [
+    "In the constructor, this.name = name; stores the parameter in the field.",
+    "Introduce returns $\"Hi, I'm {name} and I'm {age} years old.\".",
+    "Mark the constructor and Introduce as public, so the code at the top can use them."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bclass\\s+Person\\b",
+      "message": "Create a class Person."
+    },
+    {
+      "pattern": "\\bstring\\s+Introduce\\s*\\(\\s*\\)",
+      "message": "Give Person a method string Introduce()."
+    },
+    {
+      "pattern": "\\bnew\\s+Person\\s*\\(|Person\\s+\\w+\\s*=\\s*new\\s*\\(",
+      "message": "Create Person objects with new."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Sua primeira classe",
+      "hints": [
+        "No construtor, this.name = name; guarda o parâmetro no atributo.",
+        "Introduce devolve $\"Hi, I'm {name} and I'm {age} years old.\".",
+        "Marque o construtor e o Introduce como public, para o código de cima poder usá-los."
+      ],
+      "mustContain": [
+        "Crie uma classe Person.",
+        "Dê a Person um método string Introduce().",
+        "Crie objetos Person com new."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\nAna 20\nBruno 35\n",
+      "output": "Hi, I'm Ana and I'm 20 years old.\nHi, I'm Bruno and I'm 35 years old.\n"
+    },
+    {
+      "input": "1\nLinus 54\n",
+      "output": "Hi, I'm Linus and I'm 54 years old.\n"
+    },
+    {
+      "input": "3\nAda 36\nAlan 41\nGrace 85\n",
+      "output": "Hi, I'm Ada and I'm 36 years old.\nHi, I'm Alan and I'm 41 years old.\nHi, I'm Grace and I'm 85 years old.\n",
+      "hidden": true
+    },
+    {
+      "input": "1\nZoe 0\n",
+      "output": "Hi, I'm Zoe and I'm 0 years old.\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nAna 20\nAna 21\n",
+      "output": "Hi, I'm Ana and I'm 20 years old.\nHi, I'm Ana and I'm 21 years old.\n",
+      "hidden": true
+    }
+  ]
+}

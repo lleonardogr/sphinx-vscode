@@ -276,7 +276,12 @@ export class ChallengePanel {
     ${bonus}
     ${hints}
     <p class="muted style-note">${
-      c.language === 'c'
+      c.language === 'csharp'
+        ? tr(
+            'Your <code>Main.cs</code> is a single C# file with top-level statements, built with .NET 10 or newer: read input with <code>Console.ReadLine()</code> and print with <code>Console.WriteLine</code>. Only your program\'s output is checked.',
+            'O seu <code>Main.cs</code> é um arquivo C# só, com instruções de nível superior, compilado com o .NET 10 ou mais novo: leia a entrada com <code>Console.ReadLine()</code> e imprima com <code>Console.WriteLine</code>. Só a saída do programa é verificada.',
+          )
+        : c.language === 'c'
         ? tr(
             'Your <code>main.c</code> is compiled as C17 with warnings on, and with memory checks when your compiler supports them: going past the end of an array, using freed memory or a NULL pointer stops the program and shows the line.',
             'O seu <code>main.c</code> é compilado como C17 com os avisos ligados, e com verificações de memória quando o seu compilador permite: passar do fim de um array, usar memória liberada ou um ponteiro NULL para o programa e mostra a linha.',
@@ -294,7 +299,7 @@ export class ChallengePanel {
   }
 }
 
-/** "Needs: Java Programming · Loops · 4/12" badges under the title; green when the unit is done. */
+/** "Needs: Introduction to Programming (Java) · Loops · 4/12" badges under the title; green when the unit is done. */
 export function requirementsHtml(reqs: Requirement[]): string {
   if (!reqs.length) {
     return '';

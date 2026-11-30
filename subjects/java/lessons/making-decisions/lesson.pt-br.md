@@ -5,19 +5,14 @@
 ```java
 void main() {
     int age = Integer.parseInt(IO.readln());
-    int day = Integer.parseInt(IO.readln()); // 1 = segunda … 7 = domingo
+    boolean student = IO.readln().equals("sim");
     if (age < 12) {
         IO.println("Ingresso infantil");
-    } else if (age >= 65 || day == 3) {
+    } else if (age >= 65 || student) {
         IO.println("Ingresso com desconto");
     } else {
         IO.println("Ingresso inteiro");
     }
-    String kind = switch (day) {
-        case 6, 7 -> "fim de semana";
-        default -> "dia de semana";
-    };
-    IO.println(age >= 18 ? "Adulto num " + kind : "Menor num " + kind);
 }
 ```
 

@@ -1,0 +1,68 @@
+{
+  "title": "Collatz Steps (while)",
+  "topic": "CsLoops",
+  "difficulty": "Medium",
+  "order": 8,
+  "basedOn": "collatz-steps",
+  "hints": [
+    "while (n != 1) { … steps++; }",
+    "Starting near a million, 3 × n + 1 can pass the int limit: use long."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bwhile\\b",
+      "message": "Use a while loop."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bfor\\b",
+      "message": "Use a while loop here (not for): the number of steps isn't known in advance."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Passos de Collatz (while)",
+      "hints": [
+        "while (n != 1) { … steps++; }",
+        "Começando perto de um milhão, 3 × n + 1 pode passar do limite do int: use long."
+      ],
+      "mustContain": [
+        "Use um laço while."
+      ],
+      "mustNotContain": [
+        "Use um laço while aqui (não for): o número de passos não é conhecido antes."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "6\n",
+      "output": "8\n"
+    },
+    {
+      "input": "1\n",
+      "output": "0\n"
+    },
+    {
+      "input": "27\n",
+      "output": "111\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n",
+      "output": "1\n",
+      "hidden": true
+    },
+    {
+      "input": "837799\n",
+      "output": "524\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000\n",
+      "output": "152\n",
+      "hidden": true
+    }
+  ]
+}

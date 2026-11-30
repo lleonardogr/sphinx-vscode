@@ -1,0 +1,101 @@
+{
+  "title": "C# Arrays Quiz",
+  "topic": "CsArrays",
+  "description": "Indexes, loops over arrays and 2D arrays. Check each answer as you go, or all at the end.",
+  "questions": [
+    {
+      "type": "output",
+      "code": "int[] a = { 4, 8, 15 };\nConsole.WriteLine(a.Length);\n",
+      "answer": "3",
+      "explanation": "`Length` is the number of elements."
+    },
+    {
+      "type": "output",
+      "code": "int[] a = new int[3];\nConsole.WriteLine(a[1]);\n",
+      "answer": "0",
+      "explanation": "A new `int[]` starts with every element at `0`."
+    },
+    {
+      "type": "choice",
+      "prompt": "What happens when a program reads `a[3]` from an array of length 3?",
+      "options": [
+        "it gives 0",
+        "it gives the last element",
+        "an `IndexOutOfRangeException`",
+        "it doesn't compile"
+      ],
+      "answer": 2,
+      "explanation": "Valid indexes go from 0 to `Length - 1`; reading outside them throws an `IndexOutOfRangeException` while the program runs."
+    },
+    {
+      "type": "output",
+      "code": "int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);\n",
+      "answer": "99",
+      "explanation": "An array variable holds a reference: `a` and `b` point to the same array."
+    },
+    {
+      "type": "output",
+      "code": "int[] a = { 3, 1, 2 };\nArray.Sort(a);\nConsole.WriteLine(string.Join(\" \", a));\n",
+      "answer": "1 2 3",
+      "explanation": "`Array.Sort` sorts the array in place, and `string.Join` prints it on one line."
+    },
+    {
+      "type": "output",
+      "code": "int[,] grid = new int[2, 3];\nConsole.WriteLine(grid.GetLength(0) + \" \" + grid.GetLength(1));\n",
+      "answer": "2 3",
+      "explanation": "A rectangular array has a length per dimension: `GetLength(0)` rows, `GetLength(1)` columns."
+    },
+    {
+      "type": "output",
+      "code": "int[] a = { 5, 6, 7 };\nforeach (int x in a)\n{\n    Console.Write(x * 2 + \" \");\n}\n",
+      "answer": "10 12 14",
+      "explanation": "`foreach` visits each element in order."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "An array can grow after it is created, with `Add`.",
+      "answer": false,
+      "explanation": "Arrays have a fixed size. A `List<T>` is the collection that grows."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Quiz de arrays em C#",
+      "description": "Índices, laços em arrays e arrays 2D. Confira cada resposta enquanto responde, ou todas no final.",
+      "questions": [
+        {
+          "explanation": "`Length` é o número de elementos."
+        },
+        {
+          "explanation": "Um `int[]` novo começa com todos os elementos em `0`."
+        },
+        {
+          "prompt": "O que acontece quando um programa lê `a[3]` de um array de tamanho 3?",
+          "options": [
+            "dá 0",
+            "dá o último elemento",
+            "uma `IndexOutOfRangeException`",
+            "não compila"
+          ],
+          "explanation": "Os índices válidos vão de 0 a `Length - 1`; ler fora deles lança uma `IndexOutOfRangeException` enquanto o programa roda."
+        },
+        {
+          "explanation": "Uma variável de array guarda uma referência: `a` e `b` apontam para o mesmo array."
+        },
+        {
+          "explanation": "`Array.Sort` ordena o próprio array, e `string.Join` o imprime numa linha."
+        },
+        {
+          "explanation": "Um array retangular tem um tamanho por dimensão: `GetLength(0)` linhas, `GetLength(1)` colunas."
+        },
+        {
+          "explanation": "`foreach` visita cada elemento em ordem."
+        },
+        {
+          "prompt": "Um array pode crescer depois de criado, com `Add`.",
+          "explanation": "Arrays têm tamanho fixo. Uma `List<T>` é a coleção que cresce."
+        }
+      ]
+    }
+  }
+}

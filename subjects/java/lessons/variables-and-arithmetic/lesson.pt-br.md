@@ -1,22 +1,21 @@
 ## Em resumo
 
-Um programa roda suas linhas de cima para baixo. Uma **variável** é uma caixa com nome para um valor, e o **tipo** dela diz o que cabe ali: `int` para números inteiros, `double` para números com decimais, `String` para texto.
+Um programa roda as linhas de cima para baixo. `IO.println(...)` imprime e termina a linha. Uma **variável** é uma caixa com nome para um valor, e o **tipo** diz o que cabe nela: `int` (inteiros), `double` (decimais), `String` (texto), `boolean` (verdadeiro ou falso), `char` (um caractere).
 
 ```java
 void main() {
-    String name = IO.readln();
-    int eggs = Integer.parseInt(IO.readln());
+    String name = "Ada";
+    int year = 1815;
+    double height = 1.65;
     IO.println("Oi, " + name + "!");
-    IO.println("Caixas de 6: " + eggs / 6);
-    IO.println("Sobram: " + eggs % 6);
-    IO.println("Meia caixa: " + 6 / 2.0);
+    IO.println(name + " nasceu em " + year + " e tinha " + height + " m");
+    year = year + 200;
+    IO.println(year);
 }
 ```
 
-- `+` soma números e junta textos.
-- `/` entre dois `int`s fica só com a parte inteira: `17 / 6` é `2`. `%` dá o resto: `17 % 6` é `5`.
-- `IO.readln()` lê uma linha como texto; `Integer.parseInt` e `Double.parseDouble` a transformam em número.
+`+` junta texto com qualquer valor. Dar um valor novo a uma variável substitui o antigo.
 
-**Cuidado:** `7 / 2` é `3`, não `3.5`. Escreva `7 / 2.0` quando precisar dos decimais.
+**Cuidado:** uma variável é criada uma vez, com o tipo (`int year = 1815;`); depois, use só o nome (`year = 2015;`).
 
 <!-- readings -->

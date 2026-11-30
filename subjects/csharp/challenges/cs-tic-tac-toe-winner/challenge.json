@@ -1,0 +1,81 @@
+{
+  "title": "Tic-Tac-Toe Winner",
+  "topic": "CsArrays",
+  "difficulty": "Hard",
+  "order": 11,
+  "basedOn": "tic-tac-toe-winner",
+  "hints": [
+    "Count the X and O marks first.",
+    "Wins(board, p) checks the 3 rows, the 3 columns and the 2 diagonals.",
+    "Test the invalid cases before anything else."
+  ],
+  "mustContain": [
+    {
+      "pattern": "char\\s*\\[\\s*\\]\\s*\\[\\s*\\]|char\\s*\\[\\s*,\\s*\\]",
+      "message": "Store the board in a 2D char array."
+    },
+    {
+      "pattern": "\\bbool\\s+Wins\\s*\\(\\s*char\\s*\\[\\s*(\\]\\s*\\[\\s*|,\\s*)\\]\\s*\\w+\\s*,\\s*char\\s+\\w+\\s*\\)",
+      "message": "Write the method bool Wins(char[][] board, char player)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Vencedor do jogo da velha",
+      "hints": [
+        "Conte as marcas X e O primeiro.",
+        "Wins(board, p) confere as 3 linhas, as 3 colunas e as 2 diagonais.",
+        "Teste os casos inválidos antes de tudo."
+      ],
+      "mustContain": [
+        "Guarde o tabuleiro num array 2D de char.",
+        "Escreva o método bool Wins(char[][] board, char player)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "XXX\nOO.\n...\n",
+      "output": "X wins\n"
+    },
+    {
+      "input": "XOX\nXOO\nOXX\n",
+      "output": "Draw\n"
+    },
+    {
+      "input": "X..\n.O.\n...\n",
+      "output": "Game in progress\n",
+      "hidden": true
+    },
+    {
+      "input": "OXX\nXO.\nX.O\n",
+      "output": "Invalid board\n",
+      "hidden": true
+    },
+    {
+      "input": "XXX\nOOO\n...\n",
+      "output": "Invalid board\n",
+      "hidden": true
+    },
+    {
+      "input": "OO.\n...\n...\n",
+      "output": "Invalid board\n",
+      "hidden": true
+    },
+    {
+      "input": "XO.\nXO.\nX..\n",
+      "output": "X wins\n",
+      "hidden": true
+    },
+    {
+      "input": "XX.\nOOO\nX..\n",
+      "output": "O wins\n",
+      "hidden": true
+    },
+    {
+      "input": "XXO\nXOO\nX.O\n",
+      "output": "Invalid board\n",
+      "hidden": true
+    }
+  ]
+}

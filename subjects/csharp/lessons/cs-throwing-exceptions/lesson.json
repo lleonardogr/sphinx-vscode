@@ -1,0 +1,38 @@
+{
+  "title": "Throwing and Creating Exceptions",
+  "topic": "CsExceptions",
+  "order": 2,
+  "challenges": [
+    "cs-insufficient-funds",
+    "cs-robust-calculator"
+  ],
+  "objectives": [
+    "Throw an exception when a method can't do its job, with a clear message.",
+    "Create your own exception classes, and turn low-level errors into your own."
+  ],
+  "readings": [
+    {
+      "title": "Create and throw exceptions",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"Throw exceptions\" and \"Define exception classes\"; skip the parts about tasks. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Lançando e criando exceções",
+      "objectives": [
+        "Lançar uma exceção quando um método não consegue fazer seu trabalho, com uma mensagem clara.",
+        "Criar suas próprias classes de exceção, e transformar erros de baixo nível nos seus."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Lançar exceções\" e \"Definir classes de exceção\"; pule as partes sobre tasks. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

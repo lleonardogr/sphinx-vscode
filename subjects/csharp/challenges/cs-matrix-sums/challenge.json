@@ -1,0 +1,54 @@
+{
+  "title": "Matrix Sums",
+  "topic": "CsArrays",
+  "difficulty": "Medium",
+  "order": 9,
+  "basedOn": "matrix-sums",
+  "hints": [
+    "int[,] grid = new int[rows, cols] makes the grid; grid[r, c] is row r, column c.",
+    "Row sums: for each r, add grid[r, c] over every c. Column sums: swap the two loops."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\[\\s*,\\s*\\]|\\[\\s*\\]\\s*\\[\\s*\\]",
+      "message": "Store the matrix in a 2D array (int[,] or int[][])."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Somas da matriz",
+      "hints": [
+        "int[,] grid = new int[rows, cols] cria a grade; grid[r, c] é a linha r, coluna c.",
+        "Somas das linhas: para cada r, some grid[r, c] em todo c. Somas das colunas: troque os dois laços."
+      ],
+      "mustContain": [
+        "Guarde a matriz num array 2D (int[,] ou int[][])."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2 3\n1 2 3\n4 5 6\n",
+      "output": "Row sums: 6 15\nColumn sums: 5 7 9\nTotal: 21\n"
+    },
+    {
+      "input": "1 1\n7\n",
+      "output": "Row sums: 7\nColumn sums: 7\nTotal: 7\n"
+    },
+    {
+      "input": "3 2\n1 -1\n2 -2\n3 -3\n",
+      "output": "Row sums: 0 0 0\nColumn sums: 6 -6\nTotal: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "3 3\n1 0 0\n0 1 0\n0 0 1\n",
+      "output": "Row sums: 1 1 1\nColumn sums: 1 1 1\nTotal: 3\n",
+      "hidden": true
+    },
+    {
+      "input": "2 4\n10 20 30 40\n-5 -5 -5 -5\n",
+      "output": "Row sums: 100 -20\nColumn sums: 5 15 25 35\nTotal: 80\n",
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Unique Words (HashSet)",
+  "topic": "CsCollections",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "unique-words",
+  "hints": [
+    "seen.Add(word) returns false when the word was already there.",
+    "Keep the first repeat in a string variable that starts as null."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bHashSet\\b",
+      "message": "Use a HashSet."
+    },
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Go through the words with a loop."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Palavras únicas (HashSet)",
+      "hints": [
+        "seen.Add(word) devolve false quando a palavra já estava lá.",
+        "Guarde a primeira repetição numa variável string que começa como null."
+      ],
+      "mustContain": [
+        "Use um HashSet.",
+        "Percorra as palavras com um laço."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "the cat and the dog\n",
+      "output": "Unique words: 4\nFirst repeat: the\n"
+    },
+    {
+      "input": "Java is fun\n",
+      "output": "Unique words: 3\nNo repeats\n"
+    },
+    {
+      "input": "A a A\n",
+      "output": "Unique words: 1\nFirst repeat: a\n",
+      "hidden": true
+    },
+    {
+      "input": "one two three two one\n",
+      "output": "Unique words: 3\nFirst repeat: two\n",
+      "hidden": true
+    },
+    {
+      "input": "x\n",
+      "output": "Unique words: 1\nNo repeats\n",
+      "hidden": true
+    }
+  ]
+}

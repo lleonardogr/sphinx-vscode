@@ -9,6 +9,7 @@ export interface LauncherEnv {
   SPHINX_JAVA_HOME?: string;
   SPHINX_C_COMPILER?: string;
   SPHINX_C_PORTABLE_DIRS?: string;
+  SPHINX_DOTNET?: string;
   SPHINX_LANG?: string;
 }
 

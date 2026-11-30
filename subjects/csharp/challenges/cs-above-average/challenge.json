@@ -1,0 +1,54 @@
+{
+  "title": "Above Average (foreach)",
+  "topic": "CsArrays",
+  "difficulty": "Easy",
+  "order": 5,
+  "basedOn": "above-average",
+  "hints": [
+    "First foreach: add everything, then average = (double)sum / n.",
+    "Second foreach: count the numbers with number > average."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bforeach\\s*\\(",
+      "message": "Use a foreach loop."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Acima da média (foreach)",
+      "hints": [
+        "Primeiro foreach: some tudo, depois average = (double)sum / n.",
+        "Segundo foreach: conte os números com number > average."
+      ],
+      "mustContain": [
+        "Use um laço foreach."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "5\n1 2 3 4 5\n",
+      "output": "Average: 3.00\nAbove average: 2\n"
+    },
+    {
+      "input": "4\n10 10 10 10\n",
+      "output": "Average: 10.00\nAbove average: 0\n"
+    },
+    {
+      "input": "1\n7\n",
+      "output": "Average: 7.00\nAbove average: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "3\n-5 0 5\n",
+      "output": "Average: 0.00\nAbove average: 1\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n1 1 1 1 1 100\n",
+      "output": "Average: 17.50\nAbove average: 1\n",
+      "hidden": true
+    }
+  ]
+}

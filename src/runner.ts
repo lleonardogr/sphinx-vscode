@@ -1,4 +1,4 @@
-// Compiles and tests a student's Main.java, or main.c (see cRunner.ts). Has no dependency on the vscode
+// Compiles and tests a student's Main.java, main.c (see cRunner.ts) or Main.cs (see csRunner.ts). Has no dependency on the vscode
 // API so the challenge validator script (scripts/validate-challenges.js) can reuse it.
 import { tr } from './i18n';
 import * as fs from 'fs';
@@ -6,6 +6,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { exec } from './exec';
 import { compileC, explainCrash, findCCompiler, runEnvironment } from './cRunner';
+import { compileCSharp, dotnetEnvironment, explainCSharpCrash, findDotnet } from './csRunner';
 import { GeneratedInput, inputPreview, testInput } from './generate';
 
 export { exec };
@@ -47,7 +48,7 @@ export interface TestResult {
 }
 
 export type RunOutcome =
-  | { kind: 'toolMissing'; message: string; tool?: 'java' | 'c' }
+  | { kind: 'toolMissing'; message: string; tool?: 'java' | 'c' | 'csharp' }
   | { kind: 'ruleViolation'; messages: string[] }
   | { kind: 'compileError'; errors: CompileError[]; raw: string; hint?: string }
   | { kind: 'tests'; results: TestResult[]; warnings?: CompileError[]; notice?: string };
@@ -62,6 +63,8 @@ export interface RunRequest {
   /** For C: the sphinx.c.compiler setting, and folders with Sphinx's portable compilers. */
   cCompiler?: string;
   cPortableDirs?: string[];
+  /** For C#: the sphinx.csharp.dotnet setting (the dotnet command; found automatically when empty). */
+  dotnet?: string;
 }
 
 // Fast JVM startup, and a fixed locale so Scanner.nextDouble() and printf("%.2f") use "."
@@ -235,6 +238,9 @@ export async function runChallengeCode(req: RunRequest): Promise<RunOutcome> {
   if (req.file.endsWith('.c')) {
     return runC(req);
   }
+  if (req.file.endsWith('.cs')) {
+    return runCSharp(req);
+  }
   const compiled = await compileJava(req.file, req.javaHome);
   if (!compiled.ok) {
     return compiled.outcome;
@@ -312,5 +318,37 @@ async function runC(req: RunRequest): Promise<RunOutcome> {
     };
   } finally {
     fs.rmSync(compiled.outDir, { recursive: true, force: true });
+  }
+}
+
+async function runCSharp(req: RunRequest): Promise<RunOutcome> {
+  const sdk = await findDotnet(req.dotnet);
+  const built = await compileCSharp(req.file, sdk);
+  if (!built.ok) {
+    return built.kind === 'toolMissing' ? { kind: 'toolMissing', tool: 'csharp', message: built.message } : { kind: 'compileError', errors: built.errors, raw: built.raw };
+  }
+  try {
+    const env = dotnetEnvironment();
+    const results: TestResult[] = [];
+    for (const [index, test] of req.tests.entries()) {
+      const r = await exec(sdk!.command, [built.dll], { cwd: built.outDir, input: testInput(test), timeoutMs: req.timeLimitMs ?? 5000, env });
+      results.push({
+        index,
+        hidden: !!test.hidden,
+        passed: !r.timedOut && r.code === 0 && normalizeOutput(r.stdout) === normalizeOutput(test.output),
+        input: inputPreview(test),
+        ...(test.generate ? { generated: true } : {}),
+        expected: test.output,
+        actual: r.stdout,
+        stderr: r.stderr,
+        exitCode: r.code,
+        timedOut: r.timedOut,
+        timeMs: r.timeMs,
+        crash: r.timedOut ? undefined : explainCSharpCrash(r.stderr, r.code, path.basename(req.file)),
+      });
+    }
+    return { kind: 'tests', results, ...(built.warnings.length ? { warnings: built.warnings } : {}) };
+  } finally {
+    fs.rmSync(built.outDir, { recursive: true, force: true });
   }
 }

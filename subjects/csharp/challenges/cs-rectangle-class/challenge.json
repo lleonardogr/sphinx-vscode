@@ -1,0 +1,69 @@
+{
+  "title": "Rectangle Class",
+  "topic": "CsOOP",
+  "difficulty": "Easy",
+  "order": 2,
+  "basedOn": "rectangle-class",
+  "hints": [
+    "Each method uses the fields directly: return width * height;",
+    "IsSquare returns the comparison itself: return width == height;"
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bclass\\s+Rectangle\\b",
+      "message": "Create a class Rectangle."
+    },
+    {
+      "pattern": "\\bint\\s+Area\\s*\\(\\s*\\)",
+      "message": "Write int Area()."
+    },
+    {
+      "pattern": "\\bint\\s+Perimeter\\s*\\(\\s*\\)",
+      "message": "Write int Perimeter()."
+    },
+    {
+      "pattern": "\\bbool\\s+IsSquare\\s*\\(\\s*\\)",
+      "message": "Write bool IsSquare()."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Classe Retângulo",
+      "hints": [
+        "Cada método usa os atributos direto: return width * height;",
+        "IsSquare devolve a própria comparação: return width == height;"
+      ],
+      "mustContain": [
+        "Crie uma classe Rectangle.",
+        "Escreva int Area().",
+        "Escreva int Perimeter().",
+        "Escreva bool IsSquare()."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\n3 4\n5 5\n",
+      "output": "Area: 12, Perimeter: 14, Square: false\nArea: 25, Perimeter: 20, Square: true\n"
+    },
+    {
+      "input": "1\n10 2\n",
+      "output": "Area: 20, Perimeter: 24, Square: false\n"
+    },
+    {
+      "input": "3\n1 1\n7 3\n100 100\n",
+      "output": "Area: 1, Perimeter: 4, Square: true\nArea: 21, Perimeter: 20, Square: false\nArea: 10000, Perimeter: 400, Square: true\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n0 9\n",
+      "output": "Area: 0, Perimeter: 18, Square: false\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n12 1\n6 6\n",
+      "output": "Area: 12, Perimeter: 26, Square: false\nArea: 36, Perimeter: 24, Square: true\n",
+      "hidden": true
+    }
+  ]
+}

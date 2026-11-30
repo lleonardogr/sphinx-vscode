@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 251" role="img" aria-label="f(5) chama f(4) e f(3), e f(4) chama f(3) de novo, então a árvore repete as mesmas chamadas em cada nível; com memo, uma chamada repetida é respondida da memória sem galhos novos">
+<g transform="translate(0 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">1</text>
+<path d="M105.10050506338834 39.89949493661166 L74.89949493661166 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M124.89949493661166 39.89949493661166 L155.10050506338834 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<circle cx="115" cy="30" r="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="115" y="34.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f5</text>
+<circle cx="65" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="65" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f4</text>
+<circle cx="165" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="165" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">f(5) chama f(4) e f(3)</text>
+</g>
+<g transform="translate(244 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">2</text>
+<path d="M105.10050506338834 39.89949493661166 L74.89949493661166 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M124.89949493661166 39.89949493661166 L155.10050506338834 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M57.79705942401463 92.00490095997561 L42.20294057598537 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M72.20294057598537 92.00490095997561 L87.79705942401463 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<circle cx="115" cy="30" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="115" y="34.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f5</text>
+<circle cx="65" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="65" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f4</text>
+<circle cx="165" cy="80" r="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="165" y="84.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="35" cy="130" r="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="35" y="134.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="95" cy="130" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="95" y="134.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f2</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">f(4) chama f(3) de novo: o</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">mesmo trabalho duas vezes</text>
+</g>
+<g transform="translate(488 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">3</text>
+<path d="M105.10050506338834 39.89949493661166 L74.89949493661166 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M124.89949493661166 39.89949493661166 L155.10050506338834 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M57.79705942401463 92.00490095997561 L42.20294057598537 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M72.20294057598537 92.00490095997561 L87.79705942401463 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M158.7390096630006 92.52198067399883 L146.2609903369994 117.47801932600117" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M171.2609903369994 92.52198067399883 L183.7390096630006 117.47801932600117" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<circle cx="115" cy="30" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="115" y="34.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f5</text>
+<circle cx="65" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="65" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f4</text>
+<circle cx="165" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="165" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="35" cy="130" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="35" y="134.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="95" cy="130" r="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="95" y="134.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f2</text>
+<circle cx="140" cy="130" r="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="140" y="134.32" fill="#f59e0b" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f2</text>
+<circle cx="190" cy="130" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="190" y="134.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f1</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">Cada nível repete mais</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">chamadas: a árvore dobra</text>
+</g>
+<g transform="translate(732 0)">
+<rect x="0.75" y="0.75" width="228.5" height="249.5" rx="8" fill="none" stroke="#8a94a6" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="11" fill="#3b82f6"/>
+<text x="18" y="22.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">4</text>
+<path d="M105.10050506338834 39.89949493661166 L74.89949493661166 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M124.89949493661166 39.89949493661166 L155.10050506338834 70.10050506338834" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M57.79705942401463 92.00490095997561 L42.20294057598537 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<path d="M72.20294057598537 92.00490095997561 L87.79705942401463 117.99509904002439" stroke="#8a94a6" stroke-width="1.5" fill="none"/>
+<circle cx="115" cy="30" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="115" y="34.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f5</text>
+<circle cx="65" cy="80" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="65" y="84.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f4</text>
+<circle cx="165" cy="80" r="14" fill="#8a94a6" fill-opacity="0.15" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="165" y="84.32" fill="#8a94a6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="35" cy="130" r="14" fill="#8a94a6" fill-opacity="0.15" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="35" y="134.32" fill="#8a94a6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f3</text>
+<circle cx="95" cy="130" r="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="95" y="134.32" fill="#3b82f6" font-size="12" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">f2</text>
+<text x="115.0" y="206" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">Com memo, uma chamada repetida</text>
+<text x="115.0" y="221" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">é só uma consulta: sem galhos</text>
+<text x="115.0" y="236" fill="#8a94a6" font-size="12.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, sans-serif">novos</text>
+</g>
+</svg>

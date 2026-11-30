@@ -13,7 +13,7 @@
 
 > *Like the sphinx of the legend, Sphinx asks you questions, and you only pass if you answer them right.*
 
-Coding challenges checked by tests, right inside VS Code, in **English or Portuguese**, running fully offline on the student's machine, with optional **AI hints** from a local model or your own API key. Two subjects ship with it: **Java Programming**, from the basic syntax to data structures, object-oriented programming and the Stream API, and **CS Fundamentals**, the theory new students need about how computers work, starting with number systems. A third, **C Programming**, takes students who know Java down to pointers, memory and linked lists. A fourth, **Data Structures & Algorithms**, has just started: it teaches what makes a solution fast enough, with tests big enough to tell.
+Coding challenges checked by tests, right inside VS Code, in **English or Portuguese**, running fully offline on the student's machine, with optional **AI hints** from a local model or your own API key. **Introduction to Programming** comes in two languages, **Java** and **C#**: the same course, from the basic syntax to data structures, object-oriented programming and the Stream API, with LINQ in place of streams in the C# version. **CS Fundamentals** teaches the theory new students need about how computers work, starting with number systems. **C Programming** takes students who know Java down to pointers, memory and linked lists. **Data Structures & Algorithms** has just started: it teaches what makes a solution fast enough, with tests big enough to tell.
 
 📘 **Guides:** [Creating your own challenges](docs/creating-challenges.md) · [Tests](docs/creating-challenges.md#tests-mixed-challenges) · [Quizzes](docs/quizzes.md) · [Exams](docs/exams.md) · [AI hints](docs/ai-hints.md) · [Content guide](docs/content-guide.md)
 
@@ -23,7 +23,7 @@ Students pick a challenge from the **Sphinx** sidebar. The problem statement ope
 
 ![Solving FizzBuzz in Sphinx: write the code, run the sample tests, submit, and the challenge is marked as solved](media/screenshots/demo.gif)
 
-## The learning path (100 challenges)
+## The learning path (101 challenges)
 
 The sidebar lists numbered **units** in teaching order. Each unit runs from easy to harder challenges, ends with its quiz, and the last unit of a stage ends with a bigger **test** that mixes everything so far. Every unit opens with a **quick guide**: a one-minute summary around a short code example, the mistake to watch out for, and one curated page to read. It opens as an **interactive notebook**: step-by-step pictures of the idea, experiments to run and change, and short exercises with tests that print ✓, before the unit's challenges.
 
@@ -63,7 +63,7 @@ Two **tests** close the stages with a bigger program that mixes units: **Program
 
 ![A CS Fundamentals lesson, Place Value and Binary, with a diagram of the byte 10110010 adding up to 178, and the Number Systems unit in the sidebar](media/screenshots/lesson.png)
 
-Each item shows the Java it needs, with your progress: for example **Needs: Java Programming · Loops · 7/12**. Nothing is locked.
+Each item shows the Java it needs, with your progress: for example **Needs: Introduction to Programming (Java) · Loops · 7/12**. Nothing is locked.
 
 ## C Programming
 
@@ -122,12 +122,12 @@ The fourth subject, for students who know Java's arrays, collections and methods
 - **Create your own challenges**: **Create New Challenge** sets up a ready-to-edit example, `challenge.json` gets autocomplete and validation, and **Validate Challenges** checks your tests and fills in the expected outputs. No Node.js needed. See [Creating your own challenges](docs/creating-challenges.md).
 - **Back up and restore**: **Back Up Progress…** (in the sidebar's `…` menu) saves your progress, your code and the packs you imported in one `.zip`. **Restore Progress from a Backup…** brings it back on another computer or after reinstalling, merged with what is already there: nothing is lost, and an exam already taken is never replaced.
 - **Command line**: a `sphinx` command in VS Code's terminal to validate content, test a solution, build a pack and verify exam results (see [Command line](#command-line)).
-- **Subjects**: Java Programming, CS Fundamentals, C Programming and Data Structures & Algorithms, each with its own learning path. **Switch Subject…** (📚) changes the one in the sidebar, and its name is shown in the sidebar header. The sidebar's **Collapse All** button closes every open unit at once.
+- **Subjects**: Introduction to Programming in Java and in C# (grouped together in the switcher), CS Fundamentals, C Programming and Data Structures & Algorithms, each with its own learning path. **Switch Subject…** (📚) changes the one in the sidebar, and its name is shown in the sidebar header. The sidebar's **Collapse All** button closes every open unit at once.
 - **Lessons**: short pages to read before a unit's quiz and challenges, with a reading time, a ✓ once read, and a button to the next item.
 - **Notebook lessons**: every unit's guide, in all four subjects, opens as a notebook in VS Code's notebook editor. Students follow a step-by-step storyboard of the idea (a value leaving a stack, a variable in the stack and its object in the heap), run and change small Java (JDK 25 or newer) or C experiments, and do short exercises whose tests print ✓, with no Jupyter or kernel to install (Sphinx runs the cells with the JDK and C compiler the challenges use). The notebook ends with the unit's challenges, the real practice.
 - **Bonus goals**: a challenge can offer up to 3 optional, harder goals (solve it without loops, fast enough for a huge input…), checked when it passes. Earned goals become stars in the panel, the sidebar and the unit's guide.
 - **Prerequisites**: an item can list the units it builds on, shown with the student's progress in each one. They're advice, unless a teacher turns on **prerequisite locks**: then the item opens once half (or all) of each unit it needs is solved.
-- **Progress tracking** shows ✓ in the tree, a count per unit, and an `x/100 solved` counter for the current subject in the status bar.
+- **Progress tracking** shows ✓ in the tree, a count per unit, and an `x/101 solved` counter for the current subject in the status bar.
 - **Group by**: the filter button at the top of the sidebar groups challenges by **learning path** (units, the default), **difficulty** (Easy, Medium, Hard, then quizzes) or **progress** (not started, in progress, solved). The choice is remembered.
 
 > **Upgrading from Tech Challenges?** Sphinx is the same extension with a new name. Install Sphinx and uninstall Tech Challenges. Your settings (`techChallenges.*` → `sphinx.*`) are copied over automatically, and your code in `tech-challenges/` keeps being used. Solved-challenge progress and saved AI keys start fresh.
@@ -147,6 +147,8 @@ If you can only use JDK 17–24, that works too: the extension offers to switch 
 Sphinx checks Java when it starts. If something is wrong, it warns you and shows **Java isn't ready** at the top of the sidebar. Run **Sphinx: Check Java Setup** at any time for a full report: which `javac` and `java` were found, their versions, whether modern and classic Java really compile and run, and how to fix each problem. If your JDK isn't on the PATH, **Sphinx: Choose JDK Folder…** points Sphinx at it. After installing Java, restart VS Code so it sees the new PATH.
 
 For C challenges, **Sphinx: Check C Setup** shows which C compiler is used and whether it has memory checks. On Windows without a compiler, **Sphinx: Install Portable C Compiler…** downloads one into Sphinx's own folder, with no installation and no admin rights.
+
+For C# challenges, **Sphinx: Check C# Setup** shows which .NET SDK is used (10 or newer), and builds and runs a test program to confirm it works; without one, it links to the download page.
 
 ### 2. Install the extension
 
@@ -213,6 +215,7 @@ The file is always `Main.java`. In classic Java, the public class must be named 
 | `sphinx.terminalCommand` | `true` | Adds the `sphinx` command to VS Code's integrated terminals. |
 | `sphinx.notebookLessons` | `true` | Opens lessons that come with a notebook (every built-in unit's guide) as the notebook. Java cells need JDK 25 or newer; with an older JDK, turn this off. Turn off to open them as reading pages. |
 | `sphinx.c.compiler` | (empty) | The C compiler for C challenges, or the folder of a portable one. Empty: `cc`, `clang` or `gcc` on the PATH. |
+| `sphinx.csharp.dotnet` | (empty) | The `dotnet` command for C# challenges (.NET SDK 10 or newer). Empty: `dotnet` on the PATH, then the usual install folders. |
 | `sphinx.codeFolder` | (empty) | Where solutions are saved. |
 | `sphinx.extraChallengePaths` | `[]` | Extra challenge folders provided by your teacher. |
 | `sphinx.lockPrerequisites` | `off` | Lock challenges, tests and quizzes until the units they need are practised: `half` or `all` of each unit's challenges solved. A subject's `subject.json` can turn it on too; the stricter applies. Lessons, exams and the teacher view are never locked. |

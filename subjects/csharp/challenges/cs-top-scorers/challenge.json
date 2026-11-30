@@ -1,0 +1,63 @@
+{
+  "title": "Top 3 Scorers",
+  "topic": "CsLinq",
+  "difficulty": "Hard",
+  "order": 7,
+  "basedOn": "top-scorers",
+  "hints": [
+    "OrderByDescending(p => p.Score).ThenBy(p => p.Name).Take(3) gives the leaderboard.",
+    "Select((p, i) => $\"{i + 1}. {p.Name} ({p.Score})\") also gets each position i."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\.(Select|Where|OrderBy|OrderByDescending|Order|Distinct|GroupBy|ToLookup|SelectMany|Sum|Average|Min|Max|Count|Take)\\s*\\(",
+      "message": "Use LINQ methods such as Where, Select and OrderBy."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Os 3 maiores pontuadores",
+      "hints": [
+        "OrderByDescending(p => p.Score).ThenBy(p => p.Name).Take(3) dá o placar.",
+        "Select((p, i) => $\"{i + 1}. {p.Name} ({p.Score})\") também recebe cada posição i."
+      ],
+      "mustContain": [
+        "Use métodos do LINQ como Where, Select e OrderBy."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "ana:90 bruno:75 carla:95 davi:88\n",
+      "output": "1. carla (95)\n2. ana (90)\n3. davi (88)\n"
+    },
+    {
+      "input": "solo:10\n",
+      "output": "1. solo (10)\n"
+    },
+    {
+      "input": "a:5 b:5 c:5 d:5\n",
+      "output": "1. a (5)\n2. b (5)\n3. c (5)\n",
+      "hidden": true
+    },
+    {
+      "input": "x:1 y:2\n",
+      "output": "1. y (2)\n2. x (1)\n",
+      "hidden": true
+    },
+    {
+      "input": "max:100 lia:100 ben:99 eva:98 tom:100\n",
+      "output": "1. lia (100)\n2. max (100)\n3. tom (100)\n",
+      "hidden": true
+    }
+  ]
+}

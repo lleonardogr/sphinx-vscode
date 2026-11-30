@@ -1,0 +1,76 @@
+{
+  "title": "Days in a Month (Switch Expression)",
+  "topic": "CsConditionals",
+  "difficulty": "Medium",
+  "order": 7,
+  "basedOn": "month-days",
+  "hints": [
+    "month switch { 1 or 3 or 5 or 7 or 8 or 10 or 12 => 31, … }",
+    "February's arm can hold a ternary: 2 => leap ? 29 : 28.",
+    "Give the _ arm a value that means \"invalid\", such as -1, and test it before printing."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bswitch\\b",
+      "message": "Use a switch expression."
+    },
+    {
+      "pattern": "=>",
+      "message": "Write the switch expression's arms with =>."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Dias do mês (switch como expressão)",
+      "hints": [
+        "month switch { 1 or 3 or 5 or 7 or 8 or 10 or 12 => 31, … }",
+        "O braço de fevereiro pode ter um ternário: 2 => leap ? 29 : 28.",
+        "Dê ao braço _ um valor que signifique \"inválido\", como -1, e teste antes de imprimir."
+      ],
+      "mustContain": [
+        "Use um switch como expressão.",
+        "Escreva os braços do switch com =>."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "1\n2025\n",
+      "output": "31\n"
+    },
+    {
+      "input": "2\n2024\n",
+      "output": "29\n"
+    },
+    {
+      "input": "2\n2023\n",
+      "output": "28\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n1900\n",
+      "output": "28\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n2000\n",
+      "output": "29\n",
+      "hidden": true
+    },
+    {
+      "input": "11\n2025\n",
+      "output": "30\n",
+      "hidden": true
+    },
+    {
+      "input": "13\n2025\n",
+      "output": "Invalid month\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n2025\n",
+      "output": "Invalid month\n",
+      "hidden": true
+    }
+  ]
+}

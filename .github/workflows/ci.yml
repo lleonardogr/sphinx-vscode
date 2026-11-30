@@ -40,6 +40,11 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
 
+      # C# challenges and notebook cells run as single-file apps, which need the .NET 10 SDK.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
       - run: npm ci
 
       # A pull request that changes only content validates just those subjects and challenges;

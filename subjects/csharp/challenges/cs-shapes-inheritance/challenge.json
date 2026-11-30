@@ -1,0 +1,59 @@
+{
+  "title": "Shapes (Inheritance)",
+  "topic": "CsOOP",
+  "difficulty": "Medium",
+  "order": 8,
+  "basedOn": "shapes-inheritance",
+  "hints": [
+    "class Square : Shape, with a side field and public override string Name() and public override double Area().",
+    "In the loop, create the shape from p[0] and print it through the Shape variable."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bclass\\s+Square\\s*:\\s*Shape\\b",
+      "message": "Write class Square : Shape."
+    },
+    {
+      "pattern": "\\bclass\\s+Triangle\\s*:\\s*Shape\\b",
+      "message": "Write class Triangle : Shape."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Formas (herança)",
+      "hints": [
+        "class Square : Shape, com um atributo side e public override string Name() e public override double Area().",
+        "No laço, crie a forma a partir de p[0] e imprima pela variável Shape."
+      ],
+      "mustContain": [
+        "Escreva class Square : Shape.",
+        "Escreva class Triangle : Shape."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "2\ncircle 2\nsquare 3\n",
+      "output": "Circle: 12.57\nSquare: 9.00\nTotal area: 21.57\n"
+    },
+    {
+      "input": "1\ntriangle 4 5\n",
+      "output": "Triangle: 10.00\nTotal area: 10.00\n"
+    },
+    {
+      "input": "4\nsquare 1.5\ntriangle 3 3\ncircle 1\nsquare 10\n",
+      "output": "Square: 2.25\nTriangle: 4.50\nCircle: 3.14\nSquare: 100.00\nTotal area: 109.89\n",
+      "hidden": true
+    },
+    {
+      "input": "3\ncircle 0.5\ncircle 10\ntriangle 0 7\n",
+      "output": "Circle: 0.79\nCircle: 314.16\nTriangle: 0.00\nTotal area: 314.94\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nsquare 0.1\ntriangle 2.5 4\n",
+      "output": "Square: 0.01\nTriangle: 5.00\nTotal area: 5.01\n",
+      "hidden": true
+    }
+  ]
+}

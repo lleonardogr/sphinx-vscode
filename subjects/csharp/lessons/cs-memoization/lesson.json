@@ -1,0 +1,37 @@
+{
+  "title": "Memoization",
+  "topic": "CsRecursion",
+  "order": 2,
+  "challenges": [
+    "cs-fibonacci"
+  ],
+  "objectives": [
+    "See why naive recursion like Fibonacci repeats work exponentially.",
+    "Save answers in an array or a Dictionary so each one is computed once."
+  ],
+  "readings": [
+    {
+      "title": "Recursion Tree and DAG",
+      "source": "VisuAlgo (National University of Singapore)",
+      "url": "https://visualgo.net/en/recursion",
+      "type": "interactive",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Pick Fibonacci, run it for n = 6 and watch repeated calls; then turn on memoization and compare. The site is in English."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Memoização",
+      "objectives": [
+        "Ver por que uma recursão ingênua como a de Fibonacci repete trabalho exponencialmente.",
+        "Guardar respostas num array ou num Dictionary para cada uma ser calculada uma vez."
+      ],
+      "readings": [
+        {
+          "lookFor": "Escolha Fibonacci, rode para n = 6 e observe as chamadas repetidas; depois ligue a memoização e compare. O site é em inglês."
+        }
+      ]
+    }
+  }
+}

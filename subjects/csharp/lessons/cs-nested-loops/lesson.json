@@ -1,0 +1,39 @@
+{
+  "title": "Nested Loops",
+  "topic": "CsLoops",
+  "order": 3,
+  "challenges": [
+    "cs-multiplication-table",
+    "cs-number-pyramid",
+    "cs-primes-up-to-n"
+  ],
+  "objectives": [
+    "Put a loop inside another to work on rows and columns, or on every pair.",
+    "Build a line piece by piece with Console.Write, and test each number with an inner loop."
+  ],
+  "readings": [
+    {
+      "title": "Branches and loops: Introductory tutorial",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/branches-and-loops",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"Create nested loops\" and \"Combine branches and loops\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Laços aninhados",
+      "objectives": [
+        "Colocar um laço dentro de outro para trabalhar com linhas e colunas, ou com cada par.",
+        "Montar uma linha pedaço por pedaço com Console.Write, e testar cada número com um laço interno."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Criar laços aninhados\" e \"Combinar ramificações e laços\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

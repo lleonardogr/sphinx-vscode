@@ -1,0 +1,65 @@
+{
+  "title": "Clean Up a Name List",
+  "topic": "CsLinq",
+  "difficulty": "Medium",
+  "order": 4,
+  "basedOn": "name-list",
+  "hints": [
+    "Select(name => name[..1].ToUpper() + name[1..].ToLower()) capitalizes.",
+    "Then Distinct(), then Order() (or OrderBy(n => n)).",
+    "string.Join(\", \", names) prints them."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\.(Select|Where|OrderBy|OrderByDescending|Order|Distinct|GroupBy|ToLookup|SelectMany|Sum|Average|Min|Max|Count|Take)\\s*\\(",
+      "message": "Use LINQ methods such as Where, Select and OrderBy."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "Solve it without loops: chain LINQ methods."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Arrumar uma lista de nomes",
+      "hints": [
+        "Select(name => name[..1].ToUpper() + name[1..].ToLower()) capitaliza.",
+        "Depois Distinct(), depois Order() (ou OrderBy(n => n)).",
+        "string.Join(\", \", names) imprime."
+      ],
+      "mustContain": [
+        "Use métodos do LINQ como Where, Select e OrderBy."
+      ],
+      "mustNotContain": [
+        "Resolva sem laços: encadeie métodos do LINQ."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "bob alice Bob carol alice\n",
+      "output": "Alice, Bob, Carol\n"
+    },
+    {
+      "input": "ZOE adam\n",
+      "output": "Adam, Zoe\n"
+    },
+    {
+      "input": "anna\n",
+      "output": "Anna\n",
+      "hidden": true
+    },
+    {
+      "input": "x X x\n",
+      "output": "X\n",
+      "hidden": true
+    },
+    {
+      "input": "beth Ann ann BETH cy\n",
+      "output": "Ann, Beth, Cy\n",
+      "hidden": true
+    }
+  ]
+}

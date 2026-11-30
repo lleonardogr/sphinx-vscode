@@ -1,0 +1,78 @@
+{
+  "title": "Weather Label (Ternary)",
+  "topic": "CsConditionals",
+  "difficulty": "Easy",
+  "order": 5,
+  "basedOn": "weather-label",
+  "hints": [
+    "A ternary inside another: temperature > 30 ? \"Hot\" : (temperature < 10 ? \"Cold\" : \"Mild\").",
+    "Read it as: if hot, \"Hot\"; otherwise, if cold, \"Cold\"; otherwise \"Mild\"."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\?[^;]*:",
+      "message": "Use the ternary operator: condition ? valueIfTrue : valueIfFalse."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bif\\b",
+      "message": "Solve it with the ternary operator instead of if / else."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Rótulo do clima (ternário)",
+      "hints": [
+        "Um ternário dentro do outro: temperature > 30 ? \"Hot\" : (temperature < 10 ? \"Cold\" : \"Mild\").",
+        "Leia assim: se quente, \"Hot\"; senão, se frio, \"Cold\"; senão \"Mild\"."
+      ],
+      "mustContain": [
+        "Use o operador ternário: condição ? valorSeVerdadeiro : valorSeFalso."
+      ],
+      "mustNotContain": [
+        "Resolva com o operador ternário em vez de if / else."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "35\n",
+      "output": "Hot\n"
+    },
+    {
+      "input": "5\n",
+      "output": "Cold\n"
+    },
+    {
+      "input": "30\n",
+      "output": "Mild\n",
+      "hidden": true
+    },
+    {
+      "input": "10\n",
+      "output": "Mild\n",
+      "hidden": true
+    },
+    {
+      "input": "31\n",
+      "output": "Hot\n",
+      "hidden": true
+    },
+    {
+      "input": "9\n",
+      "output": "Cold\n",
+      "hidden": true
+    },
+    {
+      "input": "-15\n",
+      "output": "Cold\n",
+      "hidden": true
+    },
+    {
+      "input": "20\n",
+      "output": "Mild\n",
+      "hidden": true
+    }
+  ]
+}

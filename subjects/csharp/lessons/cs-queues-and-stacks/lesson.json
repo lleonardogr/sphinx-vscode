@@ -1,0 +1,38 @@
+{
+  "title": "Queues and Stacks",
+  "topic": "CsCollections",
+  "order": 3,
+  "challenges": [
+    "cs-ticket-queue",
+    "cs-balanced-brackets"
+  ],
+  "objectives": [
+    "Use a Queue<T> for first in, first out, and a Stack<T> for last in, first out.",
+    "Handle empty queues and stacks safely with Count and TryDequeue / TryPop."
+  ],
+  "readings": [
+    {
+      "title": "Commonly used collection types",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/commonly-used-collection-types",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "In the table of collections, look at Queue<T> and Stack<T>, then follow their links for the examples. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Filas e pilhas",
+      "objectives": [
+        "Usar uma Queue<T> para o primeiro a entrar, primeiro a sair, e uma Stack<T> para o último a entrar, primeiro a sair.",
+        "Tratar filas e pilhas vazias com segurança usando Count e TryDequeue / TryPop."
+      ],
+      "readings": [
+        {
+          "lookFor": "Na tabela de coleções, veja Queue<T> e Stack<T>, e siga os links deles para os exemplos. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

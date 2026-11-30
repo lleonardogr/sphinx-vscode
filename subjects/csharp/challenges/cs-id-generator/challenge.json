@@ -1,0 +1,59 @@
+{
+  "title": "ID Generator (static)",
+  "topic": "CsOOP",
+  "difficulty": "Easy",
+  "order": 5,
+  "basedOn": "id-generator",
+  "hints": [
+    "A static field belongs to the class, so all tickets share it: private static int nextId = 1;",
+    "In the constructor, Id = nextId++; takes the current value and moves the counter forward."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\bstatic\\s+(private\\s+)?int\\s+\\w+\\s*=|\\bprivate\\s+static\\s+int\\s+\\w+",
+      "message": "Count the tickets in a static int field."
+    },
+    {
+      "pattern": "\\bclass\\s+Ticket\\b",
+      "message": "Keep the class Ticket."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Gerador de IDs (static)",
+      "hints": [
+        "Um atributo static pertence à classe, então todos os tickets o compartilham: private static int nextId = 1;",
+        "No construtor, Id = nextId++; pega o valor atual e avança o contador."
+      ],
+      "mustContain": [
+        "Conte os tickets num atributo static int.",
+        "Mantenha a classe Ticket."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\nFix login\nAdd dark mode\nUpdate docs\n",
+      "output": "#1 Fix login\n#2 Add dark mode\n#3 Update docs\nTickets created: 3\n"
+    },
+    {
+      "input": "1\nFirst\n",
+      "output": "#1 First\nTickets created: 1\n"
+    },
+    {
+      "input": "0\n",
+      "output": "Tickets created: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "5\na\nb\nc\nd\ne\n",
+      "output": "#1 a\n#2 b\n#3 c\n#4 d\n#5 e\nTickets created: 5\n",
+      "hidden": true
+    },
+    {
+      "input": "2\nSame title\nSame title\n",
+      "output": "#1 Same title\n#2 Same title\nTickets created: 2\n",
+      "hidden": true
+    }
+  ]
+}

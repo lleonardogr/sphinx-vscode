@@ -1,0 +1,40 @@
+{
+  "title": "while and do-while",
+  "topic": "Loops",
+  "order": 2,
+  "challenges": [
+    "sum-until-zero",
+    "sum-of-digits",
+    "collatz-steps",
+    "guess-the-number"
+  ],
+  "objectives": [
+    "Repeat until a condition changes with while, or at least once with do … while.",
+    "Stop a loop early with break, or skip a round with continue."
+  ],
+  "readings": [
+    {
+      "title": "While Loop and Do-While Loop",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-while-loop",
+      "type": "article",
+      "minutes": 4,
+      "lang": "en",
+      "lookFor": "The while loop, then the do-while loop, and the difference between them: when the condition is checked. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "while e do-while",
+      "objectives": [
+        "Repetir até uma condição mudar com while, ou pelo menos uma vez com do … while.",
+        "Parar um laço antes com break, ou pular uma volta com continue."
+      ],
+      "readings": [
+        {
+          "lookFor": "O laço while, depois o do-while, e a diferença entre eles: quando a condição é testada. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  }
+}

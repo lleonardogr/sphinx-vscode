@@ -1,0 +1,61 @@
+{
+  "title": "Sort with a Comparison (Lambdas)",
+  "topic": "CsLinq",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "sort-with-comparator",
+  "hints": [
+    "people.OrderBy(p => p.Age).ThenBy(p => p.Name) gives the first order.",
+    "For the second: OrderByDescending(p => p.Name.Length).ThenBy(p => p.Name).",
+    "Or people.Sort((a, b) => …) with a lambda that returns a negative number when a goes first."
+  ],
+  "mustContain": [
+    {
+      "pattern": "=>",
+      "message": "Use lambdas (=>)."
+    },
+    {
+      "pattern": "\\.Sort\\s*\\(|\\bOrderBy",
+      "message": "Sort with Sort or OrderBy."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Ordenar com uma comparação (lambdas)",
+      "hints": [
+        "people.OrderBy(p => p.Age).ThenBy(p => p.Name) dá a primeira ordem.",
+        "Para a segunda: OrderByDescending(p => p.Name.Length).ThenBy(p => p.Name).",
+        "Ou people.Sort((a, b) => …) com uma lambda que devolve um número negativo quando a vem antes."
+      ],
+      "mustContain": [
+        "Use lambdas (=>).",
+        "Ordene com Sort ou OrderBy."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "ana:19 bruno:17 carla:19 di:17\n",
+      "output": "By age:\n  17 bruno\n  17 di\n  19 ana\n  19 carla\nBy name length:\n  bruno\n  carla\n  ana\n  di\n"
+    },
+    {
+      "input": "solo:30\n",
+      "output": "By age:\n  30 solo\nBy name length:\n  solo\n"
+    },
+    {
+      "input": "bob:20 al:20 cy:20\n",
+      "output": "By age:\n  20 al\n  20 bob\n  20 cy\nBy name length:\n  bob\n  al\n  cy\n",
+      "hidden": true
+    },
+    {
+      "input": "maximiliano:5 jo:99 eva:5 bea:6\n",
+      "output": "By age:\n  5 eva\n  5 maximiliano\n  6 bea\n  99 jo\nBy name length:\n  maximiliano\n  bea\n  eva\n  jo\n",
+      "hidden": true
+    },
+    {
+      "input": "zoe:40 adam:40 zack:41 amy:39\n",
+      "output": "By age:\n  39 amy\n  40 adam\n  40 zoe\n  41 zack\nBy name length:\n  adam\n  zack\n  amy\n  zoe\n",
+      "hidden": true
+    }
+  ]
+}

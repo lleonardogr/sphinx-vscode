@@ -1,0 +1,41 @@
+{
+  "title": "Text Tools and StringBuilder",
+  "topic": "Strings",
+  "order": 2,
+  "challenges": [
+    "initials",
+    "title-case",
+    "password-checker",
+    "anagrams",
+    "string-compression"
+  ],
+  "objectives": [
+    "Compare, split, join and change text with equals, split, join, trim and friends, knowing a String never changes.",
+    "Build text piece by piece with StringBuilder."
+  ],
+  "readings": [
+    {
+      "title": "String Builders",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/numbers-strings/string-builders/",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "Why a StringBuilder exists, its append and insert methods, and turning it back into a String with toString."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Ferramentas de texto e StringBuilder",
+      "objectives": [
+        "Comparar, dividir, juntar e mudar texto com equals, split, join, trim e companhia, sabendo que uma String nunca muda.",
+        "Montar texto pedaço por pedaço com StringBuilder."
+      ],
+      "readings": [
+        {
+          "lookFor": "Por que o StringBuilder existe, os métodos append e insert, e como voltar para String com toString."
+        }
+      ]
+    }
+  }
+}

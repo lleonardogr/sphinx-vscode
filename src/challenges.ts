@@ -35,7 +35,7 @@ export interface Challenge {
   requires: string[];
   /** The subject, for challenges without a unit (otherwise the unit decides). */
   subject?: string;
-  /** The programming language: Java (Main.java) or C (main.c). */
+  /** The programming language: Java (Main.java), C (main.c) or C# (Main.cs). */
   language: CodeLanguage;
   /** Optional, harder goals checked on Submit once the tests pass (see bonus.ts). */
   bonus: BonusGoal[];
@@ -58,19 +58,25 @@ export interface BonusGoal {
 }
 
 /** The languages a challenge can be written in. */
-export type CodeLanguage = 'java' | 'c';
+export type CodeLanguage = 'java' | 'c' | 'csharp';
 
 /** The file a student writes for a challenge in this language. */
 export function codeFileName(language: CodeLanguage): string {
-  return language === 'c' ? 'main.c' : 'Main.java';
+  return language === 'c' ? 'main.c' : language === 'csharp' ? 'Main.cs' : 'Main.java';
 }
 
-/** "language" in challenge.json, or C when the folder has a C starter or solution; Java otherwise. */
+/** "language" in challenge.json, or C / C# when the folder has a starter or solution in it; Java otherwise. */
 export function challengeLanguage(dir: string, meta: { language?: unknown }): CodeLanguage {
-  if (meta.language === 'c' || meta.language === 'java') {
+  if (meta.language === 'c' || meta.language === 'java' || meta.language === 'csharp') {
     return meta.language;
   }
-  return ['Starter.c', 'Solution.c'].some((f) => fs.existsSync(path.join(dir, f))) ? 'c' : 'java';
+  const has = (files: string[]) => files.some((f) => fs.existsSync(path.join(dir, f)));
+  return has(['Starter.c', 'Solution.c']) ? 'c' : has(['Starter.cs', 'Solution.cs']) ? 'csharp' : 'java';
+}
+
+/** A challenge's starter file in this language. */
+export function starterFileName(language: CodeLanguage): string {
+  return language === 'c' ? 'Starter.c' : language === 'csharp' ? 'Starter.cs' : 'Starter.java';
 }
 
 export { CUSTOM_TOPIC };
@@ -143,9 +149,9 @@ export function loadChallenge(dir: string, lang: Lang = language()): Challenge {
     throw new Error('challenge.json needs a "title" and at least one entry in "tests"');
   }
   const t: ChallengeTranslation = (lang !== 'en' && meta.translations?.[lang]) || {};
-  const local = (file: string) => (lang !== 'en' ? readOptional(dir, file.replace(/\.(md|java|c)$/, `.${lang}.$1`)) : '');
+  const local = (file: string) => (lang !== 'en' ? readOptional(dir, file.replace(/\.(md|java|cs|c)$/, `.${lang}.$1`)) : '');
   const language = challengeLanguage(dir, meta);
-  const starterFile = language === 'c' ? 'Starter.c' : 'Starter.java';
+  const starterFile = starterFileName(language);
   const starter = local(starterFile) || readOptional(dir, starterFile);
   return {
     id: meta.id ?? path.basename(dir),
@@ -155,8 +161,8 @@ export function loadChallenge(dir: string, lang: Lang = language()): Challenge {
     order: meta.order ?? 0,
     description: local('description.md') || readOptional(dir, 'description.md'),
     starterCode: starter,
-    // C has one style; Java also has the classic one (a class with public static void main).
-    starterCodeClassic: language === 'c' ? starter : local('Starter.classic.java') || readOptional(dir, 'Starter.classic.java') || starter,
+    // C and C# have one style; Java also has the classic one (a class with public static void main).
+    starterCodeClassic: language !== 'java' ? starter : local('Starter.classic.java') || readOptional(dir, 'Starter.classic.java') || starter,
     hints: Array.isArray(t.hints) && t.hints.length ? t.hints : meta.hints ?? [],
     mustContain: translateRules(meta.mustContain, t.mustContain),
     mustNotContain: translateRules(meta.mustNotContain, t.mustNotContain),

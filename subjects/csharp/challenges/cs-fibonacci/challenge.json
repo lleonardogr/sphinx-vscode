@@ -1,0 +1,73 @@
+{
+  "title": "Fibonacci (Memoization)",
+  "topic": "CsRecursion",
+  "difficulty": "Medium",
+  "order": 3,
+  "basedOn": "fibonacci",
+  "hints": [
+    "Fib(n - 1) + Fib(n - 2) recomputes the same values again and again: Fib(90) would take years.",
+    "Save each answer in a long[] memo the first time, and reuse it after."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\blong\\s+Fib\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+      "message": "Write long Fib(int n)."
+    },
+    {
+      "pattern": "Fib\\s*\\(\\s*\\w+\\s*-\\s*1\\s*\\)",
+      "message": "Fib must call itself with n - 1."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\b(for|foreach|while)\\b",
+      "message": "No loops: let the recursion repeat."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Fibonacci (memoização)",
+      "hints": [
+        "Fib(n - 1) + Fib(n - 2) recalcula os mesmos valores de novo e de novo: Fib(90) levaria anos.",
+        "Guarde cada resposta num long[] memo na primeira vez, e reuse depois."
+      ],
+      "mustContain": [
+        "Escreva long Fib(int n).",
+        "Fib precisa chamar a si mesmo com n - 1."
+      ],
+      "mustNotContain": [
+        "Sem laços: deixe a recursão repetir."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "10\n",
+      "output": "F(10) = 55\n"
+    },
+    {
+      "input": "1\n",
+      "output": "F(1) = 1\n"
+    },
+    {
+      "input": "0\n",
+      "output": "F(0) = 0\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n",
+      "output": "F(2) = 1\n",
+      "hidden": true
+    },
+    {
+      "input": "50\n",
+      "output": "F(50) = 12586269025\n",
+      "hidden": true
+    },
+    {
+      "input": "90\n",
+      "output": "F(90) = 2880067194370816120\n",
+      "hidden": true
+    }
+  ]
+}

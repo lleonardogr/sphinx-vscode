@@ -10,7 +10,7 @@ const CHALLENGE_MARK = /^\s*\/\/\s*sphinx:\s*challenge\s+([\w-]+)/;
 const SHARED_MARK = /^\s*\/\/\s*(shared|compartilhado)\b/i;
 
 /** The languages notebook cells can be written in. */
-export type CellLanguage = 'java' | 'c';
+export type CellLanguage = 'java' | 'c' | 'csharp';
 
 /** How long a plain cell may run: longer than a test, since cells time experiments. */
 export const CELL_TIME_LIMIT_MS = 20000;
@@ -31,6 +31,35 @@ export function isSharedCell(code: string): boolean {
  */
 export function cellProgram(shared: string[], code: string, isShared = isSharedCell(code), lang: CellLanguage = 'java'): { source: string; firstLine: number } {
   const prefix = shared.length ? `${shared.join('\n\n')}\n\n` : '';
+  if (lang === 'csharp') {
+    // C#: types (classes, records…) must come after every top-level statement, and local functions count as
+    // statements. So the shared cells' functions go first, then the cell (its statements, then its own types), then
+    // the shared cells' types. A cell needn't use every shared function, so "declared but never used" (CS8321) is
+    // off for those. A shared cell on its own gets a do-nothing statement, so the file still has an entry point.
+    const parts = shared.map(splitCSharpTypes);
+    const functions = parts.map(([f]) => f.trim()).filter(Boolean);
+    const types = parts.map(([, t]) => t.trim()).filter(Boolean);
+    // using directives must open the file: the cell's leading ones (and the shared cells') move to the top, and
+    // blank lines keep the cell's own line numbers.
+    const usings: string[] = [];
+    const lift = (text: string) => {
+      const lines = text.split('\n');
+      for (let i = 0; i < lines.length && (/^\s*using\s+[\w.=\s]+;\s*$/.test(lines[i]) || !lines[i].trim() || /^\s*\/\//.test(lines[i])); i++) {
+        if (/^\s*using\s/.test(lines[i])) {
+          usings.push(lines[i].trim());
+          lines[i] = '';
+        }
+      }
+      return lines.join('\n');
+    };
+    const ownCode = lift(code);
+    const sharedFunctions = functions.map(lift);
+    const top = usings.length ? `${[...new Set(usings)].join('\n')}\n` : '';
+    const head = top + (sharedFunctions.length ? `#pragma warning disable CS8321\n${sharedFunctions.join('\n\n')}\n#pragma warning restore CS8321\n` : '') + (isShared ? '_ = 0;\n' : '');
+    const quietOwn = isShared ? '#pragma warning disable CS8321\n' : '';
+    const tail = types.length ? `\n${types.join('\n\n')}\n` : '';
+    return { source: `${head}${quietOwn}${ownCode.replace(/\n$/, '')}\n${tail}`, firstLine: (head + quietOwn).split('\n').length };
+  }
   if (lang === 'c') {
     // C: the usual headers, the shared definitions, then the cell (in int main(void) when it is only statements).
     const head = C_HEADERS + prefix;
@@ -52,11 +81,38 @@ export function cellProgram(shared: string[], code: string, isShared = isSharedC
   return { source: prefix + quizProgram(code), firstLine: before + (whole ? 1 : 2) };
 }
 
-/** Runs `source` as Main.java (or main.c) in a temp folder. */
+/** The first type declaration at the start of a line (class, struct, record, interface or enum, with modifiers). */
+const CSHARP_TYPE = /^(?:(?:public|internal|static|abstract|sealed|partial|file|readonly)\s+)*(?:class|struct|record|interface|enum)\s+[A-Za-z_]/m;
+
+/**
+ * C# code split in two: what comes before its first type declaration (statements and local functions), and the
+ * types from there on, together with the comment lines right above the first one.
+ */
+export function splitCSharpTypes(code: string): [string, string] {
+  const found = CSHARP_TYPE.exec(code);
+  if (!found) {
+    return [code, ''];
+  }
+  const lines = code.slice(0, found.index).split('\n');
+  lines.pop();   // the empty piece before the type's own line
+  while (lines.length && /^\s*\/\//.test(lines[lines.length - 1])) {
+    lines.pop();
+  }
+  const cut = lines.reduce((n, l) => n + l.length + 1, 0);
+  return [code.slice(0, cut), code.slice(cut)];
+}
+
+/** A cell or notebook language id (VS Code's "java", "c", "csharp"; Jupyter's "C#" too), or undefined. */
+export function cellLanguageId(id: unknown): CellLanguage | undefined {
+  const v = typeof id === 'string' ? id.toLowerCase() : '';
+  return v === 'c' ? 'c' : v === 'csharp' || v === 'c#' ? 'csharp' : v === 'java' ? 'java' : undefined;
+}
+
+/** Runs `source` as Main.java (main.c, Main.cs) in a temp folder. */
 export async function runCellSource(source: string, request: Omit<RunRequest, 'file'>, lang: CellLanguage = 'java'): Promise<RunOutcome> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-cell-'));
   try {
-    const file = path.join(dir, lang === 'c' ? 'main.c' : 'Main.java');
+    const file = path.join(dir, lang === 'c' ? 'main.c' : lang === 'csharp' ? 'Main.cs' : 'Main.java');
     fs.writeFileSync(file, source);
     return await runChallengeCode({ ...request, file });
   } finally {
@@ -79,7 +135,7 @@ export function readNotebook(file: string): NotebookCell[] {
   if (!Array.isArray(nb?.cells)) {
     throw new Error(`${path.basename(file)} is not a notebook: it has no "cells"`);
   }
-  const notebookLanguage = nb.metadata?.language_info?.name === 'c' ? 'c' : 'java';
+  const notebookLanguage = cellLanguageId(nb.metadata?.language_info?.name) ?? 'java';
   nb.cells.forEach((c: { source?: unknown }, i: number) => {
     const ok = typeof c?.source === 'string' || (Array.isArray(c?.source) && c.source.every((line: unknown) => typeof line === 'string'));
     if (!ok) {
@@ -89,7 +145,7 @@ export function readNotebook(file: string): NotebookCell[] {
   return nb.cells.map((c: { cell_type?: string; source?: string | string[]; metadata?: { vscode?: { languageId?: string }; sphinx?: { solution?: unknown } } }) => ({
     kind: c.cell_type === 'code' ? 'code' : 'markdown',
     source: Array.isArray(c.source) ? c.source.join('') : (c.source ?? ''),
-    language: c.metadata?.vscode?.languageId === 'c' ? 'c' : c.metadata?.vscode?.languageId === 'java' ? 'java' : notebookLanguage,
+    language: cellLanguageId(c.metadata?.vscode?.languageId) ?? notebookLanguage,
     ...(typeof c.metadata?.sphinx?.solution === 'string' ? { solution: c.metadata.sphinx.solution } : {}),
   }));
 }
@@ -138,7 +194,7 @@ export async function notebookProblems(
       ordered.push([(e as Error).message]);
       continue;
     }
-    const shared: Record<CellLanguage, string[]> = { java: [], c: [] };
+    const shared: Record<CellLanguage, string[]> = { java: [], c: [], csharp: [] };
     for (const [i, cell] of cells.entries()) {
       if (cell.kind !== 'code') {
         continue;
@@ -155,7 +211,7 @@ export async function notebookProblems(
         continue;
       }
       const isShared = isSharedCell(cell.source);
-      const runnable = cell.language === 'c' || (javacVersion ?? 0) >= 25;
+      const runnable = cell.language !== 'java' || (javacVersion ?? 0) >= 25;
       if (runnable) {
         const { source } = cellProgram(shared[cell.language], cell.source, isShared, cell.language);
         run(source, cell.language, (outcome) => {

@@ -1,0 +1,40 @@
+{
+  "title": "while and do-while",
+  "topic": "CsLoops",
+  "order": 2,
+  "challenges": [
+    "cs-sum-until-zero",
+    "cs-sum-of-digits",
+    "cs-collatz-steps",
+    "cs-guess-the-number"
+  ],
+  "objectives": [
+    "Repeat while a condition holds, when the number of rounds isn't known in advance.",
+    "Use do-while for \"at least once\", and stop early with break."
+  ],
+  "readings": [
+    {
+      "title": "Iteration statements",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "Read \"The do statement\" and \"The while statement\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "while e do-while",
+      "objectives": [
+        "Repetir enquanto uma condição vale, quando o número de voltas não é conhecido de antemão.",
+        "Usar do-while para \"pelo menos uma vez\", e parar antes com break."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"A instrução do\" e \"A instrução while\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

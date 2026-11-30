@@ -1,0 +1,97 @@
+{
+  "title": "Palindrome Check",
+  "topic": "CsStrings",
+  "difficulty": "Medium",
+  "order": 5,
+  "basedOn": "palindrome",
+  "hints": [
+    "Lowercase the word first, so Racecar becomes racecar.",
+    "Compare word[i] with word[word.Length - 1 - i], from both ends to the middle."
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "\\bReverse\\s*\\(",
+      "message": "Compare the letters yourself, without Reverse()."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "É palíndromo?",
+      "hints": [
+        "Passe a palavra para minúsculas antes, assim Racecar vira racecar.",
+        "Compare word[i] com word[word.Length - 1 - i], das duas pontas até o meio."
+      ],
+      "mustNotContain": [
+        "Compare as letras você mesmo, sem Reverse()."
+      ],
+      "bonus": [
+        {
+          "title": "Frases inteiras",
+          "description": "Aceite frases inteiras: compare só letras e dígitos, ignorando maiúsculas, espaços e pontuação, então `Never odd or even` é um palíndromo.",
+          "hint": "char.IsLetterOrDigit(c) diz quais caracteres contam; pule os outros enquanto os dois índices andam."
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "Racecar\n",
+      "output": "Palindrome\n"
+    },
+    {
+      "input": "Java\n",
+      "output": "Not a palindrome\n"
+    },
+    {
+      "input": "a\n",
+      "output": "Palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "Noon\n",
+      "output": "Palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "ab\n",
+      "output": "Not a palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "abcba\n",
+      "output": "Palindrome\n",
+      "hidden": true
+    },
+    {
+      "input": "abca\n",
+      "output": "Not a palindrome\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "sentences",
+      "title": "Whole sentences",
+      "description": "Accept whole sentences: compare only letters and digits, ignoring case, spaces and punctuation, so `Never odd or even` is a palindrome.",
+      "hint": "char.IsLetterOrDigit(c) tells which characters count; skip the others as the two indexes move.",
+      "tests": [
+        {
+          "input": "Never odd or even\n",
+          "output": "Palindrome\n"
+        },
+        {
+          "input": "A man, a plan, a canal: Panama!\n",
+          "output": "Palindrome\n"
+        },
+        {
+          "input": "Hello, world\n",
+          "output": "Not a palindrome\n"
+        },
+        {
+          "input": "No lemon, no melon.\n",
+          "output": "Palindrome\n"
+        }
+      ]
+    }
+  ]
+}

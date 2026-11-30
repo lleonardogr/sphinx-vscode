@@ -1,0 +1,61 @@
+{
+  "title": "Primes up to N",
+  "topic": "CsLoops",
+  "difficulty": "Hard",
+  "order": 11,
+  "basedOn": "primes-up-to-n",
+  "hints": [
+    "For each k from 2 to n, try divisors d from 2 while d * d <= k.",
+    "Stop testing with break as soon as a divisor is found.",
+    "Collect the primes in a List<int> and print them with string.Join(\" \", primes)."
+  ],
+  "mustContain": [
+    {
+      "pattern": "%",
+      "message": "Use % to test whether a number divides another."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Primos até N",
+      "hints": [
+        "Para cada k de 2 a n, teste divisores d a partir de 2 enquanto d * d <= k.",
+        "Pare de testar com break assim que achar um divisor.",
+        "Junte os primos numa List<int> e imprima com string.Join(\" \", primes)."
+      ],
+      "mustContain": [
+        "Use % para testar se um número divide outro."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "10\n",
+      "output": "2 3 5 7\nCount: 4\n"
+    },
+    {
+      "input": "2\n",
+      "output": "2\nCount: 1\n"
+    },
+    {
+      "input": "1\n",
+      "output": "No primes\nCount: 0\n",
+      "hidden": true
+    },
+    {
+      "input": "30\n",
+      "output": "2 3 5 7 11 13 17 19 23 29\nCount: 10\n",
+      "hidden": true
+    },
+    {
+      "input": "97\n",
+      "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97\nCount: 25\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n",
+      "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97\nCount: 25\n",
+      "hidden": true
+    }
+  ]
+}

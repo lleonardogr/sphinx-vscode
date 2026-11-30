@@ -1,0 +1,88 @@
+{
+  "title": "Anagrams",
+  "topic": "CsStrings",
+  "difficulty": "Medium",
+  "order": 7,
+  "basedOn": "anagrams",
+  "hints": [
+    "Lowercase both texts and remove the spaces with Replace(\" \", \"\").",
+    "For each letter from 'a' to 'z', count it in both texts and compare."
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "Array\\s*\\.\\s*Sort|\\bOrderBy|\\.Sort\\s*\\(",
+      "message": "Count the letters instead of sorting."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Anagramas",
+      "hints": [
+        "Passe os dois textos para minúsculas e tire os espaços com Replace(\" \", \"\").",
+        "Para cada letra de 'a' a 'z', conte nos dois textos e compare."
+      ],
+      "mustNotContain": [
+        "Conte as letras em vez de ordenar."
+      ],
+      "bonus": [
+        {
+          "title": "Conte todas as letras de uma vez",
+          "description": "Use um único array `int[26]` de contagens de letras, para cada texto ser lido uma vez só.",
+          "hint": "c - 'a' transforma uma letra minúscula numa posição de 0 a 25: some 1 para o primeiro texto e subtraia 1 para o segundo.",
+          "mustContain": [
+            "Use um array new int[26] de contagens."
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "listen\nsilent\n",
+      "output": "Anagrams\n"
+    },
+    {
+      "input": "hello\nworld\n",
+      "output": "Not anagrams\n"
+    },
+    {
+      "input": "Dormitory\ndirty room\n",
+      "output": "Anagrams\n",
+      "hidden": true
+    },
+    {
+      "input": "aab\nabb\n",
+      "output": "Not anagrams\n",
+      "hidden": true
+    },
+    {
+      "input": "Astronomer\nMoon starer\n",
+      "output": "Anagrams\n",
+      "hidden": true
+    },
+    {
+      "input": "abc\nabcd\n",
+      "output": "Not anagrams\n",
+      "hidden": true
+    },
+    {
+      "input": "a\nA\n",
+      "output": "Anagrams\n",
+      "hidden": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "letter-counts",
+      "title": "Count every letter at once",
+      "description": "Use one `int[26]` array of letter counts, so each text is read only once.",
+      "hint": "c - 'a' turns a lowercase letter into a position from 0 to 25: add 1 for the first text, subtract 1 for the second.",
+      "mustContain": [
+        {
+          "pattern": "new\\s+int\\s*\\[\\s*26\\s*\\]",
+          "message": "Use one new int[26] array of counts."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Text Tools and StringBuilder",
+  "topic": "CsStrings",
+  "order": 2,
+  "challenges": [
+    "cs-initials",
+    "cs-title-case",
+    "cs-password-checker",
+    "cs-anagrams",
+    "cs-string-compression"
+  ],
+  "objectives": [
+    "Split, join, trim, search and slice text with the string methods and ranges.",
+    "Build long text efficiently with a StringBuilder."
+  ],
+  "readings": [
+    {
+      "title": "Using the StringBuilder class in .NET",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/stringbuilder",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"The String object is immutable\" and the Append section; skip capacity details. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Ferramentas de texto e StringBuilder",
+      "objectives": [
+        "Dividir, juntar, aparar, buscar e recortar texto com os métodos de string e intervalos.",
+        "Montar textos longos com eficiência usando um StringBuilder."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"O objeto String é imutável\" e a seção sobre Append; pule os detalhes de capacidade. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Perfect Numbers",
+  "topic": "CsMethods",
+  "difficulty": "Hard",
+  "order": 7,
+  "basedOn": "perfect-numbers",
+  "hints": [
+    "Up to 10¹², trying every number below n is far too slow: try d only while d * d <= n.",
+    "When d divides n, so does n / d: add both (once, if they are the same).",
+    "1 has no proper divisors, so its sum is 0."
+  ],
+  "mustContain": [
+    {
+      "pattern": "\\blong\\s+SumOfDivisors\\s*\\(\\s*long\\s+\\w+\\s*\\)",
+      "message": "Write the method long SumOfDivisors(long n)."
+    },
+    {
+      "pattern": "\\bstring\\s+Classify\\s*\\(\\s*long\\s+\\w+\\s*\\)",
+      "message": "Write the method string Classify(long n)."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Números perfeitos",
+      "hints": [
+        "Até 10¹², testar todos os números abaixo de n é lento demais: teste d só enquanto d * d <= n.",
+        "Quando d divide n, n / d também divide: some os dois (uma vez só, se forem iguais).",
+        "1 não tem divisores próprios, então a soma é 0."
+      ],
+      "mustContain": [
+        "Escreva o método long SumOfDivisors(long n).",
+        "Escreva o método string Classify(long n)."
+      ]
+    }
+  },
+  "tests": [
+    {
+      "input": "3\n6\n12\n8\n",
+      "output": "6 is perfect\n12 is abundant\n8 is deficient\n"
+    },
+    {
+      "input": "2\n28\n1\n",
+      "output": "28 is perfect\n1 is deficient\n"
+    },
+    {
+      "input": "4\n496\n8128\n945\n2\n",
+      "output": "496 is perfect\n8128 is perfect\n945 is abundant\n2 is deficient\n",
+      "hidden": true
+    },
+    {
+      "input": "2\n33550336\n999999999989\n",
+      "output": "33550336 is perfect\n999999999989 is deficient\n",
+      "hidden": true
+    },
+    {
+      "input": "3\n1000000000000\n8589869056\n36\n",
+      "output": "1000000000000 is abundant\n8589869056 is perfect\n36 is abundant\n",
+      "hidden": true
+    }
+  ]
+}

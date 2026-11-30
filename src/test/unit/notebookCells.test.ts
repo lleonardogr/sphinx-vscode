@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { describe, it } from 'node:test';
 import { findCCompiler } from '../../cRunner';
-import { cellChallenge, cellProgram, isSharedCell, lessonNotebooks, notebookProblems, readNotebook } from '../../notebookCells';
+import { cellChallenge, cellProgram, isSharedCell, lessonNotebooks, notebookProblems, readNotebook, splitCSharpTypes } from '../../notebookCells';
 import { javaVersion, tempDir } from './helpers';
 
 const cell = (kind: 'code' | 'markdown', text: string) =>
@@ -43,6 +43,23 @@ describe('notebook lesson cells', () => {
     assert.equal(statements.source.split('\n')[statements.firstLine - 1].trim(), 'printf("%d\\n", twice(21));');
     const whole = cellProgram([], 'int main(void) {\n    return 0;\n}', false, 'c');
     assert.equal(whole.source.split('\n')[whole.firstLine - 1], 'int main(void) {');
+  });
+
+  it('turn a C# cell into a program: shared functions first, then the cell and its types, then shared types', () => {
+    const shared = ['// shared\nint Twice(int x) => 2 * x;\n\nrecord Pair(int A, int B);'];
+    const program = cellProgram(shared, 'var b = new Box(Twice(21));\nConsole.WriteLine(b.Value);\n\n// a class of the cell\nclass Box\n{\n    public int Value { get; }\n    public Box(int v) => Value = v;\n}', false, 'csharp');
+    const lines = program.source.split('\n');
+    assert.equal(lines[program.firstLine - 1], 'var b = new Box(Twice(21));');
+    const at = (text: string) => program.source.indexOf(text);
+    assert.ok(at('int Twice') < at('var b') && at('var b') < at('class Box') && at('class Box') < at('record Pair'), program.source);
+    assert.ok(at('#pragma warning restore CS8321') < at('var b'), 'only the shared functions are quiet about being unused');
+    const alone = cellProgram([], '// shared\nint One() => 1;', true, 'csharp');
+    assert.match(alone.source, /_ = 0;/, 'a shared cell gets a statement, so the file has an entry point');
+    assert.deepEqual(splitCSharpTypes('Console.WriteLine(1);\n// the type\npublic sealed class A { }\n'), ['Console.WriteLine(1);\n', '// the type\npublic sealed class A { }\n']);
+    assert.deepEqual(splitCSharpTypes('int record = 1;\n'), ['int record = 1;\n', '']);
+    const withUsing = cellProgram(['// shared\nint One() => 1;'], 'using System.Text;\n\nvar sb = new StringBuilder();\nConsole.WriteLine(sb.Append(One()));', false, 'csharp');
+    assert.ok(withUsing.source.startsWith('using System.Text;\n'), 'using directives open the file');
+    assert.equal(withUsing.source.split('\n')[withUsing.firstLine - 1 + 2], 'var sb = new StringBuilder();', 'the cell keeps its line numbers');
   });
 
   it('read notebooks and find a lesson\'s translations', () => {

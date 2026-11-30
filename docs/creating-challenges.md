@@ -314,16 +314,40 @@ With a compiler that can't add memory checks, such as MinGW gcc or a clang for M
 
 **Quizzes:** a quiz in a C unit runs its "what does this code print?" questions as C (see [Quizzes](quizzes.md)). The two Java starter styles don't apply: C has one starter.
 
+## C# challenges
+
+A challenge can also be written in **C#**: put a `Starter.cs` and a `Solution.cs` in its folder (or set `"language": "csharp"` in `challenge.json`). Students write `Main.cs`, a single C# file with **top-level statements**: no `class Program` or `Main` method, just the code, reading input with `Console.ReadLine()` and printing with `Console.WriteLine`. Everything else is the same as in Java: `challenge.json`, `description.md`, tests, hints, rules and bonus goals (`Solution.bonus.<id>.cs`).
+
+```
+double-it/
+├── challenge.json
+├── description.md
+├── Starter.cs         ← the student's Main.cs starts from this
+├── Starter.pt-br.cs   ← optional: the starter with Portuguese comments
+└── Solution.cs        ← your reference solution, never shipped to students
+```
+
+**How it's built.** Sphinx needs the **.NET SDK 10 or newer** (not only the runtime), which runs a single `.cs` file without a project. It builds `Main.cs` once, then runs the build for each test, so a challenge with many tests stays fast. Programs run with an invariant culture, so `Console.WriteLine(2.5)` prints `2.5` and `double.Parse("2.5")` reads 2.5 on every computer, whatever its language. Warnings about possibly null references are off, since `string s = Console.ReadLine();` is how beginners start; other warnings, such as an unused variable, are shown with the results. An unhandled exception is explained with its line: *The program stopped with FormatException: … (line 3)*.
+
+**Which dotnet.** The `sphinx.csharp.dotnet` setting, if set; then `dotnet` on the PATH; then the usual install folders. Without an SDK, the results link to the download page. **Sphinx: Check C# Setup** shows which SDK is used, and builds and runs a one-line program to prove it works.
+
+Notebook lessons can have **C# cells** (`"languageId": "csharp"`, or `"language_info": {"name": "csharp"}` for the whole notebook). Statements run as they are; `// shared` cells are added **after** the cell's statements, since C# types must follow them. Quiz snippets in C# (`"language": "csharp"`) also run as they are.
+
 ## Subjects, lessons and prerequisites
 
-Sphinx teaches more than one **subject**. Each has its own units, learning path and progress counter, and students switch between them with **Switch Subject…** (📚) at the top of the sidebar, whose header shows the subject they're in. Two subjects ship with the extension:
+Sphinx teaches more than one **subject**. Each has its own units, learning path and progress counter, and students switch between them with **Switch Subject…** (📚) at the top of the sidebar, whose header shows the subject they're in. These subjects ship with the extension:
 
 | Subject | Id | Units (the keys for `topic`), in teaching order |
 |---------|----|-------------------------------------------------|
-| Java Programming | `java` | `Basics`, `Conditionals`, `Loops`, `Strings`, `Methods`, `Arrays`, `Collections`, `OOP`, `Exceptions`, `Recursion`, `Streams` |
+| Introduction to Programming (Java) | `java` | `Basics`, `Conditionals`, `Loops`, `Strings`, `Methods`, `Arrays`, `Collections`, `OOP`, `Exceptions`, `Recursion`, `Streams` |
+| Introduction to Programming (C#) | `csharp` | `CsBasics`, `CsConditionals`, `CsLoops`, `CsStrings`, `CsMethods`, `CsArrays`, `CsCollections`, `CsOOP`, `CsExceptions`, `CsRecursion`, `CsLinq` |
 | CS Fundamentals | `cs` | `Computers`, `NumberSystems`, `BitsBytes`, `NumberRepresentation`, `TextMedia`, `Logic`, `Algorithms`, `Networks` |
+| C Programming | `c` | see `subjects/c/subject.json` |
+| Data Structures & Algorithms | `dsa` | see `subjects/dsa/subject.json` |
 
-**The unit decides the subject.** A challenge with `"topic": "NumberSystems"` is listed in CS Fundamentals and one with `"topic": "Loops"` in Java Programming. Unit keys are unique across subjects, so nothing else is needed. Content without a unit goes to the **Others** section of Java Programming, or of the subject named in `"subject"` (for example `"subject": "cs"`). An exam is listed under the subject most of its questions come from, unless its `exam.json` has a `"subject"`.
+**The same course in two languages.** The two *Introduction to Programming* subjects teach the same class, in Java and in C#, and solve the same problems: a C# challenge names the Java one it comes from with `"basedOn"` and keeps its statement and tests, with C# starters, hints and rules. The C# units follow Java's one for one, with each idea in its C# form: the Stream API becomes LINQ (`filter`/`map` → `Where`/`Select`, `groupingBy` → `GroupBy`, `partitioningBy` → `ToLookup`, `flatMap` → `SelectMany`), `ArrayList`/`HashMap`/`TreeMap`/`ArrayDeque` become `List<T>`/`Dictionary`/`SortedDictionary`/`Queue<T>` and `Stack<T>`, getters become properties, `extends` and `implements` become `:`, and `NumberFormatException` becomes `FormatException` (plus `OverflowException`). Every C# lesson ends with a **Coming from Java?** table of these pairs. Only one C# challenge has outputs of its own, Points as Records, since a C# record prints as `Point { X = 1, Y = 2 }`. Subjects with the same `"group"` in `subject.json` (here `"Introduction to Programming"`, translated under `translations.pt-br.group`) are listed together under that title in **Switch Subject…**, so a student picks the language once.
+
+**The unit decides the subject.** A challenge with `"topic": "NumberSystems"` is listed in CS Fundamentals and one with `"topic": "Loops"` in Introduction to Programming (Java). Unit keys are unique across subjects, so nothing else is needed. Content without a unit goes to the **Others** section of Introduction to Programming (Java), or of the subject named in `"subject"` (for example `"subject": "cs"`). An exam is listed under the subject most of its questions come from, unless its `exam.json` has a `"subject"`.
 
 A unit appears as soon as it has content, and keeps its number even when earlier units are empty.
 
@@ -347,7 +371,7 @@ my-challenges/
 │   ├── lessons/
 │   ├── challenges/
 │   └── quizzes/
-└── java/                     ← units added to Java Programming
+└── java/                     ← units added to Introduction to Programming (Java)
     ├── subject.json
     └── lessons/
 ```
@@ -370,13 +394,13 @@ my-challenges/
 - `language`: `java` (the default) or `c`. **Create New Challenge** writes C templates (`Starter.c` and `Solution.c`) for the units of a C subject.
 - Each unit has a `key`, unique across all subjects (content refers to it in `topic`), a `title`, and optionally a [codicon](https://microsoft.github.io/vscode-codicons/dist/codicon.html) name in `icon`.
 
-**Deleting a subject or a unit:** the teacher view's **Subjects & Units** section lists every subject and its units. Right-click one of your own subjects, or a unit you created (in your subject or added to a built-in one), and choose **Delete**. A subject goes with everything in its folder; a unit goes with its lessons, challenges, quizzes and tests, and is removed from its `subject.json`. Folders go to the Trash (imported ones are removed from Sphinx's library). A subject's only unit can't be deleted on its own: delete the subject. Built-in subjects and units (Java Programming, CS Fundamentals, C Programming) can't be deleted.
+**Deleting a subject or a unit:** the teacher view's **Subjects & Units** section lists every subject and its units. Right-click one of your own subjects, or a unit you created (in your subject or added to a built-in one), and choose **Delete**. A subject goes with everything in its folder; a unit goes with its lessons, challenges, quizzes and tests, and is removed from its `subject.json`. Folders go to the Trash (imported ones are removed from Sphinx's library). A subject's only unit can't be deleted on its own: delete the subject. Built-in subjects and units (the Introduction to Programming subjects, CS Fundamentals, C Programming, Data Structures & Algorithms) can't be deleted.
 
 **Sharing a subject:** **Export a Pack** lists your subjects (and the units you added to built-in ones) under **Your subjects**. Each one travels whole, with everything in its folder. Students import the pack as usual, and the subject appears in their **Switch Subject…**. **Validate Challenges in a Folder…** on your content folder checks your subjects too.
 
 ### Lessons
 
-A **lesson** is a short page to read before the quiz and challenges of its unit. Built-in units use **reading guides**: a short summary, the unit's objectives and 1 to 3 curated readings from the web that open in the browser (see [Reading guides](content-guide.md#reading-guides) for the fields and how to choose sources). Lessons come first in their unit and show a reading time. When the student clicks **Mark as read**, the lesson gets a ✓ in the sidebar. A button at the end opens the next item in the path.
+A **lesson** is a short page to read before the quiz and challenges of its unit. A unit can have several lessons, one idea each, such as *Classes and Objects*, *The Four Pillars*, *Interfaces and Abstract Classes* and *Records, Enums and Equality* in Java's OOP unit; each one can list the challenges that practise it. Built-in units use **reading guides**: a short summary, the unit's objectives and 1 to 3 curated readings from the web that open in the browser (see [Reading guides](content-guide.md#reading-guides) for the fields and how to choose sources). Lessons come first in their unit and show a reading time. When the student clicks **Mark as read**, the lesson gets a ✓ in the sidebar. A button at the end opens the next item in the path.
 
 **The quick way: Create New Lesson.** In the teacher view (💼), run **Create New Lesson…** (in **Tools**, or **Sphinx: Create New Lesson…** from the Command Palette). Choose a folder, a title and the unit the lesson opens, then the kind:
 
@@ -409,6 +433,7 @@ place-value-and-binary/
 | `title` | yes | Shown in the sidebar and at the top of the lesson. |
 | `topic` | no | The unit it belongs to. |
 | `order` | no | Position among the unit's lessons; lower comes first. |
+| `challenges` | no | The unit's challenges that practise this lesson, by id, such as `["person-class", "rectangle-class"]`. The sidebar shows them right after the lesson, then the next lesson with its own; challenges no lesson lists come after all the lessons. The validator checks that each one exists, in the lesson's unit. |
 | `minutes` | no | The reading time. By default it's worked out from the text, at about 180 words a minute. |
 | `requires` | no | [Prerequisites](#prerequisites), as for challenges. |
 | `subject` | no | For a lesson without a unit, as for challenges. |
@@ -447,7 +472,7 @@ Challenges, quizzes and lessons can list the units a student should know first:
 "requires": ["Loops"],
 ```
 
-The sidebar shows *needs Loops* next to the item, and the panel shows **Needs: Java Programming · Loops · 7/12**, with the student's progress in that unit (green once every challenge in it is solved). By default prerequisites are advice: nothing is locked. They can name a unit of any subject, which is how a CS Fundamentals challenge says which Java it needs. The validator rejects unit names that don't exist.
+The sidebar shows *needs Loops* next to the item, and the panel shows **Needs: Introduction to Programming (Java) · Loops · 7/12**, with the student's progress in that unit (green once every challenge in it is solved). By default prerequisites are advice: nothing is locked. They can name a unit of any subject, which is how a CS Fundamentals challenge says which Java it needs. The validator rejects unit names that don't exist.
 
 #### Prerequisite locks
 
@@ -653,7 +678,7 @@ Students' progress is stored per challenge id, so keep ids stable after sharing.
 Challenges in this repository's `challenges/` folder ship with the extension. To add one:
 
 1. Fork the repository and run `npm install`.
-2. Create the challenge in `challenges/<id>/` (CS Fundamentals: `subjects/cs/challenges/<id>/`), with the `topic` of its [unit](../README.md#the-learning-path-100-challenges) and an `order` that keeps the unit going from easy to hard. **Create New Challenge** offers this folder when you have the repository open.
+2. Create the challenge in `challenges/<id>/` (CS Fundamentals: `subjects/cs/challenges/<id>/`), with the `topic` of its [unit](../README.md#the-learning-path-101-challenges) and an `order` that keeps the unit going from easy to hard. **Create New Challenge** offers this folder when you have the repository open.
 3. Add the Portuguese translation (see [Translating content](#translating-content)): built-in content ships in both languages.
 4. Run `npm run validate`. It is **strict** for the built-in content: besides compiling and running everything, it fails on the content standard in the checklist below (a "Things to know" section, at least 3 hidden tests and 2 hints, a description of 40 words or more) and on missing Portuguese translations. CI also validates on Linux, macOS and Windows, with JDK 17 and JDK 25.
 5. Add a line to `CHANGELOG.md` and open a pull request. See [CONTRIBUTING.md](../CONTRIBUTING.md).

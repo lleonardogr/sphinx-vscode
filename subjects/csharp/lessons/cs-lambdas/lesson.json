@@ -1,0 +1,37 @@
+{
+  "title": "Lambdas and Delegates",
+  "topic": "CsLinq",
+  "order": 1,
+  "challenges": [
+    "cs-sort-with-comparator"
+  ],
+  "objectives": [
+    "Write lambdas (x => x * x) and pass them to methods as values.",
+    "Sort with a comparison lambda or with OrderBy and ThenBy, and store functions in Func and Action."
+  ],
+  "readings": [
+    {
+      "title": "Lambda expressions and anonymous functions",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read up to \"Input parameters of a lambda expression\"; skip async and tuples. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Lambdas e delegates",
+      "objectives": [
+        "Escrever lambdas (x => x * x) e passá-las para métodos como valores.",
+        "Ordenar com uma lambda de comparação ou com OrderBy e ThenBy, e guardar funções em Func e Action."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia até \"Parâmetros de entrada de uma expressão lambda\"; pule async e tuplas. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  }
+}

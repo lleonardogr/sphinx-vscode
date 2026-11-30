@@ -1,0 +1,35 @@
+{
+  "title": "Hello, World!",
+  "topic": "CsBasics",
+  "difficulty": "Easy",
+  "order": 1,
+  "basedOn": "hello-world",
+  "hints": [
+    "Use Console.WriteLine(\"...\");",
+    "Check every character: capital H and W, a comma after Hello, and an exclamation mark at the end."
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Olá, mundo!",
+      "hints": [
+        "Use Console.WriteLine(\"...\");",
+        "Confira cada caractere: H e W maiúsculos, uma vírgula depois de Hello e um ponto de exclamação no fim."
+      ],
+      "mustContain": [
+        "Imprima a mensagem com Console.WriteLine."
+      ]
+    }
+  },
+  "mustContain": [
+    {
+      "pattern": "\\bConsole\\s*\\.\\s*Write",
+      "message": "Print the message with Console.WriteLine."
+    }
+  ],
+  "tests": [
+    {
+      "input": "",
+      "output": "Hello, World!\n"
+    }
+  ]
+}
