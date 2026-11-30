@@ -15,12 +15,24 @@
       "message": "Write an abstract class Notification."
     },
     {
-      "pattern": "\\babstract\\s+string\\s+(Channel|Format)\\s*\\(",
-      "message": "Declare Channel and Format as abstract methods."
+      "pattern": "\\babstract\\s+string\\s+Channel\\s*\\(",
+      "message": "Declare Channel() as an abstract method."
     },
     {
-      "pattern": ":\\s*Notification\\b",
-      "message": "Write subclasses of Notification."
+      "pattern": "\\babstract\\s+string\\s+Format\\s*\\(",
+      "message": "Declare Format(string) as an abstract method."
+    },
+    {
+      "pattern": "\\bclass\\s+Email\\s*(\\([^)]*\\))?\\s*:\\s*Notification\\b",
+      "message": "Email should inherit from Notification."
+    },
+    {
+      "pattern": "\\bclass\\s+Sms\\s*(\\([^)]*\\))?\\s*:\\s*Notification\\b",
+      "message": "Sms should inherit from Notification."
+    },
+    {
+      "pattern": "\\bclass\\s+Push\\s*(\\([^)]*\\))?\\s*:\\s*Notification\\b",
+      "message": "Push should inherit from Notification."
     }
   ],
   "translations": {
@@ -33,8 +45,11 @@
       ],
       "mustContain": [
         "Escreva uma classe abstrata Notification.",
-        "Declare Channel e Format como métodos abstratos.",
-        "Escreva subclasses de Notification."
+        "Declare Channel() como método abstrato.",
+        "Declare Format(string) como método abstrato.",
+        "Email deve herdar de Notification.",
+        "Sms deve herdar de Notification.",
+        "Push deve herdar de Notification."
       ]
     }
   },

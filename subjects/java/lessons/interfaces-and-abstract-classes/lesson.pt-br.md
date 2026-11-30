@@ -1,6 +1,6 @@
 ## Em resumo
 
-Uma **interface** é um contrato: ela lista métodos sem código, e qualquer classe pode prometer tê-los com `implements`. Uma **classe abstrata** é um pai que não pode ser criado com `new`: ela guarda campos e métodos prontos, e deixa alguns métodos `abstract` para cada subclasse escrever.
+Uma **interface** é um contrato: ela lista os métodos que uma classe precisa ter, em geral sem código (um método `default` pode trazer um), e qualquer classe pode prometer tê-los com `implements`. Uma **classe abstrata** é um pai que não pode ser criado com `new`: ela guarda campos e métodos prontos, e deixa alguns métodos `abstract` para cada subclasse escrever.
 
 ```java
 interface Priced {

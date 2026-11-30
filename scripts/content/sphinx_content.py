@@ -567,7 +567,7 @@ def _unit_challenges(subject_dir, unit):
                 continue
             meta = json.load(open(meta_path, encoding='utf8'))
             if meta.get('topic') == unit or (meta.get('topic') == 'Tests' and meta.get('unit') == unit):
-                found.append((kind == 'tests', meta.get('order', 0), name, meta, os.path.join(base, name)))
+                found.append((kind == 'tests', meta.get('order', 0), meta.get('id', name), meta, os.path.join(base, name)))   # the loader's id
     found = list({f[2]: f for f in found}.values())
     return [(name, meta, folder, is_test) for is_test, _, name, meta, folder in sorted(found)]
 

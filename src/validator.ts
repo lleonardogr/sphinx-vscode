@@ -541,8 +541,14 @@ async function validateRoots(roots: string[], opts: ValidateOptions): Promise<Va
     tasks.push(async () => {
       const report = validateLesson(dir);
       // The challenges a lesson lists (shown right after it) must exist, in the lesson's unit.
-      const meta = JSON.parse(fs.readFileSync(path.join(dir, 'lesson.json'), 'utf8'));
-      for (const id of Array.isArray(meta.challenges) ? meta.challenges : []) {
+      // validateLesson already reports a lesson.json that doesn't parse; here it only means nothing to cross-check.
+      let meta: { challenges?: unknown; topic?: string } = {};
+      try {
+        meta = JSON.parse(fs.readFileSync(path.join(dir, 'lesson.json'), 'utf8'));
+      } catch {
+        meta = {};
+      }
+      for (const id of Array.isArray(meta.challenges) ? (meta.challenges as string[]) : []) {
         const c = byId.get(id);
         if (!c) {
           report.problems.push(`lesson.json lists a challenge that doesn't exist: "${id}"`);

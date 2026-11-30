@@ -18,8 +18,11 @@
       ],
       "mustContain": [
         "Escreva Notification como uma classe abstrata.",
-        "Deixe channel() e format() abstratos em Notification.",
-        "Email, Sms e Push devem estender Notification."
+        "Deixe channel() abstrato em Notification.",
+        "Deixe format(String) abstrato em Notification.",
+        "Email deve estender Notification.",
+        "Sms deve estender Notification.",
+        "Push deve estender Notification."
       ]
     }
   },
@@ -29,12 +32,24 @@
       "message": "Write Notification as an abstract class."
     },
     {
-      "pattern": "\\babstract\\s+String\\s+(channel|format)\\s*\\(",
-      "message": "Leave channel() and format() abstract in Notification."
+      "pattern": "\\babstract\\s+String\\s+channel\\s*\\(",
+      "message": "Leave channel() abstract in Notification."
     },
     {
-      "pattern": "\\bextends\\s+Notification\\b",
-      "message": "Email, Sms and Push should extend Notification."
+      "pattern": "\\babstract\\s+String\\s+format\\s*\\(",
+      "message": "Leave format(String) abstract in Notification."
+    },
+    {
+      "pattern": "\\bclass\\s+Email\\s+extends\\s+Notification\\b",
+      "message": "Email should extend Notification."
+    },
+    {
+      "pattern": "\\bclass\\s+Sms\\s+extends\\s+Notification\\b",
+      "message": "Sms should extend Notification."
+    },
+    {
+      "pattern": "\\bclass\\s+Push\\s+extends\\s+Notification\\b",
+      "message": "Push should extend Notification."
     }
   ],
   "tests": [

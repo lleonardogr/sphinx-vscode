@@ -139,10 +139,14 @@ export function pathSequence(groups: PathGroup[]): PathItem[] {
  */
 export function unitItems(g: PathGroup): PathItem[] {
   const claimed = new Set(g.lessons.flatMap((l) => l.challenges));
+  // A challenge listed by two lessons goes after the first one only, so "next" never loops between them.
+  const placed = new Set<string>();
   return [
     ...g.lessons.flatMap((lesson): PathItem[] => [
       { kind: 'lesson', lesson },
-      ...g.challenges.filter((c) => lesson.challenges.includes(c.id)).map((challenge): PathItem => ({ kind: 'challenge', challenge })),
+      ...g.challenges
+        .filter((c) => lesson.challenges.includes(c.id) && !placed.has(c.id) && placed.add(c.id))
+        .map((challenge): PathItem => ({ kind: 'challenge', challenge })),
     ]),
     ...g.challenges.filter((c) => !claimed.has(c.id)).map((challenge): PathItem => ({ kind: 'challenge', challenge })),
     ...g.quizzes.map((quiz): PathItem => ({ kind: 'quiz', quiz })),

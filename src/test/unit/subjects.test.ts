@@ -222,6 +222,9 @@ describe('lessons and the path', () => {
     const groups = buildPath([ch('b2d', 1), ch('h2d', 2), ch('d2b', 3), ch('converter', 4)], [], [second, first], 'cs');
     assert.deepEqual(pathSequence(groups).map(pathItemId), ['place-value', 'b2d', 'd2b', 'hexadecimal', 'h2d', 'converter']);
     assert.equal(pathItemId(nextInPath(groups, 'd2b')!), 'hexadecimal', '"next" follows the same order');
+    // A challenge two lessons both list appears once, after the first, so "next" can't loop.
+    const twice = buildPath([ch('b2d', 1), ch('h2d', 2)], [], [lessonAt('one', 1, ['b2d']), lessonAt('two', 2, ['b2d', 'h2d'])], 'cs');
+    assert.deepEqual(pathSequence(twice).map(pathItemId), ['one', 'b2d', 'two', 'h2d']);
   });
 
   it('reports progress in each prerequisite unit', () => {
