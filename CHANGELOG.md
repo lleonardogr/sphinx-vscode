@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **Create New Challenge in a C# unit** writes a C# example challenge (`Starter.cs` and `Solution.cs`) that validates as it is.
 - **Check C# Setup**, next to Check Java Setup and Check C Setup in the sidebar's menu: it shows which .NET SDK C# challenges use, then builds and runs a one-line program to prove it works. When the SDK is missing or older than 10, it offers the download page and the `sphinx.csharp.dotnet` setting; the "no .NET SDK" error after a run offers the check too.
 - **Subject groups.** Subjects with the same `group` in `subject.json` are listed together under that title in **Switch Subject…**, followed by the other subjects.
+- **Collapse All** in the sidebar: a button in the title bar of the Sphinx view (and of the teacher view) closes every open unit and section at once.
 
 ### Changed
 
