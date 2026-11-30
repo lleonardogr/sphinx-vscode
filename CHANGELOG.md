@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.6] - 2026-11-30
+
 ### Added
 
 - **Several lessons per unit.** A lesson can list the challenges that practise it (`challenges` in `lesson.json`): the sidebar then shows each lesson followed by its own challenges, and its notebook's Practice list shows only those. The validator checks that each listed challenge exists in the lesson's unit.
@@ -428,7 +430,8 @@ First release of **Tech Challenges**, starting with Java.
 - CI on Linux, macOS and Windows (JDK 25) plus JDK 17 (classic style), and a tag-triggered release workflow that publishes the `.vsix`.
 - Contribution workflow: [Conventional Commits](https://www.conventionalcommits.org), enforced by a `commit-msg` hook (enabled by `npm install`) and a **Conventional commits** CI check on pull requests; squash merges into a protected `main`.
 
-[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.5...HEAD
+[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.6...HEAD
+[1.9.6]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.5...v1.9.6
 [1.9.5]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.4...v1.9.5
 [1.9.4]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.3...v1.9.4
 [1.9.3]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.2...v1.9.3
