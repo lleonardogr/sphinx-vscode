@@ -57,6 +57,9 @@ describe('notebook lesson cells', () => {
     assert.match(alone.source, /_ = 0;/, 'a shared cell gets a statement, so the file has an entry point');
     assert.deepEqual(splitCSharpTypes('Console.WriteLine(1);\n// the type\npublic sealed class A { }\n'), ['Console.WriteLine(1);\n', '// the type\npublic sealed class A { }\n']);
     assert.deepEqual(splitCSharpTypes('int record = 1;\n'), ['int record = 1;\n', '']);
+    const withUsing = cellProgram(['// shared\nint One() => 1;'], 'using System.Text;\n\nvar sb = new StringBuilder();\nConsole.WriteLine(sb.Append(One()));', false, 'csharp');
+    assert.ok(withUsing.source.startsWith('using System.Text;\n'), 'using directives open the file');
+    assert.equal(withUsing.source.split('\n')[withUsing.firstLine - 1 + 2], 'var sb = new StringBuilder();', 'the cell keeps its line numbers');
   });
 
   it('read notebooks and find a lesson\'s translations', () => {

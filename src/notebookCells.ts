@@ -39,10 +39,26 @@ export function cellProgram(shared: string[], code: string, isShared = isSharedC
     const parts = shared.map(splitCSharpTypes);
     const functions = parts.map(([f]) => f.trim()).filter(Boolean);
     const types = parts.map(([, t]) => t.trim()).filter(Boolean);
-    const head = (functions.length ? `#pragma warning disable CS8321\n${functions.join('\n\n')}\n#pragma warning restore CS8321\n` : '') + (isShared ? '_ = 0;\n' : '');
+    // using directives must open the file: the cell's leading ones (and the shared cells') move to the top, and
+    // blank lines keep the cell's own line numbers.
+    const usings: string[] = [];
+    const lift = (text: string) => {
+      const lines = text.split('\n');
+      for (let i = 0; i < lines.length && (/^\s*using\s+[\w.=\s]+;\s*$/.test(lines[i]) || !lines[i].trim() || /^\s*\/\//.test(lines[i])); i++) {
+        if (/^\s*using\s/.test(lines[i])) {
+          usings.push(lines[i].trim());
+          lines[i] = '';
+        }
+      }
+      return lines.join('\n');
+    };
+    const ownCode = lift(code);
+    const sharedFunctions = functions.map(lift);
+    const top = usings.length ? `${[...new Set(usings)].join('\n')}\n` : '';
+    const head = top + (sharedFunctions.length ? `#pragma warning disable CS8321\n${sharedFunctions.join('\n\n')}\n#pragma warning restore CS8321\n` : '') + (isShared ? '_ = 0;\n' : '');
     const quietOwn = isShared ? '#pragma warning disable CS8321\n' : '';
     const tail = types.length ? `\n${types.join('\n\n')}\n` : '';
-    return { source: `${head}${quietOwn}${code.replace(/\n$/, '')}\n${tail}`, firstLine: (head + quietOwn).split('\n').length };
+    return { source: `${head}${quietOwn}${ownCode.replace(/\n$/, '')}\n${tail}`, firstLine: (head + quietOwn).split('\n').length };
   }
   if (lang === 'c') {
     // C: the usual headers, the shared definitions, then the cell (in int main(void) when it is only statements).
