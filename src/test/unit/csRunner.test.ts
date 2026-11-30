@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { describe, it } from 'node:test';
 import { challengeLanguage, codeFileName, loadChallenge } from '../../challenges';
-import { MIN_DOTNET_MAJOR, checkCSharpSetup, explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
+import { MIN_DOTNET_MAJOR, checkCSharpSetup, compileCSharp, explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
 import { notebookProblems } from '../../notebookCells';
 import { quizProgram } from '../../quizzes';
 import { runChallengeCode } from '../../runner';
@@ -138,4 +138,20 @@ describe('C# runner', () => {
     assert.ok(report.ok, report.ok ? '' : report.message);
     assert.equal(report.ok && report.version, sdk.version);
   });
+
+  it('builds every program with Sphinx\'s UTF-8 console setup, without touching the student\'s file', async (t) => {
+    const sdk = await findDotnet();
+    if (!sdk || sdk.major < MIN_DOTNET_MAJOR) return t.skip('no .NET 10 SDK on this machine');
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sphinx-cs-utf8-'));
+    const file = path.join(dir, 'Main.cs');
+    const code = 'Console.WriteLine(typeof(SphinxConsoleEncoding).Name);\n';
+    fs.writeFileSync(file, code);
+    const built = await compileCSharp(file, sdk);
+    assert.ok(built.ok, built.ok ? '' : JSON.stringify(built));
+    assert.equal(fs.readFileSync(file, 'utf8'), code);
+    assert.deepEqual(fs.readdirSync(dir), ['Main.cs'], 'nothing is added to the student\'s folder');
+    if (built.ok) fs.rmSync(built.outDir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
 });
+

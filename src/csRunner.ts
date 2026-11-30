@@ -52,6 +52,39 @@ export function dotnetEnvironment(): NodeJS.ProcessEnv {
   };
 }
 
+/** Added to every build: makes the program read and write UTF-8. On Windows, .NET otherwise uses the console's
+ * code page (such as 437), so ✓, accents and other symbols come out as "?". */
+const CONSOLE_SUPPORT = `// Added by Sphinx to every C# build, next to the student's file: read and write UTF-8 on every system.
+#pragma warning disable CA2255
+static class SphinxConsoleEncoding
+{
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void Init()
+    {
+        var utf8 = new System.Text.UTF8Encoding(false);
+        try { System.Console.OutputEncoding = utf8; } catch (System.IO.IOException) { }
+        try { System.Console.InputEncoding = utf8; } catch (System.IO.IOException) { }
+    }
+}
+`;
+
+/**
+ * A Directory.Build.props that adds CONSOLE_SUPPORT to the build, passed with -p:DirectoryBuildPropsPath so the
+ * student's folder and file stay untouched (and their line numbers in error messages too).
+ */
+export function consoleSupportProps(dir = path.join(os.tmpdir(), 'sphinx-cs-support')): string {
+  const source = path.join(dir, 'SphinxConsoleEncoding.cs');
+  const props = path.join(dir, 'Sphinx.Build.props');
+  const xml = `<Project>\n  <ItemGroup>\n    <Compile Include="${source.replace(/&/g, '&amp;')}" Visible="false" />\n  </ItemGroup>\n</Project>\n`;
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [file, text] of [[source, CONSOLE_SUPPORT], [props, xml]]) {
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) {
+      fs.writeFileSync(file, text);
+    }
+  }
+  return props;
+}
+
 const sdkCache = new Map<string, Promise<DotnetSdk | undefined>>();
 
 export function clearDotnetCache(): void {
@@ -147,7 +180,7 @@ export async function compileCSharp(file: string, sdk: DotnetSdk | undefined): P
   const name = path.basename(file);
   const build = await exec(
     sdk.command,
-    ['build', name, '-o', outDir, '-nologo', '-v', 'q', '-clp:NoSummary', '-p:Nullable=disable', `-p:PreferredUILang=${uiLanguage()}`],
+    ['build', name, '-o', outDir, '-nologo', '-v', 'q', '-clp:NoSummary', '-p:Nullable=disable', `-p:PreferredUILang=${uiLanguage()}`, `-p:DirectoryBuildPropsPath=${consoleSupportProps()}`],
     { cwd: path.dirname(file), timeoutMs: 180_000, env: dotnetEnvironment() },
   );
   const raw = (build.stdout + build.stderr).trim();
