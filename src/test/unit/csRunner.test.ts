@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { describe, it } from 'node:test';
 import { challengeLanguage, codeFileName, loadChallenge } from '../../challenges';
-import { explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
+import { MIN_DOTNET_MAJOR, checkCSharpSetup, explainCSharpCrash, findDotnet, newestSdk, parseDotnetOutput } from '../../csRunner';
 import { notebookProblems } from '../../notebookCells';
 import { quizProgram } from '../../quizzes';
 import { runChallengeCode } from '../../runner';
@@ -129,5 +129,13 @@ describe('C# runner', () => {
 
   it('runs a quiz snippet as it is: top-level statements are already a program', () => {
     assert.equal(quizProgram('Console.WriteLine(7 / 2);', 'csharp'), 'Console.WriteLine(7 / 2);\n');
+  });
+
+  it('checks the C# setup by building and running a test program', async (t) => {
+    const sdk = await findDotnet();
+    if (!sdk || sdk.major < MIN_DOTNET_MAJOR) return t.skip('no .NET 10 SDK on this machine');
+    const report = await checkCSharpSetup(undefined);
+    assert.ok(report.ok, report.ok ? '' : report.message);
+    assert.equal(report.ok && report.version, sdk.version);
   });
 });

@@ -26,6 +26,7 @@ import { JavaSetup } from './javaSetup';
 import { clearJavaCache } from './runner';
 import { clearCCompilerCache } from './cRunner';
 import { CSetup } from './cSetup';
+import { CSharpSetup } from './csharpSetup';
 import { BonusResult, evaluateBonuses } from './bonus';
 import { formatVerification, verifyResults } from './examVerify';
 import { ExamDefinition, ExamQuestion, PREVIEW_SUFFIX, examChallengeId, loadExams, parseExamChallengeId, previewOf } from './exams';
@@ -217,6 +218,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   const cSetup = new CSetup(path.join(context.globalStorageUri.fsPath, 'compilers'), cCompilerSetting, output, () => refreshCli());
   const dotnetSetting = () => config().get<string>('csharp.dotnet', '').trim() || undefined;
   const runnerOptions = () => ({ javaHome: javaHome(), cCompiler: cCompilerSetting(), cPortableDirs: cSetup.portableDirs(), dotnet: dotnetSetting() });
+  const csharpSetup = new CSharpSetup(dotnetSetting, output);
 
   // Experimental: lessons as notebooks, whose Java cells Sphinx runs itself (see notebook.ts).
   /** The lesson each opened notebook copy belongs to, by file path. */
@@ -882,8 +884,12 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   /** The .NET SDK is missing or too old: offer its download page. */
   async function showDotnetMissing(message: string): Promise<void> {
     const downloadLabel = tr('Download the .NET SDK', 'Baixar o SDK do .NET');
-    if ((await vscode.window.showErrorMessage(message, downloadLabel)) === downloadLabel) {
+    const checkLabel = tr('Check C# Setup', 'Verificar o C#');
+    const choice = await vscode.window.showErrorMessage(message, downloadLabel, checkLabel);
+    if (choice === downloadLabel) {
       vscode.env.openExternal(vscode.Uri.parse('https://dotnet.microsoft.com/download'));
+    } else if (choice === checkLabel) {
+      await csharpSetup.check();
     }
   }
 
@@ -1561,6 +1567,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     vscode.commands.registerCommand('sphinx.refresh', reload),
     vscode.commands.registerCommand('sphinx.checkJava', () => javaSetup.checkInteractively()),
     vscode.commands.registerCommand('sphinx.checkCSetup', () => cSetup.check()),
+    vscode.commands.registerCommand('sphinx.checkCSharpSetup', () => csharpSetup.check()),
     vscode.commands.registerCommand('sphinx.installCCompiler', () => cSetup.install()),
     vscode.commands.registerCommand('sphinx.removeCCompiler', () => cSetup.remove()),
     vscode.commands.registerCommand('sphinx.groupBy', async () => {

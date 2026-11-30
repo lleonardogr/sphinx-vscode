@@ -18,6 +18,7 @@
   "command.setupAi": "Set Up AI Hints (Local Model or API Key)",
   "command.clearAiKeys": "Remove Saved AI API Keys",
   "command.checkCSetup": "Check C Setup",
+  "command.checkCSharpSetup": "Check C# Setup",
   "command.installCCompiler": "Install Portable C Compiler…",
   "command.removeCCompiler": "Remove Portable C Compiler",
   "command.createChallenge": "Create New Challenge…",

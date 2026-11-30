@@ -248,6 +248,11 @@
         "category": "Sphinx"
       },
       {
+        "command": "sphinx.checkCSharpSetup",
+        "title": "%command.checkCSharpSetup%",
+        "category": "Sphinx"
+      },
+      {
         "command": "sphinx.installCCompiler",
         "title": "%command.installCCompiler%",
         "category": "Sphinx"
@@ -410,6 +415,11 @@
         },
         {
           "command": "sphinx.checkCSetup",
+          "when": "view == sphinx.list",
+          "group": "java"
+        },
+        {
+          "command": "sphinx.checkCSharpSetup",
           "when": "view == sphinx.list",
           "group": "java"
         },

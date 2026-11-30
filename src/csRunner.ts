@@ -185,3 +185,43 @@ export function explainCSharpCrash(stderr: string, code: number | null, fileName
   const line = where ? tr(` (line ${where[1]})`, ` (linha ${where[1]})`) : '';
   return tr(`The program stopped with ${m[1]}: ${m[2]}${line}`, `O programa parou com ${m[1]}: ${m[2]}${line}`);
 }
+
+/** The result of building and running a one-line program with the SDK that was found. */
+export type CSharpSetupReport =
+  | { ok: true; command: string; version: string; seconds: number }
+  | { ok: false; message: string; command?: string; version?: string };
+
+/**
+ * Finds the SDK (the setting, then PATH, then the usual folders), then builds and runs a tiny program, since an
+ * SDK can be present but broken (a missing workload, no write access to the temp folder…). No vscode dependency,
+ * so a test can call it.
+ */
+export async function checkCSharpSetup(setting: string | undefined): Promise<CSharpSetupReport> {
+  clearDotnetCache();
+  const sdk = await findDotnet(setting);
+  if (!sdk || sdk.major < MIN_DOTNET_MAJOR) {
+    return { ok: false, message: dotnetMissing(sdk), command: sdk?.command, version: sdk?.version };
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-cs-check-'));
+  const started = Date.now();
+  try {
+    const file = path.join(dir, 'Main.cs');
+    fs.writeFileSync(file, 'Console.WriteLine(2.5);\n');
+    const built = await compileCSharp(file, sdk);
+    if (!built.ok) {
+      const detail = built.kind === 'compileError' ? built.raw : built.message;
+      return { ok: false, command: sdk.command, version: sdk.version, message: tr(`The .NET SDK ${sdk.version} was found but could not build a test program:\n${detail}`, `O SDK do .NET ${sdk.version} foi encontrado, mas não conseguiu compilar um programa de teste:\n${detail}`) };
+    }
+    try {
+      const run = await exec(sdk.command, [built.dll], { cwd: built.outDir, timeoutMs: 30_000, env: dotnetEnvironment() });
+      if (run.code !== 0 || run.stdout.trim() !== '2.5') {
+        return { ok: false, command: sdk.command, version: sdk.version, message: tr(`The test program built but did not run as expected: ${(run.stdout + run.stderr).trim() || `exit code ${run.code}`}`, `O programa de teste compilou mas não rodou como esperado: ${(run.stdout + run.stderr).trim() || `código de saída ${run.code}`}`) };
+      }
+    } finally {
+      fs.rmSync(built.outDir, { recursive: true, force: true });
+    }
+    return { ok: true, command: sdk.command, version: sdk.version, seconds: (Date.now() - started) / 1000 };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}

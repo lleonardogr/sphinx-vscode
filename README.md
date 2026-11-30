@@ -148,6 +148,8 @@ Sphinx checks Java when it starts. If something is wrong, it warns you and shows
 
 For C challenges, **Sphinx: Check C Setup** shows which C compiler is used and whether it has memory checks. On Windows without a compiler, **Sphinx: Install Portable C Compiler…** downloads one into Sphinx's own folder, with no installation and no admin rights.
 
+For C# challenges, **Sphinx: Check C# Setup** shows which .NET SDK is used (10 or newer), and builds and runs a test program to confirm it works; without one, it links to the download page.
+
 ### 2. Install the extension
 
 1. Install **Sphinx** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lleonardogr.sphynx): open the **Extensions** view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search for **Sphinx**, and click **Install**.

@@ -329,7 +329,7 @@ double-it/
 
 **How it's built.** Sphinx needs the **.NET SDK 10 or newer** (not only the runtime), which runs a single `.cs` file without a project. It builds `Main.cs` once, then runs the build for each test, so a challenge with many tests stays fast. Programs run with an invariant culture, so `Console.WriteLine(2.5)` prints `2.5` and `double.Parse("2.5")` reads 2.5 on every computer, whatever its language. Warnings about possibly null references are off, since `string s = Console.ReadLine();` is how beginners start; other warnings, such as an unused variable, are shown with the results. An unhandled exception is explained with its line: *The program stopped with FormatException: … (line 3)*.
 
-**Which dotnet.** The `sphinx.csharp.dotnet` setting, if set; then `dotnet` on the PATH; then the usual install folders. Without an SDK, the results link to the download page.
+**Which dotnet.** The `sphinx.csharp.dotnet` setting, if set; then `dotnet` on the PATH; then the usual install folders. Without an SDK, the results link to the download page. **Sphinx: Check C# Setup** shows which SDK is used, and builds and runs a one-line program to prove it works.
 
 Notebook lessons can have **C# cells** (`"languageId": "csharp"`, or `"language_info": {"name": "csharp"}` for the whole notebook). Statements run as they are; `// shared` cells are added **after** the cell's statements, since C# types must follow them. Quiz snippets in C# (`"language": "csharp"`) also run as they are.
 
