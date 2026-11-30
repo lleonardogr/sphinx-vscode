@@ -17,6 +17,7 @@ describe('subjects', () => {
     assert.equal(findSubject('cs')!.units.length, 8);
     assert.equal(findSubject('cs')!.kind, 'theory');
     assert.equal(findSubject('c')!.units.length, 9);
+    assert.equal(findSubject('csharp')!.units.length, findSubject('java')!.units.length, 'the C# course has every unit of the Java one');
     assert.equal(findSubject('dsa')!.kind, 'theory');
     assert.deepEqual(['java', 'csharp', 'cs', 'c', 'dsa'].map((id) => findSubject(id)!.language), ['java', 'csharp', 'java', 'c', 'java']);
     assert.deepEqual(allSubjects().map(subjectGroup), ['Introduction to Programming', 'Introduction to Programming', undefined, undefined, undefined]);

@@ -269,6 +269,10 @@
         },
         "additionalProperties": false
       }
+    },
+    "basedOn": {
+      "type": "string",
+      "description": "The id of the challenge this one translates to another language (a C# challenge made from a Java one). Its tests are expected to stay the same."
     }
   },
   "definitions": {
