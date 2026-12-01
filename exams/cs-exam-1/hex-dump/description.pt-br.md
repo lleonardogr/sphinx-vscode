@@ -22,7 +22,7 @@ A quantidade `n` (1 a 100), depois uma linha com `n` bytes em decimal (0 a 255),
 
 Uma linha a cada 16 bytes, como acima.
 
-**Para saber**
+**O que você precisa saber**
 
 - O byte 72 é `48` em hexadecimal (4 × 16 + 8) e a letra `H` em ASCII; `(char) 72` dá `'H'`.
 - 16 bytes ocupam 16 × 3 − 1 = 47 caracteres na parte hexadecimal.

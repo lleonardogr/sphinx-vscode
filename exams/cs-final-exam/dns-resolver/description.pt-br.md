@@ -34,7 +34,7 @@ Uma linha por consulta: os nomes visitados, em minúsculas, unidos por ` -> `, e
 - ou `NXDOMAIN` quando o último nome não tem registro: `mail.example.com -> NXDOMAIN`;
 - ou, quando um CNAME leva a um nome já visitado nesta consulta, esse nome e depois `LOOP`: `a.test -> b.test -> a.test -> LOOP`.
 
-**Para saber**
+**O que você precisa saber**
 
 - `name.toLowerCase()` facilita comparar nomes.
 - Um `HashMap<String, String>` para os CNAMEs e um `HashMap<String, List<String>>` para os endereços ajudam, mas arrays também funcionam.

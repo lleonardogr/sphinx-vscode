@@ -52,7 +52,7 @@ Uma linha: os bytes do pacote como números hexadecimais de 2 dígitos (maiúscu
 
 As linhas acima.
 
-**Para saber**
+**O que você precisa saber**
 
 - `Integer.parseInt("c0", 16)` lê um byte em hexadecimal, e `"%04X".formatted(n)` imprime 4 dígitos hexadecimais.
 - `b >> 4` dá os 4 bits altos de um byte, e `b & 0x0F` os 4 bits baixos.

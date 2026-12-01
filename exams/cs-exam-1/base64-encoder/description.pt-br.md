@@ -29,7 +29,7 @@ Uma linha de texto ASCII, com pelo menos 1 caractere.
 
 A codificação Base64 dos bytes do texto.
 
-**Para saber**
+**O que você precisa saber**
 
 - O código ASCII de um caractere é o valor do seu `char`: `(int) 'M'` é 77.
 - `x >> 6` descarta os 6 bits mais baixos de `x`, e `x & 63` mantém só eles.
