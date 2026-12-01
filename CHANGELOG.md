@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- **Step-by-step notebooks for CS Fundamentals and Data Structures & Algorithms**, like the Java, C# and C ones. Each of the 13 lessons teaches one idea per numbered step, with an explanation, an example to run and a **Try it** that asks students to predict before running, and ends with **Common mistakes**. The slides, exercises and experiments the notebooks already had now sit in the step that teaches them, and steps that had no example got one: a toy CPU, the JIT warming up, decimal to binary, hex colors, two's complement and overflow, a picture made of characters, adding with XOR and AND, Unix permissions, longest-prefix routing, TCP putting packets in order, two pointers, counting sort, a sliding-window maximum, two stacks for `2 + 3 * 4`, grouping anagrams and the three tree traversals.
+
 ## [1.9.6] - 2026-11-30
 
 ### Added
