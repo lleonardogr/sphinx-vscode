@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.7] - 2026-12-01
+
 ### Changed
 
 - **Step-by-step notebooks for CS Fundamentals and Data Structures & Algorithms**, like the Java, C# and C ones. Each of the 13 lessons teaches one idea per numbered step, with an explanation, an example to run and a **Try it** that asks students to predict before running, and ends with **Common mistakes**. The slides, exercises and experiments the notebooks already had now sit in the step that teaches them, and steps that had no example got one: a toy CPU, the JIT warming up, decimal to binary, hex colors, two's complement and overflow, a picture made of characters, adding with XOR and AND, Unix permissions, longest-prefix routing, TCP putting packets in order, two pointers, counting sort, a sliding-window maximum, two stacks for `2 + 3 * 4`, grouping anagrams and the three tree traversals.
@@ -434,7 +436,8 @@ First release of **Tech Challenges**, starting with Java.
 - CI on Linux, macOS and Windows (JDK 25) plus JDK 17 (classic style), and a tag-triggered release workflow that publishes the `.vsix`.
 - Contribution workflow: [Conventional Commits](https://www.conventionalcommits.org), enforced by a `commit-msg` hook (enabled by `npm install`) and a **Conventional commits** CI check on pull requests; squash merges into a protected `main`.
 
-[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.6...HEAD
+[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.7...HEAD
+[1.9.7]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.6...v1.9.7
 [1.9.6]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.5...v1.9.6
 [1.9.5]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.4...v1.9.5
 [1.9.4]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.3...v1.9.4
