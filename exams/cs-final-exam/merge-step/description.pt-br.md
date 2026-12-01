@@ -16,7 +16,7 @@ Quatro linhas: a quantidade `n` (1 a 100), os `n` números da lista A, a quantid
 
 Se a lista A não estiver em ordem crescente (vizinhos iguais podem), imprima `List A is not sorted`; senão, se a lista B não estiver, imprima `List B is not sorted`. Caso contrário, imprima duas linhas: os números intercalados separados por espaços, e `Comparisons: C`.
 
-**Para saber**
+**O que você precisa saber**
 
 - Um índice por lista, `i` e `j`, avançando independentemente.
 - `while (i < n && j < m)` roda só enquanto as duas listas ainda têm números.

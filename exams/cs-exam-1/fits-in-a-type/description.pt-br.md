@@ -21,7 +21,7 @@ A quantidade `n` (1 a 20), depois `n` linhas, cada uma com um número inteiro qu
 
 Uma linha por número: o número, dois-pontos, um espaço e o tipo, como `200: short`.
 
-**Para saber**
+**O que você precisa saber**
 
 - Com `b` bits em complemento de dois, o menor valor é −2^(b−1) e o maior 2^(b−1) − 1.
 - Leia os números com `Long.parseLong`.

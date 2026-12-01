@@ -69,7 +69,7 @@ Um comando por linha, terminando com `quit`. Os números decimais cabem num `lon
 
 Uma linha por comando, como acima.
 
-**Para saber**
+**O que você precisa saber**
 
 - Um `long` guarda qualquer valor de 32 bits, com ou sem sinal, então faça as contas em `long`.
 - Os `w` bits mais baixos de `x`: `x & ((1L << w) - 1)`, o que também funciona quando `x` é negativo.

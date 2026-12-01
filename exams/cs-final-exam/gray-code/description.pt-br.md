@@ -22,7 +22,7 @@ Três linhas: o número de bits `n` (1 a 16), a quantidade `k` (1 a 20) e `k` le
 
 Uma linha por leitura, como `110 -> 4`, depois `Glitches: G`.
 
-**Para saber**
+**O que você precisa saber**
 
 - Uma lista de strings pode ser montada com `ArrayList<String>` ou com arrays de tamanho `2^n`.
 - `a.charAt(i) != b.charAt(i)` compara duas leituras bit a bit.
