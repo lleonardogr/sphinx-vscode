@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.9.8] - 2026-12-06
+
 ### Fixed
 
 - **Run in Terminal for C#.** It compiled `Main.cs` with `javac`, which failed with "Class names, 'Main.cs', are only accepted if annotation processing is explicitly requested". It now builds and runs it with the .NET SDK, like Submit, explains an unhandled exception with its line, and offers the .NET setup when the SDK is missing.
@@ -440,7 +442,8 @@ First release of **Tech Challenges**, starting with Java.
 - CI on Linux, macOS and Windows (JDK 25) plus JDK 17 (classic style), and a tag-triggered release workflow that publishes the `.vsix`.
 - Contribution workflow: [Conventional Commits](https://www.conventionalcommits.org), enforced by a `commit-msg` hook (enabled by `npm install`) and a **Conventional commits** CI check on pull requests; squash merges into a protected `main`.
 
-[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.7...HEAD
+[Unreleased]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.8...HEAD
+[1.9.8]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.7...v1.9.8
 [1.9.7]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.6...v1.9.7
 [1.9.6]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.5...v1.9.6
 [1.9.5]: https://github.com/lleonardogr/sphinx-vscode/compare/v1.9.4...v1.9.5
