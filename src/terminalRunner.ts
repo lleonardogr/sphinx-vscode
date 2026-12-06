@@ -6,16 +6,18 @@ import { ChildProcess, spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { RunOutcome, compileJava, javaCommand } from './runner';
-import { compileC, explainCrash, findCCompiler, runEnvironment } from './cRunner';
+import { RunOutcome, compileJava, javaCommand, javacMajorVersion } from './runner';
+import { CompileMessage, compileC, explainCrash, findCCompiler, runEnvironment } from './cRunner';
 import { compileCSharp, dotnetEnvironment, explainCSharpCrash, findDotnet } from './csRunner';
-
-const DIM = '\x1b[2m';
-const RED = '\x1b[31m';
-const YELLOW = '\x1b[33m';
-const RESET = '\x1b[0m';
+import { BOLD, CYAN, DIM, GREEN, RED, RESET, YELLOW, bannerLines, keyHints, seconds } from './terminalBanner';
 
 const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
+/** Clears the current line, to replace "Compiling…" with how it went. */
+const CLEAR_LINE = '\r\x1b[2K';
+
+type Built =
+  | { command: string; args: string[]; cwd: string; env?: NodeJS.ProcessEnv; warnings: CompileMessage[] }
+  | { failed: Extract<RunOutcome, { kind: 'toolMissing' | 'compileError' }> };
 
 export class ProgramTerminal implements vscode.Pseudoterminal {
   private readonly writeEmitter = new vscode.EventEmitter<string>();
@@ -30,60 +32,89 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
   private stopped = false;
   /** Set by close(): a terminal closed while its program was still compiling must not start it. */
   private closed = false;
+  /** Whether the cursor is at the start of a line, where typed input gets its ❯ marker. */
+  private atLineStart = true;
+  /** Whether the line being typed already has its marker. */
+  private marked = false;
+  private startedAt = 0;
 
   /** The program's error output, kept to explain a C crash when it ends. */
   private stderr = '';
 
   constructor(
     private readonly file: string,
-    private readonly options: { javaHome?: string; cCompiler?: string; cPortableDirs?: string[]; dotnet?: string },
+    private readonly options: { title?: string; javaHome?: string; cCompiler?: string; cPortableDirs?: string[]; dotnet?: string },
     private readonly onCompiled: (outcome: RunOutcome | undefined) => void,
   ) {}
 
+  private get language(): 'java' | 'c' | 'csharp' {
+    return this.file.endsWith('.cs') ? 'csharp' : this.file.endsWith('.c') ? 'c' : 'java';
+  }
+
+  /** The language and the compiler that will build it, such as "C# · .NET SDK 11.0.100", for the banner. */
+  private async toolchain(): Promise<string> {
+    switch (this.language) {
+      case 'c': {
+        const compiler = await findCCompiler(this.options.cCompiler, this.options.cPortableDirs);
+        return compiler ? `C · ${compiler.version}` : 'C';
+      }
+      case 'csharp': {
+        const sdk = await findDotnet(this.options.dotnet);
+        return sdk ? `C# · .NET SDK ${sdk.version}` : 'C#';
+      }
+      default: {
+        const major = await javacMajorVersion(this.options.javaHome);
+        return major ? `Java · JDK ${major}` : 'Java';
+      }
+    }
+  }
+
   /** Compiles the student's file: the command that runs it, or the outcome when it doesn't compile. */
-  private async build(): Promise<{ command: string; args: string[]; cwd: string; env?: NodeJS.ProcessEnv; warnings?: RunOutcome } | { failed: Extract<RunOutcome, { kind: 'toolMissing' | 'compileError' }> }> {
-    if (this.file.endsWith('.c')) {
+  private async build(): Promise<Built> {
+    if (this.language === 'c') {
       const compiler = await findCCompiler(this.options.cCompiler, this.options.cPortableDirs);
       const compiled = await compileC(this.file, compiler);
       if (!compiled.ok) {
         return { failed: compiled.kind === 'toolMissing' ? { kind: 'toolMissing', tool: 'c', message: compiled.message } : { kind: 'compileError', errors: compiled.errors, raw: compiled.raw } };
       }
       this.outDir = compiled.outDir;
-      const warnings: RunOutcome | undefined = compiled.warnings.length ? { kind: 'tests', results: [], warnings: compiled.warnings } : undefined;
-      for (const w of compiled.warnings) {
-        this.write(`${YELLOW}${tr(`Warning, line ${w.line}`, `Aviso, linha ${w.line}`)}: ${crlf(w.message)}${RESET}\r\n`);
-      }
-      return { command: compiled.exe, args: [], cwd: compiled.outDir, env: runEnvironment(compiler!), warnings };
+      return { command: compiled.exe, args: [], cwd: compiled.outDir, env: runEnvironment(compiler!), warnings: compiled.warnings };
     }
-    if (this.file.endsWith('.cs')) {
+    if (this.language === 'csharp') {
       const sdk = await findDotnet(this.options.dotnet);
       const compiled = await compileCSharp(this.file, sdk);
       if (!compiled.ok) {
         return { failed: compiled.kind === 'toolMissing' ? { kind: 'toolMissing', tool: 'csharp', message: compiled.message } : { kind: 'compileError', errors: compiled.errors, raw: compiled.raw } };
       }
       this.outDir = compiled.outDir;
-      const warnings: RunOutcome | undefined = compiled.warnings.length ? { kind: 'tests', results: [], warnings: compiled.warnings } : undefined;
-      for (const w of compiled.warnings) {
-        this.write(`${YELLOW}${tr(`Warning, line ${w.line}`, `Aviso, linha ${w.line}`)}: ${crlf(w.message)}${RESET}\r\n`);
-      }
-      return { command: sdk!.command, args: [compiled.dll], cwd: compiled.outDir, env: dotnetEnvironment(), warnings };
+      return { command: sdk!.command, args: [compiled.dll], cwd: compiled.outDir, env: dotnetEnvironment(), warnings: compiled.warnings };
     }
     const compiled = await compileJava(this.file, this.options.javaHome);
     if (!compiled.ok) {
       return { failed: compiled.outcome };
     }
     this.outDir = compiled.outDir;
-    return { ...javaCommand(compiled.outDir, this.options.javaHome), cwd: compiled.outDir };
+    return { ...javaCommand(compiled.outDir, this.options.javaHome), cwd: compiled.outDir, warnings: [] };
   }
 
   private write(text: string): void {
     this.writeEmitter.fire(text);
   }
 
-  private finish(message: string): void {
+  /** Writes the program's own output, keeping track of whether it ended its line. */
+  private output(text: string): void {
+    if (text) {
+      this.atLineStart = text.endsWith('\n');
+      this.marked = false;
+      this.write(text);
+    }
+  }
+
+  private finish(mark: string, message: string): void {
     this.finished = true;
     this.cleanup();
-    this.write(`\r\n${DIM}${message} ${tr('Press any key to close this terminal.', 'Aperte qualquer tecla para fechar este terminal.')}${RESET}\r\n`);
+    const took = this.startedAt ? ` ${DIM}· ${seconds(Date.now() - this.startedAt)}${RESET}` : '';
+    this.write(`${this.atLineStart ? '' : '\r\n'}\r\n${mark} ${message}${took}\r\n${DIM}${tr('Press any key to close this terminal.', 'Aperte qualquer tecla para fechar este terminal.')}${RESET}\r\n`);
   }
 
   private cleanup(): void {
@@ -93,8 +124,13 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
     }
   }
 
-  async open(): Promise<void> {
-    this.write(`${DIM}${tr(`Compiling ${path.basename(this.file)}…`, `Compilando ${path.basename(this.file)}…`)}${RESET}\r\n`);
+  async open(initialDimensions?: vscode.TerminalDimensions): Promise<void> {
+    const columns = initialDimensions?.columns ?? 80;
+    const name = path.basename(this.file);
+    const banner = bannerLines({ title: this.options.title ?? name, toolchain: await this.toolchain() }, columns);
+    this.write(banner.join('\r\n') + '\r\n\r\n');
+    this.write(`${DIM}◌ ${tr(`Compiling ${name}…`, `Compilando ${name}…`)}${RESET}`);
+    const compileStarted = Date.now();
     const built = await this.build();
     if (this.closed) {
       this.cleanup();
@@ -103,40 +139,55 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
     if ('failed' in built) {
       this.onCompiled(built.failed);
       const o = built.failed;
+      this.write(`${CLEAR_LINE}${RED}✗ ${o.kind === 'compileError' ? tr(`${name} did not compile:`, `${name} não compilou:`) : tr('Could not compile.', 'Não foi possível compilar.')}${RESET}\r\n\r\n`);
       this.write(RED + crlf(o.kind === 'compileError' ? o.raw : o.message) + RESET + '\r\n');
       if (o.kind === 'compileError' && o.hint) {
         this.write(`\r\n${crlf(o.hint)}\r\n`);
       }
-      this.finish(tr('Fix the errors above and run again.', 'Corrija os erros acima e rode de novo.'));
+      this.finished = true;
+      this.write(`\r\n${DIM}${tr('Fix the errors above and run again.', 'Corrija os erros acima e rode de novo.')} ${tr('Press any key to close this terminal.', 'Aperte qualquer tecla para fechar este terminal.')}${RESET}\r\n`);
       return;
     }
-    this.onCompiled(built.warnings);
+    this.onCompiled(built.warnings.length ? { kind: 'tests', results: [], warnings: built.warnings } : undefined);
+    this.write(`${CLEAR_LINE}${GREEN}✓${RESET} ${tr(`${name} compiled in ${seconds(Date.now() - compileStarted)}`, `${name} compilado em ${seconds(Date.now() - compileStarted)}`)}\r\n`);
+    for (const w of built.warnings) {
+      this.write(`${YELLOW}⚠ ${tr(`Warning, line ${w.line}`, `Aviso, linha ${w.line}`)}: ${crlf(w.message)}${RESET}\r\n`);
+    }
+    this.write(keyHints().join('\r\n') + '\r\n');
+    this.write(`${DIM}${'─'.repeat(Math.max(10, Math.min(columns, banner.length > 2 ? 72 : columns)))}${RESET}\r\n`);
 
-    this.write(`${DIM}${tr('Running. Type your input and press Enter. Ctrl+D ends the input, Ctrl+C stops the program.', 'Rodando. Digite a entrada e aperte Enter. Ctrl+D encerra a entrada, Ctrl+C para o programa.')}${RESET}\r\n\r\n`);
+    this.startedAt = Date.now();
     const child = spawn(built.command, built.args, { cwd: built.cwd, windowsHide: true, env: built.env ?? process.env });
     this.child = child;
     child.stdout.setEncoding('utf8');
     child.stderr.setEncoding('utf8');
-    child.stdout.on('data', (d: string) => this.write(crlf(d)));
+    child.stdout.on('data', (d: string) => this.output(crlf(d)));
     child.stderr.on('data', (d: string) => {
       this.stderr = (this.stderr + d).slice(-64 * 1024);
+      this.atLineStart = d.endsWith('\n');
+      this.marked = false;
       this.write(RED + crlf(d) + RESET);
     });
     child.stdin.on('error', () => undefined);
-    child.on('error', (e) => this.finish(tr(`Could not start the program: ${e.message}.`, `Não foi possível iniciar o programa: ${e.message}.`)));
+    child.on('error', (e) => this.finish(`${RED}✗${RESET}`, tr(`Could not start the program: ${e.message}.`, `Não foi possível iniciar o programa: ${e.message}.`)));
     child.on('close', (code, signal) => {
       const crash = this.stopped
         ? undefined
-        : this.file.endsWith('.c')
-          ? explainCrash(this.stderr, code, signal, path.basename(this.file))
-          : this.file.endsWith('.cs')
-            ? explainCSharpCrash(this.stderr, code, path.basename(this.file))
+        : this.language === 'c'
+          ? explainCrash(this.stderr, code, signal, name)
+          : this.language === 'csharp'
+            ? explainCSharpCrash(this.stderr, code, name)
             : undefined;
       if (crash && !this.finished) {
-        this.write(`\r\n${RED}✗ ${crlf(crash)}${RESET}\r\n`);
+        this.write(`${this.atLineStart ? '' : '\r\n'}\r\n${RED}✗ ${crlf(crash)}${RESET}\r\n`);
+        this.atLineStart = true;
       }
       if (!this.finished) {
-        this.finish(signal || this.stopped ? tr('Program stopped.', 'Programa parado.') : tr(`Program exited with code ${code}.`, `O programa terminou com código ${code}.`));
+        if (signal || this.stopped) {
+          this.finish(`${YELLOW}■${RESET}`, tr('Program stopped.', 'Programa parado.'));
+        } else {
+          this.finish(code === 0 ? `${GREEN}✓${RESET}` : `${RED}✗${RESET}`, tr(`Program exited with code ${code}.`, `O programa terminou com código ${code}.`));
+        }
       }
     });
   }
@@ -157,6 +208,8 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
         this.write('\r\n');
         stdin.write(this.line + '\n');
         this.line = '';
+        this.atLineStart = true;
+        this.marked = false;
       } else if (ch === '\x7f' || ch === '\b') {
         if (this.line.length > 0) {
           this.line = Array.from(this.line).slice(0, -1).join('');
@@ -175,8 +228,13 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
         stdin.end();
         return;
       } else if (ch >= ' ') {
+        // Input typed at the start of a line gets a marker, so it stands apart from what the program prints.
+        if (!this.marked && this.atLineStart) {
+          this.write(`${CYAN}❯${RESET} `);
+        }
+        this.marked = true;
         this.line += ch;
-        this.write(ch);
+        this.write(`${CYAN}${BOLD}${ch}${RESET}`);
       }
     }
   }

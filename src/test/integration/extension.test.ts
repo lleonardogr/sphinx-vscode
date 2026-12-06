@@ -842,11 +842,14 @@ test('Run in Terminal compiles Java, C and C# with their own compilers, takes ty
     const listener = terminal.onDidWrite((text) => (shown += text));
     try {
       void terminal.open();
-      await waitFor(() => /Running|Rodando/.test(shown) || /Fix the errors|Corrija os erros/.test(shown), `${p.file} to compile: ${shown}`, 180_000);
+      await waitFor(() => /compiled in|compilado em/.test(shown) || /Fix the errors|Corrija os erros/.test(shown), `${p.file} to compile: ${shown}`, 180_000);
       assert.equal(compiled, undefined, `${p.file} compiled without problems: ${shown}`);
       terminal.handleInput('Ana\r');
       await waitFor(() => /Press any key|Aperte qualquer tecla/.test(shown), `${p.file} to finish: ${shown}`, 30_000);
       assert.match(shown, /Hello, Ana!/, p.file);
+      assert.match(shown, /╭─+╮/, 'the banner opens the terminal');
+      assert.match(shown, /✓\x1b\[0m (Main\.java|main\.c|Main\.cs) (compiled in|compilado em)/, 'then how the compile went');
+      assert.match(shown, /❯/, 'typed input gets its marker');
       if (p.file === 'Main.cs') {
         assert.match(shown, /FormatException[^\r\n]*(line|linha) 3/, shown);
       } else {
