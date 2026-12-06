@@ -1083,6 +1083,9 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       onCompiled: (outcome) => {
         updateDiagnostics(file, outcome ?? { kind: 'tests', results: [] });
         cSetup.offerAfter(outcome);
+        if (outcome?.kind === 'toolMissing' && outcome.tool === 'csharp') {
+          void showDotnetMissing(outcome.message);
+        }
       },
     });
   }

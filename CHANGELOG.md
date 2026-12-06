@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- **Run in Terminal for C#.** It compiled `Main.cs` with `javac`, which failed with "Class names, 'Main.cs', are only accepted if annotation processing is explicitly requested". It now builds and runs it with the .NET SDK, like Submit, explains an unhandled exception with its line, and offers the .NET setup when the SDK is missing.
+
 ## [1.9.7] - 2026-12-01
 
 ### Changed
