@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- **A welcome banner in Run in Terminal**, for Java, C and C#. The terminal opens with SPHINX in block letters and a sphinx beside them, the challenge's title, and the language with its compiler (JDK, C compiler or .NET SDK). "Compiling…" turns into how the compile went and how long it took, the keys to press follow, typed input gets a ❯ marker and its own color, and the last line says how the program ended and how long it ran. Narrower terminals drop the sphinx, then the letters.
+
 ## [1.9.8] - 2026-12-06
 
 ### Fixed
