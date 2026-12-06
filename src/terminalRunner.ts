@@ -28,6 +28,8 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
   private line = '';
   private finished = false;
   private stopped = false;
+  /** Set by close(): a terminal closed while its program was still compiling must not start it. */
+  private closed = false;
 
   /** The program's error output, kept to explain a C crash when it ends. */
   private stderr = '';
@@ -94,6 +96,10 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
   async open(): Promise<void> {
     this.write(`${DIM}${tr(`Compiling ${path.basename(this.file)}…`, `Compilando ${path.basename(this.file)}…`)}${RESET}\r\n`);
     const built = await this.build();
+    if (this.closed) {
+      this.cleanup();
+      return;
+    }
     if ('failed' in built) {
       this.onCompiled(built.failed);
       const o = built.failed;
@@ -176,6 +182,7 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
   }
 
   close(): void {
+    this.closed = true;
     this.child?.kill();
     this.cleanup();
   }

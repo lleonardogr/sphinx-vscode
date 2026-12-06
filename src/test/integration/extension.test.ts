@@ -860,6 +860,25 @@ test('Run in Terminal compiles Java, C and C# with their own compilers, takes ty
   }
 });
 
+test('a terminal closed while its program compiles never starts the program', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-terminal-'));
+  const file = path.join(folder, 'Main.java');
+  const marker = path.join(folder, 'started.txt');
+  fs.writeFileSync(file, `public class Main {\n  public static void main(String[] args) throws Exception {\n    java.nio.file.Files.writeString(java.nio.file.Path.of(${JSON.stringify(marker)}), "yes");\n  }\n}\n`);
+  let compiled = false;
+  const terminal = new ProgramTerminal(file, {}, () => (compiled = true));
+  try {
+    const opened = terminal.open();
+    terminal.close();
+    await opened;
+    assert.ok(!compiled, 'no compile outcome is reported for a closed terminal');
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    assert.ok(!fs.existsSync(marker), 'the program never ran');
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
 test('bonus goals are checked on Submit once the tests pass, and earned stars show in the sidebar', async () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-bonus-'));
   const dir = path.join(folder, 'sum-to-n-bonus');
