@@ -13,6 +13,7 @@ import { findSubject } from '../../subjects';
 import { findCCompiler } from '../../cRunner';
 import { MIN_DOTNET_MAJOR, findDotnet } from '../../csRunner';
 import { writeChallengeTemplate } from '../../authoring';
+import { ProgramTerminal } from '../../terminalRunner';
 import { dialogs, test, waitFor } from './harness';
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -807,6 +808,55 @@ test('a new challenge in a C# unit gets C# templates that validate', async () =>
     }
   } finally {
     fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('Run in Terminal compiles Java, C and C# with their own compilers, takes typed input, and explains a C# crash', async () => {
+  const programs: { file: string; code: string; available: () => Promise<boolean> }[] = [
+    {
+      file: 'Main.java',
+      code: 'public class Main {\n  public static void main(String[] args) {\n    String name = new java.util.Scanner(System.in).nextLine();\n    System.out.println("Hello, " + name + "!");\n  }\n}\n',
+      available: async () => true,
+    },
+    {
+      file: 'main.c',
+      code: '#include <stdio.h>\n\nint main(void) {\n    char name[32];\n    scanf("%31s", name);\n    printf("Hello, %s!\\n", name);\n    return 0;\n}\n',
+      available: async () => !!(await findCCompiler()),
+    },
+    {
+      file: 'Main.cs',
+      code: 'string name = Console.ReadLine();\nConsole.WriteLine($"Hello, {name}!");\nint.Parse(name);\n',
+      available: async () => ((await findDotnet())?.major ?? 0) >= MIN_DOTNET_MAJOR,
+    },
+  ];
+  for (const p of programs) {
+    if (!(await p.available())) {
+      continue;
+    }
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sphinx-terminal-'));
+    const file = path.join(folder, p.file);
+    fs.writeFileSync(file, p.code);
+    let shown = '';
+    let compiled: unknown = 'not yet';
+    const terminal = new ProgramTerminal(file, {}, (outcome) => (compiled = outcome));
+    const listener = terminal.onDidWrite((text) => (shown += text));
+    try {
+      void terminal.open();
+      await waitFor(() => /Running|Rodando/.test(shown) || /Fix the errors|Corrija os erros/.test(shown), `${p.file} to compile: ${shown}`, 180_000);
+      assert.equal(compiled, undefined, `${p.file} compiled without problems: ${shown}`);
+      terminal.handleInput('Ana\r');
+      await waitFor(() => /Press any key|Aperte qualquer tecla/.test(shown), `${p.file} to finish: ${shown}`, 30_000);
+      assert.match(shown, /Hello, Ana!/, p.file);
+      if (p.file === 'Main.cs') {
+        assert.match(shown, /FormatException[^\r\n]*(line|linha) 3/, shown);
+      } else {
+        assert.match(shown, /(Program exited with code|O programa terminou com código) 0/, shown);
+      }
+    } finally {
+      listener.dispose();
+      terminal.close();
+      fs.rmSync(folder, { recursive: true, force: true });
+    }
   }
 });
 

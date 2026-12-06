@@ -8,6 +8,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { RunOutcome, compileJava, javaCommand } from './runner';
 import { compileC, explainCrash, findCCompiler, runEnvironment } from './cRunner';
+import { compileCSharp, dotnetEnvironment, explainCSharpCrash, findDotnet } from './csRunner';
 
 const DIM = '\x1b[2m';
 const RED = '\x1b[31m';
@@ -33,7 +34,7 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
 
   constructor(
     private readonly file: string,
-    private readonly options: { javaHome?: string; cCompiler?: string; cPortableDirs?: string[] },
+    private readonly options: { javaHome?: string; cCompiler?: string; cPortableDirs?: string[]; dotnet?: string },
     private readonly onCompiled: (outcome: RunOutcome | undefined) => void,
   ) {}
 
@@ -51,6 +52,19 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
         this.write(`${YELLOW}${tr(`Warning, line ${w.line}`, `Aviso, linha ${w.line}`)}: ${crlf(w.message)}${RESET}\r\n`);
       }
       return { command: compiled.exe, args: [], cwd: compiled.outDir, env: runEnvironment(compiler!), warnings };
+    }
+    if (this.file.endsWith('.cs')) {
+      const sdk = await findDotnet(this.options.dotnet);
+      const compiled = await compileCSharp(this.file, sdk);
+      if (!compiled.ok) {
+        return { failed: compiled.kind === 'toolMissing' ? { kind: 'toolMissing', tool: 'csharp', message: compiled.message } : { kind: 'compileError', errors: compiled.errors, raw: compiled.raw } };
+      }
+      this.outDir = compiled.outDir;
+      const warnings: RunOutcome | undefined = compiled.warnings.length ? { kind: 'tests', results: [], warnings: compiled.warnings } : undefined;
+      for (const w of compiled.warnings) {
+        this.write(`${YELLOW}${tr(`Warning, line ${w.line}`, `Aviso, linha ${w.line}`)}: ${crlf(w.message)}${RESET}\r\n`);
+      }
+      return { command: sdk!.command, args: [compiled.dll], cwd: compiled.outDir, env: dotnetEnvironment(), warnings };
     }
     const compiled = await compileJava(this.file, this.options.javaHome);
     if (!compiled.ok) {
@@ -105,7 +119,13 @@ export class ProgramTerminal implements vscode.Pseudoterminal {
     child.stdin.on('error', () => undefined);
     child.on('error', (e) => this.finish(tr(`Could not start the program: ${e.message}.`, `Não foi possível iniciar o programa: ${e.message}.`)));
     child.on('close', (code, signal) => {
-      const crash = this.file.endsWith('.c') && !this.stopped ? explainCrash(this.stderr, code, signal, path.basename(this.file)) : undefined;
+      const crash = this.stopped
+        ? undefined
+        : this.file.endsWith('.c')
+          ? explainCrash(this.stderr, code, signal, path.basename(this.file))
+          : this.file.endsWith('.cs')
+            ? explainCSharpCrash(this.stderr, code, path.basename(this.file))
+            : undefined;
       if (crash && !this.finished) {
         this.write(`\r\n${RED}✗ ${crlf(crash)}${RESET}\r\n`);
       }
@@ -170,6 +190,7 @@ export function runInTerminal(options: {
   javaHome?: string;
   cCompiler?: string;
   cPortableDirs?: string[];
+  dotnet?: string;
   onCompiled: (outcome: RunOutcome | undefined) => void;
 }): void {
   current?.dispose();
