@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 import { loadChallenge, loadChallenges } from '../../challenges';
 import { loadExams } from '../../exams';
 import { buildPath, nextInPath, pathItemId, pathSequence, subjectOf } from '../../path';
-import { findSubject } from '../../subjects';
+import { allSubjects, findSubject } from '../../subjects';
 import { loadLessons } from '../../lessons';
 import { loadQuizzes } from '../../quizzes';
 import { CONTENT_ROOTS, ROOT, SUBJECT_ERRORS } from './helpers';
@@ -86,6 +86,17 @@ describe('learning path', () => {
   it('lists the 11 Java units in teaching order', () => {
     assert.deepEqual(units.map((g) => g.key), findSubject('java')!.units.map((u) => u.key));
     assert.equal(units.length, 11);
+  });
+
+  it('assigns every practice challenge to exactly one lesson in its unit across all subjects', () => {
+    for (const subject of allSubjects()) {
+      const path = buildPath(challenges, quizLoad.quizzes, lessonLoad.lessons, subject.id);
+      for (const group of path.filter((g) => g.kind === 'unit')) {
+        assert.ok(group.lessons.length >= 2, group.key);
+        const claimed = group.lessons.flatMap((lesson) => lesson.challenges);
+        assert.deepEqual(claimed.sort(), group.challenges.map((challenge) => challenge.id).sort(), group.key);
+      }
+    }
   });
 
   it('keeps other subjects out of the Java path', () => {

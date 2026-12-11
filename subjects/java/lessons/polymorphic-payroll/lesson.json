@@ -1,0 +1,38 @@
+{
+  "title": "Polymorphism and method dispatch",
+  "topic": "OOP",
+  "order": 5,
+  "challenges": [
+    "payroll"
+  ],
+  "readings": [
+    {
+      "title": "Polymorphism",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/oop/inheritance/polymorphism/",
+      "type": "article",
+      "minutes": 7,
+      "lang": "en",
+      "lookFor": "The Bicycle example: each subclass overrides printDescription, and the same call gives a different answer. Then super for calling the parent's version, and how subclass constructors call the parent's."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Polimorfismo e escolha do método em execução",
+      "readings": [
+        {
+          "lookFor": "O exemplo da Bicycle: cada subclasse sobrescreve printDescription, e a mesma chamada dá uma resposta diferente. Depois o super para chamar a versão do pai, e como os construtores das subclasses chamam o do pai."
+        }
+      ],
+      "objectives": [
+        "Prever qual implementação será chamada por uma variável do tipo base.",
+        "Estender um cálculo a um novo subtipo preservando o código que o chama."
+      ]
+    }
+  },
+  "objectives": [
+    "Predict which override runs through a base-type variable.",
+    "Extend a calculation to a new subtype without changing the caller."
+  ],
+  "notebookRevision": 2
+}

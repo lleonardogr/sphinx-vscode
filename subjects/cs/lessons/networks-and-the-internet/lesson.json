@@ -1,12 +1,35 @@
 {
-  "title": "Networks and the Internet",
+  "title": "Packets and addresses",
   "topic": "Networks",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Pacotes e endereços",
+      "objectives": [
+        "Identificar o conteúdo de um pacote e validar os componentes de um endereço IPv4.",
+        "Quantos pacotes um vídeo de 700 MB precisa? Que fração de todos os bytes enviados são cabeçalhos?",
+        "Converta `10.0.0.1` e `255.255.255.255`. Por que um octeto nunca pode ser 300?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Como uma mensagem vira pacotes, como os roteadores os passam adiante salto a salto, por que o TCP numera e confirma os pacotes e o UDP não, e o que o DNS faz antes de tudo isso."
+        },
+        {
+          "lookFor": "Acompanhe um nome desde o cache do navegador até o resolvedor, depois os servidores raiz, de TLD e autoritativo, e repare onde cada resposta fica em cache para a próxima vez."
+        },
+        {
+          "lookFor": "Como um prefixo como /26 divide um endereço em bits de rede e de host, como uma máscara em binário marca a parte de rede, e a tabela de prefixos com os endereços utilizáveis (/26 tem 62). As máscaras curinga e o caso especial do /31 são mais do que você precisa."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "valid-ipv4"
+  ],
   "objectives": [
-    "Follow a web request through DNS, TCP and HTTP, and choose TCP or UDP for an application",
-    "Check that an IPv4 address is valid and read it as one 32-bit number",
-    "Find the network, broadcast and host addresses of an address with a prefix",
-    "Choose the next hop for a packet by longest prefix match, as a router does"
+    "Identify packet contents and validate the components of an IPv4 address.",
+    "How many packets does a 700 MB video need? What fraction of all the bytes sent is headers?",
+    "Convert `10.0.0.1` and `255.255.255.255`. Why can an octet never be 300?"
   ],
   "readings": [
     {
@@ -37,26 +60,5 @@
       "lookFor": "How a prefix such as /26 splits an address into network and host bits, how a mask in binary marks the network part, and the table of prefixes with their usable addresses (/26 has 62). The wildcard masks and the /31 special case are more than you need."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Redes e a internet",
-      "objectives": [
-        "Acompanhar um pedido da web pelo DNS, TCP e HTTP, e escolher TCP ou UDP para uma aplicação",
-        "Verificar se um endereço IPv4 é válido e lê-lo como um único número de 32 bits",
-        "Achar os endereços de rede, de broadcast e de hosts de um endereço com prefixo",
-        "Escolher o próximo salto de um pacote pelo maior prefixo correspondente, como um roteador faz"
-      ],
-      "readings": [
-        {
-          "lookFor": "Como uma mensagem vira pacotes, como os roteadores os passam adiante salto a salto, por que o TCP numera e confirma os pacotes e o UDP não, e o que o DNS faz antes de tudo isso."
-        },
-        {
-          "lookFor": "Acompanhe um nome desde o cache do navegador até o resolvedor, depois os servidores raiz, de TLD e autoritativo, e repare onde cada resposta fica em cache para a próxima vez."
-        },
-        {
-          "lookFor": "Como um prefixo como /26 divide um endereço em bits de rede e de host, como uma máscara em binário marca a parte de rede, e a tabela de prefixos com os endereços utilizáveis (/26 tem 62). As máscaras curinga e o caso especial do /31 são mais do que você precisa."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

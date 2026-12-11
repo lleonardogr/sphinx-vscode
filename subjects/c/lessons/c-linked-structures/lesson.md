@@ -1,39 +1,37 @@
 ## In short
 
-A **linked list** is a chain of nodes allocated one by one, each holding a value and a pointer to the next node; the last one points to `NULL`. Adding or removing a node only changes a few pointers, however long the list is.
+Below, three nodes are created as ordinary local variables and linked by hand.
+
+There's no index: reaching the 100th node means following 100 pointers.
+
+Real lists grow while the program runs, so each node comes from `malloc`. Adding at the **head** is the simplest: the new node points to the old head, and becomes the new head. It takes the same time however long the list is. The slides show the list growing and being freed.
+
+<!-- readings -->
+
+![Pushing 3, 5 and 7 at the head gives 7 → 5 → 3 → NULL; freeing saves head->next before freeing each node](linked-list-steps.svg)
+
+## 1. A node points to the next one
 
 ```c
 #include <stdio.h>
-#include <stdlib.h>
 
 typedef struct Node {
     int value;
     struct Node *next;
 } Node;
 
-Node *push(Node *head, int value) {
-    Node *n = malloc(sizeof *n);
-    if (n == NULL) exit(1);
-    n->value = value;
-    n->next = head;
-    return n;
-}
-
 int main(void) {
-    Node *head = NULL;
-    for (int i = 1; i <= 3; i++) head = push(head, i);
-    for (Node *p = head; p != NULL; p = p->next) printf("%d ", p->value);
-    while (head != NULL) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
+    Node c = {3, NULL};
+    Node b = {5, &c};
+    Node a = {7, &b};
+    printf("%d -> %d -> %d\n", a.value, a.next->value, a.next->next->value);
+    printf("after c comes %s\n", c.next == NULL ? "NULL" : "another node");
     return 0;
 }
 ```
 
-With a `prev` pointer too, the list is **doubly linked**; with `left` and `right`, nodes form a **tree**.
+🧪 **Try it:** insert a node `x` with value 6 between `a` and `b` by changing only pointers: `x.next = &b; a.next = &x;`.
 
-**Watch out:** save `head->next` before `free(head)`: after the free, the node can't be read.
+## Practice
 
-<!-- readings -->
+- RPN Calculator

@@ -1,30 +1,25 @@
 ## In short
 
-`GroupBy(key)` splits a sequence into groups, like `GROUP BY` in SQL: each group has a `Key` and is itself a sequence of its elements, in their original order. `ToLookup` does the same at once and can be indexed: `lookup[key]`. `SelectMany` turns each element into a sequence and flattens them all; `ToDictionary` builds a dictionary.
-
-```csharp
-string[] words = { "cat", "a", "house", "dog", "mouse" };
-foreach (var g in words.GroupBy(w => w.Length).OrderBy(g => g.Key))
-{
-    Console.WriteLine($"{g.Key}: {string.Join(", ", g)}");   // 1: a  3: cat, dog  5: house, mouse
-}
-var passed = new[] { 72, 45, 60 }.ToLookup(s => s >= 60);
-Console.WriteLine(passed[true].Count());                     // 2
-var letters = words.SelectMany(w => w).Distinct().Count();   // different letters
-```
-
-**Watch out:** groups come out in the order their keys first appear; sort them if you need another order.
+`GroupBy(key)` gives one group per key. A group is a sequence with a `Key` property, so you can count it, join it, or run another LINQ step on it: `g.Count()`, `g.Max(…)`, `string.Join(", ", g)`. The slides follow words grouped by length.
 
 <!-- readings -->
 
-## Coming from Java?
+![Grouping cat a house dog mouse by length: cat, a and house open groups 3, 1 and 5, dog and mouse join theirs, and OrderBy sorts the groups 1, 3, 5](groupby-steps.svg)
 
-The same idea, in each language:
+## 1. GroupBy
 
-| Java | C# |
-|---|---|
-| `Collectors.groupingBy(String::length)` | `GroupBy(w => w.Length)` |
-| `Collectors.partitioningBy(s -> s >= 60)` | `ToLookup(s => s >= 60)` |
-| `flatMap(…)` | `SelectMany(…)` |
-| `Collectors.toMap(k, v)` | `ToDictionary(k, v)` |
-| `groupingBy(…, Collectors.counting())` | `GroupBy(…).Select(g => (g.Key, g.Count()))` |
+```csharp
+string[] words = "the cat sat on the mat with a hat".Split(' ');
+foreach (var g in words.GroupBy(w => w.Length).OrderBy(g => g.Key))
+{
+    Console.WriteLine($"{g.Key}: {string.Join(", ", g)} ({g.Count()})");
+}
+var counts = words.GroupBy(w => w).Where(g => g.Count() > 1).Select(g => $"{g.Key} x{g.Count()}");
+Console.WriteLine(string.Join(", ", counts));
+```
+
+🧪 **Try it:** group the words by their first letter. Then build a `Dictionary<string, int>` of counts with `ToDictionary(g => g.Key, g => g.Count())`.
+
+## Practice
+
+- Group Words by Length

@@ -220,21 +220,89 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   const runnerOptions = () => ({ javaHome: javaHome(), cCompiler: cCompilerSetting(), cPortableDirs: cSetup.portableDirs(), dotnet: dotnetSetting() });
   const csharpSetup = new CSharpSetup(dotnetSetting, output);
 
-  // Experimental: lessons as notebooks, whose Java cells Sphinx runs itself (see notebook.ts).
-  /** The lesson each opened notebook copy belongs to, by file path. */
-  const notebookLessons = new Map<string, string>();
+  function notebookLesson(notebook?: vscode.NotebookDocument): LessonDefinition | undefined {
+    if (!notebook || notebook.uri.scheme !== 'file') {
+      return undefined;
+    }
+    const relative = path.relative(path.join(codeRoot(), 'notebooks'), notebook.uri.fsPath);
+    const parts = relative.split(path.sep);
+    if (parts.length === 1) {
+      return lessons.find((item) => `${item.id}.ipynb` === relative);
+    }
+    if (parts.length === 3 && /^lesson(?:\.[\w-]+)?\.ipynb$/.test(parts[2])) {
+      return lessons.find((item) => item.id === parts[0] && item.notebookRevision && parts[1] === `v${item.notebookRevision}`);
+    }
+    return undefined;
+  }
+
   const notebookController = registerNotebookController({
     findChallenge: (id) => findChallenge(id),
     runnerOptions,
     onChallengeResult: (c, solved) => progress.recordAttempt(c.id, solved),
-    onCellRan: (notebook) => {
-      const lessonId = notebookLessons.get(notebook.uri.fsPath) ?? lessons.find((l) => notebook.uri.fsPath === path.join(codeRoot(), 'notebooks', `${l.id}.ipynb`))?.id;
-      if (lessonId) {
-        void lessonProgress.markRead(lessonId);
-      }
-    },
   });
-  context.subscriptions.push(notebookController);
+  const lessonAction = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 101);
+  lessonAction.command = 'sphinx.finishNotebookLesson';
+
+  function lessonActionText(lesson: LessonDefinition): string {
+    const next = nextItem(lesson);
+    if (!next && lessonProgress.isRead(lesson.id)) {
+      return tr('Lesson complete', 'Lição concluída');
+    }
+    const label = lessonProgress.isRead(lesson.id) ? tr('Continue', 'Continuar') : tr('Finish lesson', 'Concluir lição');
+    return next ? `${label} → ${pathItemTitle(next)}` : label;
+  }
+
+  function updateLessonAction(): void {
+    const lesson = notebookLesson(vscode.window.activeNotebookEditor?.notebook);
+    if (lesson) {
+      lessonAction.text = `$(check) ${lessonActionText(lesson)}`;
+      lessonAction.show();
+    } else {
+      lessonAction.hide();
+    }
+  }
+
+  function notebookOpened(editor?: vscode.NotebookEditor): void {
+    const lesson = notebookLesson(editor?.notebook);
+    if (lesson) {
+      void lessonProgress.markStarted(lesson.id);
+    }
+    updateLessonAction();
+  }
+
+  context.subscriptions.push(
+    notebookController,
+    lessonAction,
+    vscode.window.onDidChangeActiveNotebookEditor(notebookOpened),
+    lessonProgress.onDidChange(updateLessonAction),
+    vscode.notebooks.registerNotebookCellStatusBarItemProvider('jupyter-notebook', {
+      onDidChangeCellStatusBarItems: lessonProgress.onDidChange,
+      provideCellStatusBarItems(cell) {
+        if (cell.index !== cell.notebook.cellCount - 1) {
+          return undefined;
+        }
+        const lesson = notebookLesson(cell.notebook);
+        if (lesson) {
+          const action = new vscode.NotebookCellStatusBarItem(lessonActionText(lesson), vscode.NotebookCellStatusBarAlignment.Left);
+          action.command = { command: 'sphinx.finishNotebookLesson', title: action.text, arguments: [cell.notebook.uri] };
+          return action;
+        }
+        return undefined;
+      },
+    }),
+    vscode.commands.registerCommand('sphinx.finishNotebookLesson', async (uri?: vscode.Uri) => {
+      const notebook = uri ? vscode.workspace.notebookDocuments.find((doc) => doc.uri.toString() === uri.toString()) : vscode.window.activeNotebookEditor?.notebook;
+      const lesson = notebookLesson(notebook);
+      if (!lesson) {
+        return;
+      }
+      await lessonProgress.markRead(lesson.id);
+      const next = nextItem(lesson);
+      if (next) {
+        await openPathItem(next);
+      }
+    }),
+  );
 
   // The `sphinx` command line (cli.ts). A launcher in Sphinx's storage is on the PATH of VS Code's terminals;
   // "Install 'sphinx' Command" copies it to a folder on the user's PATH. Both are rewritten on every start and
@@ -397,6 +465,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         tr('Some challenges, quizzes or exams could not be loaded. See the "Sphinx" output for details.', 'Alguns desafios, quizzes ou provas não puderam ser carregados. Veja os detalhes na saída "Sphinx".'),
       );
     }
+    updateLessonAction();
     examManager.setExams(exams);
     tree.refresh();
     teacherTree.refresh();
@@ -721,8 +790,10 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
 
   /** Opens the student's copy of a lesson's notebook, with Sphinx's Java runner chosen for it. */
   async function openLessonNotebook(lesson: LessonDefinition, source: string): Promise<void> {
-    const file = copyLessonNotebook(source, path.join(codeRoot(), 'notebooks'), lesson.id);
-    notebookLessons.set(file, lesson.id);
+    const root = path.join(codeRoot(), 'notebooks');
+    const folder = lesson.notebookRevision ? path.join(root, lesson.id, `v${lesson.notebookRevision}`) : root;
+    const name = lesson.notebookRevision ? path.basename(source, '.ipynb') : lesson.id;
+    const file = copyLessonNotebook(source, folder, name);
     const doc = await vscode.workspace.openNotebookDocument(vscode.Uri.file(file));
     notebookController.updateNotebookAffinity(doc, vscode.NotebookControllerAffinity.Preferred);
     const editor = await vscode.window.showNotebookDocument(doc, { viewColumn: vscode.ViewColumn.One });
@@ -1818,6 +1889,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
 
   setLanguage(config().get<string>('language'));
   reload();
+  notebookOpened(vscode.window.activeNotebookEditor);
   context.subscriptions.push(javaSetup);
   void javaSetup.checkQuietly();
   updateContextKey();

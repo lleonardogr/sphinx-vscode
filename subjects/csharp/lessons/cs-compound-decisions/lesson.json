@@ -1,0 +1,41 @@
+{
+  "title": "Combining classification rules",
+  "topic": "CsConditionals",
+  "order": 2,
+  "challenges": [
+    "cs-largest-of-three",
+    "cs-leap-year",
+    "cs-triangle-classifier",
+    "cs-shipping-cost"
+  ],
+  "readings": [
+    {
+      "title": "Branches and loops: Introductory tutorial",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/branches-and-loops",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Make decisions using the if statement\" and \"Make if and else work together\", with && and ||. Stop before the loops. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Combinação de regras de classificação",
+      "readings": [
+        {
+          "lookFor": "Leia \"Tomar decisões usando a instrução if\" e \"Fazer if e else trabalharem juntos\", com && e ||. Pare antes dos laços. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Combinar condições e testar os valores dos dois lados de um limite de classificação.",
+        "Tente 2000, 2024 e 2023. Depois troque os lados do `&&` na última linha e rode com `x = 0`."
+      ]
+    }
+  },
+  "objectives": [
+    "Combine conditions and test values on either side of a classification boundary.",
+    "Try 2000, 2024 and 2023. Then swap the sides of the `&&` in the last line and run with `x = 0`."
+  ],
+  "notebookRevision": 2
+}

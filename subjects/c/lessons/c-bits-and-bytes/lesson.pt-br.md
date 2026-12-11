@@ -1,30 +1,34 @@
 ## Em resumo
 
-O C trabalha direto nos bits dos inteiros: `&` (e), `|` (ou), `^` (ou exclusivo), `~` (não), `<<` e `>>` (deslocamentos). Use tipos **sem sinal** de largura fixa de `<stdint.h>`, como `uint32_t`: o tamanho deles é certo, e os deslocamentos são totalmente definidos.
+Todo inteiro é guardado como bits. O C deixa você escrever números em hexadecimal (`0x2A`), em que cada dígito hexa é exatamente 4 bits, e imprimi-los com `%X`. `%08X` completa com zeros até 8 dígitos. Não existe código do `printf` para binário, então a célula abaixo define um pequeno `print_bits`.
+
+<!-- readings -->
+
+## 1. Vendo os bits
 
 ```c
-#include <stdio.h>
 #include <stdint.h>
-#include <string.h>
+#include <stdio.h>
+
+void print_bits(uint8_t v) {
+    for (int i = 7; i >= 0; i--) {
+        putchar((v >> i) & 1 ? '1' : '0');
+    }
+}
 
 int main(void) {
-    uint32_t flags = 0;
-    flags |= 1u << 3;                     // liga o bit 3
-    flags ^= 1u << 0;                     // inverte o bit 0
-    int bit3 = (flags >> 3) & 1;          // lê o bit 3
-    flags &= ~(1u << 0);                  // desliga o bit 0
-    printf("%u %d\n", (unsigned) flags, bit3);   // 8 1
-
-    float f = 1.0f;
-    uint32_t bits;
-    memcpy(&bits, &f, sizeof bits);       // os próprios bits do float
-    printf("0x%08X\n", (unsigned) bits); // 0x3F800000
+    uint8_t values[] = {5, 0x2A, 255, 128};
+    for (size_t i = 0; i < sizeof values / sizeof values[0]; i++) {
+        printf("%3d = 0x%02X = ", values[i], values[i]);
+        print_bits(values[i]);
+        printf("\n");
+    }
     return 0;
 }
 ```
 
-Uma **máscara** seleciona um campo: `(value >> 5) & 0x3F` pega os 6 bits que começam no bit 5.
+🧪 **Experimente:** acrescente `0x0F` e `0xF0` ao array: cada dígito hexa é um grupo de 4 bits.
 
-**Cuidado:** desloque só valores sem sinal, por menos que a largura deles: os outros deslocamentos são comportamento indefinido ou dependem do compilador.
+## Pratique
 
-<!-- readings -->
+- Contar os bits

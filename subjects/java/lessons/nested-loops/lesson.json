@@ -1,15 +1,28 @@
 {
-  "title": "Nested Loops",
+  "title": "Rows and columns",
   "topic": "Loops",
   "order": 3,
   "challenges": [
     "multiplication-table",
-    "number-pyramid",
-    "primes-up-to-n"
+    "number-pyramid"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Linhas e colunas",
+      "objectives": [
+        "Determinar o limite do laço interno a partir da linha atual.",
+        "Faça um quadrado 5 × 5 de `#`. Depois faça o laço de dentro rodar `col <= row` vezes: que forma aparece?"
+      ],
+      "readings": [
+        {
+          "lookFor": "As seções sobre o for e \"The Break Statement\", cujo exemplo procura num array 2D com dois laços aninhados e um break rotulado."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Go through rows and columns with a loop inside a loop, and predict how many times the inner body runs.",
-    "Use an inner loop to test each item, and leave both loops with a flag or a labeled break."
+    "Derive an inner loop limit from the current row.",
+    "Make a 5 × 5 square of `#`. Then make the inner loop run `col <= row` times: what shape appears?"
   ],
   "readings": [
     {
@@ -22,18 +35,5 @@
       "lookFor": "The sections on the for statement and \"The Break Statement\", whose example searches a 2D array with two nested loops and a labeled break."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Laços aninhados",
-      "objectives": [
-        "Percorrer linhas e colunas com um laço dentro de outro, e prever quantas vezes o corpo de dentro roda.",
-        "Usar um laço interno para testar cada item, e sair dos dois laços com um sinalizador ou um break rotulado."
-      ],
-      "readings": [
-        {
-          "lookFor": "As seções sobre o for e \"The Break Statement\", cujo exemplo procura num array 2D com dois laços aninhados e um break rotulado."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

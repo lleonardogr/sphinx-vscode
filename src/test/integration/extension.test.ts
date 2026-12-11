@@ -57,7 +57,7 @@ test('loads the built-in challenges, quizzes, lessons and exams', () => {
   assert.equal(api.challenges().filter((c) => !c.dir.includes(`${path.sep}subjects${path.sep}`)).length, 101);
   assert.equal(api.challenges().length, 297);
   assert.equal(api.quizzes().length, 44);
-  assert.equal(api.lessons().length, 78);
+  assert.equal(api.lessons().length, 130);
   assert.deepEqual(api.exams().map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam', 'cs-exam-1', 'cs-final-exam', 'exam-1', 'exam-2', 'final-exam', 'sample-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'c').map((e) => e.id).sort(), ['c-exam-1', 'c-final-exam']);
   assert.deepEqual(api.exams().filter((e) => e.subject === 'cs').map((e) => e.id).sort(), ['cs-exam-1', 'cs-final-exam']);
@@ -162,15 +162,15 @@ test('C Programming: a programming subject whose challenges are in C, unit by un
     assert.equal(api.tree.subject, 'c');
     // Each unit: its quick guide, its challenges and its quiz.
     const units: [string, string[]][] = [
-      ['1 · From Java to C', ['From Java to C', 'Receipt Line', 'Character Codes', 'Odometer', 'Day of the Year', 'Command-Line Calculator', 'From Java to C Quiz']],
-      ['2 · Functions', ['Functions in C', 'Dice Roller', 'Luhn Check', 'Month Calendar', 'Change Making', 'Expression Evaluator', 'Functions in C Quiz']],
-      ['3 · Arrays', ['Arrays in C', 'Histogram', 'Sieve of Eratosthenes', 'Ring Buffer', 'Game of Life', 'Big Factorial', 'Arrays in C Quiz']],
-      ['4 · Strings', ['Strings in C', 'Word Stats', 'Vigenère Cipher', 'Label Printer', 'CSV Fields', 'Word Wrap', 'Strings in C Quiz', 'Inventory Report']],
-      ['5 · Pointers', ['Pointers', 'Sort Three', 'Stats Through Pointers', 'Reverse Words', 'Find Every Match', 'Multi-Key Sort', 'Pointers Quiz']],
-      ['6 · Dynamic Memory', ['Dynamic Memory', 'Unknown Count', 'Longest Line', "Pascal's Triangle", 'Matrix Multiply', 'Dynamic Memory Quiz']],
-      ['7 · Structs', ['Structs', 'Fractions', 'Student Records', 'Bank Ledger', 'Point in Polygon', 'Structs Quiz']],
-      ['8 · Bits and Bytes in C', ['Bits and Bytes in C', 'Count the Bits', 'RGB565 Colors', 'Float Anatomy', 'CRC-32', 'Bits and Bytes in C Quiz']],
-      ['9 · Linked Data Structures', ['Linked Data Structures', 'RPN Calculator', 'Printer Queue', 'Undo and Redo', 'BST Word Counter', 'Linked Data Structures Quiz', 'Line Editor']],
+      ['1 · From Java to C', ['Input, output and types in C', 'Receipt Line', 'Arithmetic and control flow in C', 'Character Codes', 'Odometer', 'Day of the Year', 'Command-Line Calculator', 'From Java to C Quiz']],
+      ['2 · Functions', ['Function signatures and arguments', 'Dice Roller', 'Luhn Check', 'State and function composition', 'Month Calendar', 'Change Making', 'Expression Evaluator', 'Functions in C Quiz']],
+      ['3 · Arrays', ['Fixed-size arrays', 'Histogram', 'Sieve of Eratosthenes', 'Ring Buffer', 'Grids and large arrays', 'Game of Life', 'Big Factorial', 'Arrays in C Quiz']],
+      ['4 · Strings', ['Character buffers', 'Word Stats', 'Vigenère Cipher', 'Editing and parsing lines', 'Label Printer', 'CSV Fields', 'Word Wrap', 'Strings in C Quiz', 'Inventory Report']],
+      ['5 · Pointers', ['Changing values through pointers', 'Sort Three', 'Stats Through Pointers', 'Traversing buffers with pointers', 'Reverse Words', 'Find Every Match', 'Multi-Key Sort', 'Pointers Quiz']],
+      ['6 · Dynamic Memory', ['Growing a buffer', 'Unknown Count', 'Longest Line', 'Ownership and allocation lifetime', 'Pascal\'s Triangle', 'Matrix Multiply', 'Dynamic Memory Quiz']],
+      ['7 · Structs', ['Struct values and functions', 'Fractions', 'Collections of structs', 'Student Records', 'Bank Ledger', 'Point in Polygon', 'Structs Quiz']],
+      ['8 · Bits and Bytes in C', ['Bit operations in C', 'Count the Bits', 'Packed fields and byte layouts', 'RGB565 Colors', 'Float Anatomy', 'CRC-32', 'Bits and Bytes in C Quiz']],
+      ['9 · Linked Data Structures', ['Nodes and list traversal', 'RPN Calculator', 'Inserting and removing nodes', 'Printer Queue', 'Undo and Redo', 'BST Word Counter', 'Linked Data Structures Quiz', 'Line Editor']],
     ];
     // Only the C exams are listed under C, and the C quizzes' "what does this print?" snippets are C.
     const examsRoot = api.tree.getChildren().find((n) => (n as { kind: string }).kind === 'examsRoot');
@@ -201,11 +201,11 @@ test('Data Structures & Algorithms: each unit has its guide, challenges and quiz
     assert.equal(api.tree.subject, 'dsa');
     const groups = api.tree.getChildren().filter((n) => (n as { kind: string }).kind === 'group');
     const units: [string, string[]][] = [
-      ['1 · Complexity & Searching', ['Complexity and Searching', 'Repeated Tickets', 'Log Window', 'Truck Capacity', 'Rate Limiter', 'Complexity & Searching Quiz']],
-      ['2 · Sorting', ['Sorting', 'Exam Scores', 'Merge Trace', 'Calendar Merge', 'Ranking Distance', 'Sorting Quiz']],
-      ['3 · Stacks & Queues', ['Stacks and Queues', 'Round-Robin Scheduler', 'Warmer Days', 'Peak Load', 'Calculator', 'Stacks & Queues Quiz']],
-      ['4 · Hash Tables', ['Hash Tables', 'Anagram Groups', 'Longest Streak', 'Budget Periods', 'Hash Table', 'Hash Tables Quiz', 'Server Log Report']],
-      ['5 · Trees', ['Trees', 'Org Chart', 'BST Builder', 'Autocomplete', 'Folder Sizes', 'Trees Quiz']],
+      ['1 · Complexity & Searching', ['Sets and linear scans', 'Repeated Tickets', 'Rate Limiter', 'Searching for boundaries', 'Log Window', 'Truck Capacity', 'Complexity & Searching Quiz']],
+      ['2 · Sorting', ['Sorting by merging', 'Merge Trace', 'Ranking Distance', 'Keys and specialized sorts', 'Exam Scores', 'Calendar Merge', 'Sorting Quiz']],
+      ['3 · Stacks & Queues', ['Queues and monotonic stacks', 'Round-Robin Scheduler', 'Warmer Days', 'Sliding windows and expression stacks', 'Peak Load', 'Calculator', 'Stacks & Queues Quiz']],
+      ['4 · Hash Tables', ['Keys, buckets and equality', 'Hash Table', 'Counting and prefix sums', 'Anagram Groups', 'Longest Streak', 'Budget Periods', 'Hash Tables Quiz', 'Server Log Report']],
+      ['5 · Trees', ['Parent links and search trees', 'Org Chart', 'BST Builder', 'Traversals and prefix trees', 'Autocomplete', 'Folder Sizes', 'Trees Quiz']],
     ];
     assert.deepEqual(groups.map(label), units.map(([name]) => name));
     for (const [i, [name, items]] of units.entries()) {
@@ -240,53 +240,34 @@ test('CS Fundamentals: switch subject, lessons first, prerequisites shown, then 
       '7 · Algorithms and Complexity',
       '8 · Networks and the Internet',
     ]);
-    // Every unit: its lessons (a reading guide, or two lessons), four challenges and its quiz, in that order.
-    // Units 4 and 8 end their stage with a test.
     for (const [i, group] of groups.entries()) {
       const kinds = api.tree.getChildren(group).map((n) => (n as { kind: string }).kind);
-      const lessons = kinds.filter((k) => k === 'lesson').length;
-      assert.ok(lessons >= 1, label(group));
-      const test = i === 3 || i === 7 ? ['challenge'] : [];
-      assert.deepEqual(kinds, [...Array(lessons).fill('lesson'), 'challenge', 'challenge', 'challenge', 'challenge', 'quiz', ...test], label(group));
+      const quiz = kinds.indexOf('quiz');
+      assert.equal(kinds.slice(0, quiz).filter((k) => k === 'challenge').length, 4);
+      assert.equal(kinds.slice(0, quiz).filter((k) => k === 'lesson').length, 2);
+      assert.deepEqual(kinds.slice(quiz + 1), i === 3 || i === 7 ? ['challenge'] : []);
     }
     assert.equal(label(api.tree.getChildren(groups[3]).at(-1)), "Programmer's Calculator");
     assert.equal(label(api.tree.getChildren(groups[7]).at(-1)), 'Packet Inspector');
-    // Unit 1 is a reading guide: one lesson with curated readings.
-    const unit1 = api.tree.getChildren(groups[0]);
-    assert.deepEqual(unit1.map(label), ['How a Computer Works', 'Instruction Decoder', 'Stack Machine', 'Cache Simulator', 'Tiny CPU', 'How Computers Work Quiz']);
-    assert.equal(String(api.tree.getTreeItem(unit1[0] as never).description), 'Lesson · 2 min · 3 readings');
-    assert.deepEqual(api.tree.getChildren(groups[2]).map(label), [
-      'Bits and Bytes',
-      'How Many Bits?',
-      'Storage Units',
-      'Download Time',
-      'Read a BMP Header',
-      'Bits and Bytes Quiz',
-    ]);
     const numberSystems = groups[1];
     const items = api.tree.getChildren(numberSystems);
     assert.deepEqual(items.map(label), [
-      'Number Systems',
-      'Binary to Decimal',
-      'Decimal to Binary',
-      'Hex to Decimal',
-      'Base Converter',
-      'Number Systems Quiz',
+      'Binary place value', 'Binary to Decimal', 'Decimal to Binary',
+      'Hexadecimal and base conversion', 'Hex to Decimal', 'Base Converter', 'Number Systems Quiz',
     ]);
-    // A lesson gets its ✓ once read.
-    const lesson = items[0];
-    assert.equal(String(api.tree.getTreeItem(lesson as never).description), 'Lesson · 1 min · 3 readings');
     await vscode.commands.executeCommand('sphinx.openLesson', 'place-value-and-binary');
     // Theory lessons open as notebooks, copied to the student's sphinx/notebooks folder with their diagrams.
     const notebook = vscode.window.activeNotebookEditor?.notebook;
-    assert.ok(notebook?.uri.fsPath.endsWith(path.join('notebooks', 'place-value-and-binary.ipynb')), `opened ${notebook?.uri.fsPath}`);
+    assert.ok(notebook?.uri.fsPath.endsWith(path.join('notebooks', 'place-value-and-binary', 'v2', 'lesson.ipynb')), `opened ${notebook?.uri.fsPath}`);
     assert.ok(fs.existsSync(path.join(path.dirname(notebook!.uri.fsPath), 'place-values.svg')), 'the diagram is copied next to it');
     const cells = notebook!.getCells();
     assert.ok(cells.some((c) => JSON.stringify(c.metadata).includes('"solution"')), 'with short exercises, their answers kept in the metadata');
-    assert.ok(cells.some((c) => /## Practice[\s\S]*Base Converter/.test(c.document.getText())), "ending with the unit's challenges as a practice list");
+    assert.ok(cells.some((c) => /## Practice[\s\S]*Decimal to Binary/.test(c.document.getText())), "ending with this lesson's practice");
     assert.ok(!cells.some((c) => c.document.getText().startsWith('// sphinx: challenge')), 'which the notebook no longer repeats');
-    await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
-    await api.lessonProgress.markRead('place-value-and-binary');
+    assert.ok(api.lessonProgress.isStarted('place-value-and-binary'));
+    assert.ok(!api.lessonProgress.isRead('place-value-and-binary'));
+    await vscode.commands.executeCommand('sphinx.finishNotebookLesson');
+    assert.ok(api.lessonProgress.isRead('place-value-and-binary'));
     assert.equal((api.tree.getTreeItem(api.tree.getChildren(numberSystems)[0] as never).iconPath as vscode.ThemeIcon).id, 'pass-filled');
     // Prerequisites: in the description, and with progress in the tooltip.
     const b2d = api.tree.getTreeItem(items[1] as never);
@@ -547,12 +528,12 @@ test('a teacher creates a quick guide for a Java unit and a reading guide for a 
     }
   };
   try {
-    // Java is a programming subject: a quick guide, after the unit's two built-in lessons.
+    // Java is a programming subject: a quick guide, after the unit's built-in lessons.
     await create('Reading Input', '1 · Basics', 'Quick guide');
     const quick = api.lessons().find((l) => l.title === 'Reading Input');
     assert.ok(quick, 'the lesson was not loaded');
     assert.equal(quick.topic, 'Basics');
-    assert.equal(quick.order, 3);
+    assert.equal(quick.order, 4);
     assert.equal(quick.objectives.length, 2);
     assert.match(read(path.join(quick.dir, 'lesson.md')), /```java[\s\S]*\*\*Watch out:\*\*[\s\S]*<!-- readings -->/);
     // CS is a theory subject: a reading guide with "Check yourself" questions.
@@ -691,42 +672,42 @@ test("a teacher creates a subject, adds units to it and to Java, and fills a new
 test('with prerequisite locks on, a student must practise the units an item needs first; the teacher view opens everything', async () => {
   const config = vscode.workspace.getConfiguration('sphinx');
   const label = (n: unknown) => String(api.tree.getTreeItem(n as never).label);
-  const b2d = () => {
+  const d2b = () => {
     const unit = api.tree.getChildren().find((n) => label(n) === '2 · Number Systems');
-    return api.tree.getTreeItem(api.tree.getChildren(unit).find((n) => label(n) === 'Binary to Decimal') as never);
+    return api.tree.getTreeItem(api.tree.getChildren(unit).find((n) => label(n) === 'Decimal to Binary') as never);
   };
   await config.update('lockPrerequisites', 'half', vscode.ConfigurationTarget.Global);
   await vscode.commands.executeCommand('sphinx.switchSubject', 'cs');
   try {
-    // Binary to Decimal needs Java's Loops unit, which the test student has barely started.
-    assert.equal((b2d().iconPath as vscode.ThemeIcon).id, 'lock');
-    assert.match(String(b2d().description), /locked$/);
-    assert.match((b2d().tooltip as vscode.MarkdownString).value, /🔒 Opens once you have practised:\n- Introduction to Programming \(Java\) · Loops: solve 6 of 12/);
+    // Decimal to Binary needs Java's Loops unit, which the test student has barely started.
+    assert.equal((d2b().iconPath as vscode.ThemeIcon).id, 'lock');
+    assert.match(String(d2b().description), /locked$/);
+    assert.match((d2b().tooltip as vscode.MarkdownString).value, /🔒 Opens once you have practised:\n- Introduction to Programming \(Java\) · Loops: solve 6 of 12/);
 
     // Opening it explains why, and offers the next Loops challenge, which opens in Java.
-    const b2dCode = api.codePath(challenge('binary-to-decimal'));
+    const d2bCode = api.codePath(challenge('decimal-to-binary'));
     const loops = api.challenges().filter((c) => c.topic === 'Loops' && !api.progress.isSolved(c.id)).sort((a, b) => a.order - b.order)[0];
     let offered: string[] = [];
     dialogs.answer = (m, buttons) => {
       offered = buttons;
       return m.includes('🔒') ? buttons[0] : undefined;
     };
-    await vscode.commands.executeCommand('sphinx.open', 'binary-to-decimal');
+    await vscode.commands.executeCommand('sphinx.open', 'decimal-to-binary');
     assert.deepEqual(offered, [`Open ${loops.title}`]);
-    assert.equal(fs.existsSync(b2dCode), false, 'the locked challenge must not open');
+    assert.equal(fs.existsSync(d2bCode), false, 'the locked challenge must not open');
     assert.ok(fs.existsSync(api.codePath(loops)), 'the offered Loops challenge opens');
     assert.equal(api.tree.subject, 'java');
 
     // The teacher view opens anything, for previews.
     await vscode.commands.executeCommand('sphinx.switchToTeacherView');
-    await vscode.commands.executeCommand('sphinx.open', 'binary-to-decimal');
-    assert.ok(fs.existsSync(b2dCode));
+    await vscode.commands.executeCommand('sphinx.open', 'decimal-to-binary');
+    assert.ok(fs.existsSync(d2bCode));
     await vscode.commands.executeCommand('sphinx.switchToStudentView');
 
     // Off again: nothing is locked.
     await config.update('lockPrerequisites', 'off', vscode.ConfigurationTarget.Global);
     await vscode.commands.executeCommand('sphinx.switchSubject', 'cs');
-    assert.notEqual((b2d().iconPath as vscode.ThemeIcon).id, 'lock');
+    assert.notEqual((d2b().iconPath as vscode.ThemeIcon).id, 'lock');
   } finally {
     dialogs.answer = () => undefined;
     await config.update('lockPrerequisites', undefined, vscode.ConfigurationTarget.Global);

@@ -1,19 +1,26 @@
 ## Em resumo
 
-Bits não têm sinal de menos, então os computadores usam **complemento de dois**: num byte, o bit mais à esquerda vale **−128** em vez de +128, e os outros mantêm seus valores. Um byte então guarda de −128 a 127, e a soma comum continua funcionando.
+Bits não têm sinal de menos, então os computadores usam o **complemento de dois**: num byte, o bit mais à esquerda vale **−128** em vez de +128, e os outros mantêm seus valores. `11111011` é −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5. Um byte então guarda de −128 a 127, e a soma binária comum continua funcionando com números negativos.
 
-![O byte 11111011 em complemento de dois é −5](signed-byte.pt-br.svg)
-
-Para inverter o sinal de um número, inverta todos os bits e some 1: 5 é `00000101`, então −5 é `11111010` + 1 = `11111011`. O `int` do Java usa 32 bits, de −2.147.483.648 a 2.147.483.647. Quando um resultado não cabe, os bits extras são descartados e ele **dá a volta**: `Integer.MAX_VALUE + 1` é `-2147483648`, e o Java não dá erro. Isso é **overflow** (estouro).
-
-Frações são mais difíceis. Depois da vírgula binária as posições valem ½, ¼, ⅛, … então 0,5 e 0,25 são exatos, mas **0,1 se repete para sempre** em binário, como 1/3 no decimal. Um `double` guarda o valor mais próximo que consegue, em 64 bits: um sinal, um expoente e uma fração de 52 bits, que com um 1 inicial implícito dá 53 bits de precisão, cerca de 15–16 dígitos decimais. É por isso que `0.1 + 0.2` imprime `0.30000000000000004`.
-
-Então: compare doubles com uma tolerância, `Math.abs(a - b) < 1e-9`, e guarde dinheiro em centavos inteiros num `long`, ou em `BigDecimal`.
+Para negar um número em complemento de dois, **inverta todos os bits e some 1**: 5 é `00000101`, invertido `11111010`, mais 1 é `11111011`, que é −5. Os slides mostram cada passo. Fazer duas vezes devolve o número.
 
 <!-- readings -->
 
-## Verifique
+![Negando 5 num byte: inverta 00000101 para 11111010, some 1 para obter 11111011, que é -128 + 123 = -5](negate-steps.pt-br.svg)
 
-1. Quais são os 8 bits de −1 em complemento de dois?
-2. O que `(byte) 200` dá no Java, e por quê?
-3. Quais de 0,5, 0,1 e 0,75 um `double` consegue guardar exatamente?
+## 1. Complemento de dois
+
+```java
+for (int v : new int[] {5, -5, 127, -128, -1}) {
+    String bits = String.format("%8s", Integer.toBinaryString(v & 0xFF)).replace(' ', '0');
+    IO.println(String.format("%5d = %s", v, bits));
+}
+IO.println((byte) 0b11111011);
+```
+
+🧪 **Experimente:** por que −1 é tudo uns? Some 1 a `11111111` à mão: o que acontece com o "vai um"?
+
+## Pratique
+
+- Complemento de dois
+- Lendo um byte com sinal

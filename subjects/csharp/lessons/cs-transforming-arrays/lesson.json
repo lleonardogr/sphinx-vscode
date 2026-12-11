@@ -1,0 +1,40 @@
+{
+  "title": "Transforming arrays by index",
+  "topic": "CsArrays",
+  "order": 2,
+  "challenges": [
+    "cs-reverse-array",
+    "cs-second-largest",
+    "cs-rotate-array"
+  ],
+  "readings": [
+    {
+      "title": "Arrays",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Single-dimensional arrays\" and \"Array element types\"; the other kinds come in the 2D lesson. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Transformação de arrays por índice",
+      "readings": [
+        {
+          "lookFor": "Leia \"Matrizes unidimensionais\" e \"Tipos de elemento de matriz\"; os outros tipos vêm na lição de arrays 2D. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Alterar posições com segurança e distinguir uma cópia do array de uma segunda referência.",
+        "Mude `int[] b = a;` para `int[] b = (int[])a.Clone();` e preveja a primeira linha de novo."
+      ]
+    }
+  },
+  "objectives": [
+    "Change positions safely and distinguish an array copy from a second reference.",
+    "Change `int[] b = a;` to `int[] b = (int[])a.Clone();` and predict the first line again."
+  ],
+  "notebookRevision": 2
+}

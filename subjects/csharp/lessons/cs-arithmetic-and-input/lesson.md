@@ -1,30 +1,27 @@
 ## In short
 
-`+ - * /` work as in math, with `*` and `/` before `+` and `-`. Between two `int`s, `/` keeps only the whole part and `%` gives the remainder. `Console.ReadLine()` reads a line as **text**; `int.Parse` and `double.Parse` turn it into a number.
+C# does arithmetic like a calculator: `+`, `-`, `*` (times) and `/` (divided by). As in math, `*` and `/` come **before** `+` and `-`, and parentheses change the order: `2 + 3 * 4` is `14`, while `(2 + 3) * 4` is `20`.
 
-```csharp
-int minutes = int.Parse(Console.ReadLine());     // say 135
-Console.WriteLine($"{minutes / 60}h {minutes % 60}min");
-double bill = double.Parse(Console.ReadLine());  // say 100
-double each = bill / 3;
-Console.WriteLine($"{each:F2} each");            // 33.33 each
-Console.WriteLine($"{Math.Round(each)} rounded");
-```
-
-`{x:F2}` shows 2 decimals; `Math.Round` rounds to the nearest whole number, and a value exactly halfway goes to the **even** one (2.5 becomes 2).
-
-**Watch out:** `7 / 2` is `3`, not `3.5`. Write `7 / 2.0` when you need the decimals.
+When **both** sides of `/` are `int`s, the result is an `int` too, and the decimals are **dropped**: `17 / 6` is `2`. The other half is `%`, the **remainder**: `17 % 6` is `5`. To keep the decimals, make one side a `double`: `17 / 6.0`, or `(double)a / b` with variables. The slides follow it.
 
 <!-- readings -->
 
-## Coming from Java?
+![17 / 6 is 2 full boxes, 17 % 6 is the 5 left over (6 × 2 + 5 = 17), and 17 / 6.0 keeps the decimals: 2.8333](division-steps.svg)
 
-The same idea, in each language:
+## 1. Arithmetic and the order of operations
 
-| Java | C# |
-|---|---|
-| `Integer.parseInt(IO.readln())` | `int.Parse(Console.ReadLine())` |
-| `Double.parseDouble(text)` | `double.Parse(text)` |
-| `Math.round(2.5)` is `3` | `Math.Round(2.5)` is `2` (halves go to the even number) |
-| `Math.pow`, `Math.sqrt`, `Math.abs` | `Math.Pow`, `Math.Sqrt`, `Math.Abs` |
-| `NumberFormatException` | `FormatException` (or `OverflowException`) |
+```csharp
+Console.WriteLine(2 + 3 * 4);
+Console.WriteLine((2 + 3) * 4);
+Console.WriteLine(10 - 4 - 3);    // left to right: (10 - 4) - 3
+double width = 2.5;
+double height = 4;
+Console.WriteLine($"Area: {width * height}");
+```
+
+🧪 **Try it:** predict `10 - (4 - 3)` before running. Then compute the average of 6, 7 and 9: where do the parentheses go?
+
+## Practice
+
+- Arithmetic Operators
+- Rectangle Area and Perimeter

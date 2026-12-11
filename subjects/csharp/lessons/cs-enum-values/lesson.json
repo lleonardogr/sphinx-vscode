@@ -1,0 +1,38 @@
+{
+  "title": "Modeling choices with enums",
+  "topic": "CsOOP",
+  "order": 9,
+  "challenges": [
+    "cs-coins-enum"
+  ],
+  "readings": [
+    {
+      "title": "Introduction to record types in C#",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"When to use records\" and \"Value equality\"; then skim the enum page linked from \"Enumeration types\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Modelagem de escolhas com enums",
+      "readings": [
+        {
+          "lookFor": "Leia \"Quando usar records\" e \"Igualdade de valor\"; depois passe os olhos na página de enums. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Definir um conjunto finito de opções nomeadas.",
+        "Associar cada opção a um valor ou comportamento."
+      ]
+    }
+  },
+  "objectives": [
+    "Define a finite set of named choices.",
+    "Associate each choice with a value or behavior."
+  ],
+  "notebookRevision": 2
+}

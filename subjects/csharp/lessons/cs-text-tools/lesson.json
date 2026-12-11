@@ -1,17 +1,28 @@
 {
-  "title": "Text Tools and StringBuilder",
+  "title": "Splitting and comparing text",
   "topic": "CsStrings",
   "order": 2,
   "challenges": [
     "cs-initials",
-    "cs-title-case",
-    "cs-password-checker",
-    "cs-anagrams",
-    "cs-string-compression"
+    "cs-title-case"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Separação e comparação de texto",
+      "objectives": [
+        "Separar uma linha em palavras e extrair as partes necessárias para uma transformação.",
+        "Corte `\"a,b,,c\"` nas vírgulas, com e sem `RemoveEmptyEntries`. Depois junte `names` com `\" | \"`."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"O objeto String é imutável\" e a seção sobre Append; pule os detalhes de capacidade. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Split, join, trim, search and slice text with the string methods and ranges.",
-    "Build long text efficiently with a StringBuilder."
+    "Split a line into words and extract the parts needed for a transformation.",
+    "Split `\"a,b,,c\"` at the commas, with and without `RemoveEmptyEntries`. Then join `names` with `\" | \"`."
   ],
   "readings": [
     {
@@ -24,18 +35,5 @@
       "lookFor": "Read \"The String object is immutable\" and the Append section; skip capacity details. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Ferramentas de texto e StringBuilder",
-      "objectives": [
-        "Dividir, juntar, aparar, buscar e recortar texto com os métodos de string e intervalos.",
-        "Montar textos longos com eficiência usando um StringBuilder."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia \"O objeto String é imutável\" e a seção sobre Append; pule os detalhes de capacidade. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

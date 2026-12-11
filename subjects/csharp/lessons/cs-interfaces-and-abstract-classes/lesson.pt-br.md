@@ -1,21 +1,32 @@
 ## Em resumo
 
-Uma **interface** é um contrato: uma lista de membros sem corpo. Uma classe que a implementa (`class Dog : IAnimal`) precisa fornecer todos, e uma variável `IAnimal` pode então guardar qualquer uma dessas classes. Os nomes de interface em C# começam com `I`.
+Uma interface lista o que um tipo sabe fazer, sem dizer como. As classes que a implementam prometem ter cada membro, como `public`. Código escrito com a interface (`IAnimal a`) funciona com qualquer classe que a implemente, mesmo as escritas depois. Os slides mostram o contrato.
+
+<!-- readings -->
+
+![IAnimal lista Name e Sound; Dog e Cow implementam cada um do seu jeito; código que usa um IAnimal funciona com os dois](interface-contract-steps.pt-br.svg)
+
+## 1. Interfaces
 
 ```csharp
 IAnimal[] zoo = { new Dog(), new Cow() };
-foreach (IAnimal a in zoo) Console.WriteLine($"The {a.Name} says {a.Sound()}");
+foreach (IAnimal a in zoo)
+{
+    Console.WriteLine($"The {a.Name} says {a.Sound()}!");
+}
 
 interface IAnimal
 {
     string Name { get; }
     string Sound();
 }
+
 class Dog : IAnimal
 {
     public string Name => "dog";
     public string Sound() => "Woof";
 }
+
 class Cow : IAnimal
 {
     public string Name => "cow";
@@ -23,19 +34,8 @@ class Cow : IAnimal
 }
 ```
 
-Uma **classe abstrata** também pode ter campos e métodos prontos. Uma classe herda de **uma** classe, mas pode implementar **várias** interfaces.
+🧪 **Experimente:** acrescente um `Duck`. Depois tire o `Sound()` de `Cow` e leia o erro.
 
-**Cuidado:** os membros que uma classe implementa precisam ser `public`.
+## Pratique
 
-<!-- readings -->
-
-## Vindo do Java?
-
-A mesma ideia, em cada linguagem:
-
-| Java | C# |
-|---|---|
-| `interface Animal` | `interface IAnimal` (os nomes começam com I) |
-| `class Dog implements Animal` | `class Dog : IAnimal` |
-| `class A extends B implements C, D` | `class A : B, C, D` (a classe primeiro) |
-| `Comparable<T>` / `compareTo` | `IComparable<T>` / `CompareTo` |
+- Animais (interfaces)

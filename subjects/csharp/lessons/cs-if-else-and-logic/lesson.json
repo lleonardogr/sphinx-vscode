@@ -1,18 +1,28 @@
 {
-  "title": "if, else and Logic",
+  "title": "Choosing a branch",
   "topic": "CsConditionals",
   "order": 1,
   "challenges": [
     "cs-even-or-odd",
-    "cs-largest-of-three",
-    "cs-grade-calculator",
-    "cs-leap-year",
-    "cs-triangle-classifier",
-    "cs-shipping-cost"
+    "cs-grade-calculator"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Escolha entre alternativas",
+      "objectives": [
+        "Identificar o ramo escolhido por uma comparação ou sequência de alternativas.",
+        "Mude `age` para 18 e preveja a primeira linha. Depois escreva `if (age = 18)` e leia o erro."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Tomar decisões usando a instrução if\" e \"Fazer if e else trabalharem juntos\", com && e ||. Pare antes dos laços. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Choose between paths with if, else if and else, in the right order.",
-    "Combine conditions with &&, || and !, and compare numbers and strings."
+    "Trace the branch selected by a comparison or a sequence of alternatives.",
+    "Change `age` to 18 and predict the first line. Then write `if (age = 18)` and read the error."
   ],
   "readings": [
     {
@@ -25,18 +35,5 @@
       "lookFor": "Read \"Make decisions using the if statement\" and \"Make if and else work together\", with && and ||. Stop before the loops. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "if, else e lógica",
-      "objectives": [
-        "Escolher entre caminhos com if, else if e else, na ordem certa.",
-        "Combinar condições com &&, || e !, e comparar números e strings."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia \"Tomar decisões usando a instrução if\" e \"Fazer if e else trabalharem juntos\", com && e ||. Pare antes dos laços. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

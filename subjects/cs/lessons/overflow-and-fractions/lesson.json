@@ -1,0 +1,65 @@
+{
+  "title": "Overflow and binary fractions",
+  "topic": "NumberRepresentation",
+  "order": 2,
+  "readings": [
+    {
+      "title": "Twos complement: Negative numbers in binary",
+      "source": "Ben Eater",
+      "url": "https://www.youtube.com/watch?v=4qH4unVtJkE",
+      "type": "video",
+      "minutes": 15,
+      "lang": "en",
+      "lookFor": "Why a sign bit and ones' complement cause trouble, and how two's complement makes ordinary addition work for negative numbers too."
+    },
+    {
+      "title": "The Floating-Point Guide: Basic answers",
+      "source": "floating-point-gui.de",
+      "url": "https://floating-point-gui.de/basic/",
+      "type": "article",
+      "minutes": 5,
+      "lang": "en",
+      "lookFor": "Why 0.1 + 0.2 doesn't add up to 0.3, and the three ways out: round when you print, compare with a tolerance, or use whole numbers or a decimal type. The site also has a Java page."
+    },
+    {
+      "title": "Floating Point Numbers",
+      "source": "Computerphile",
+      "url": "https://www.youtube.com/watch?v=PZRI1IfStY0",
+      "type": "video",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "How floating point works like scientific notation in binary, and why some decimal fractions can never be stored exactly."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Overflow e frações binárias",
+      "readings": [
+        {
+          "lookFor": "Por que um bit de sinal e o complemento de um dão problema, e como o complemento de dois faz a soma comum funcionar também para números negativos."
+        },
+        {
+          "lookFor": "Por que 0,1 + 0,2 não dá 0,3, e as três saídas: arredondar ao imprimir, comparar com uma tolerância, ou usar números inteiros ou um tipo decimal. O site também tem uma página sobre Java."
+        },
+        {
+          "lookFor": "Como o ponto flutuante funciona como a notação científica em binário, e por que algumas frações decimais nunca podem ser guardadas exatamente."
+        }
+      ],
+      "objectives": [
+        "Prever overflow com largura fixa e representar a parte fracionária em binário.",
+        "Explique a última linha: por que o `Math.abs` não consegue deixar o MIN_VALUE positivo? Depois tente `Math.addExact(Integer.MAX_VALUE, 1)`.",
+        "Tente 0.5 + 0.25 == 0.75: é exato, e por quê? Depois some 0.1 mil vezes."
+      ]
+    }
+  },
+  "challenges": [
+    "binary-fraction",
+    "overflow-detector"
+  ],
+  "objectives": [
+    "Predict fixed-width overflow and represent a fractional part in binary.",
+    "Explain the last line: why can't `Math.abs` make MIN_VALUE positive? Then try `Math.addExact(Integer.MAX_VALUE, 1)`.",
+    "Try 0.5 + 0.25 == 0.75: is it exact, and why? Then add 0.1 a thousand times."
+  ],
+  "notebookRevision": 2
+}

@@ -1,15 +1,35 @@
 {
-  "title": "Functions in C",
+  "title": "Function signatures and arguments",
   "topic": "CFunctions",
   "order": 1,
   "requires": [
     "CBasics",
     "Methods"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Assinaturas e argumentos",
+      "objectives": [
+        "Declarar uma função e prever o efeito da passagem de argumentos por valor.",
+        "Escreva `int cube(int x)` usando `square`, e imprima `cube(4)`."
+      ],
+      "readings": [
+        {
+          "lookFor": "Passagem por valor, protótipos de funções, e por que int f(void) não é o mesmo que int f() no C mais antigo."
+        },
+        {
+          "lookFor": "Opcional: uma variável local static mantém o valor de uma chamada para a outra. A seção \"Global variables\", logo depois, mostra o outro jeito de compartilhar estado, e por que é mais arriscado."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "dice-roller",
+    "luhn-check"
+  ],
   "objectives": [
-    "Declare functions with prototypes, and explain why an argument changed inside a function stays the same outside (pass by value).",
-    "Keep state between calls with a static variable, and split a problem into small functions.",
-    "Write recursive functions, including functions that call each other."
+    "Declare a function and predict the effect of passing arguments by value.",
+    "Write `int cube(int x)` using `square`, and print `cube(4)`."
   ],
   "readings": [
     {
@@ -31,22 +51,5 @@
       "lookFor": "Optional: a static local variable keeps its value from one call to the next. The \"Global variables\" section right after shows the other way to share state, and why it is riskier."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Funções em C",
-      "objectives": [
-        "Declarar funções com protótipos, e explicar por que um argumento alterado dentro da função continua igual fora (passagem por valor).",
-        "Guardar estado entre chamadas com uma variável static, e dividir um problema em funções pequenas.",
-        "Escrever funções recursivas, inclusive funções que chamam umas às outras."
-      ],
-      "readings": [
-        {
-          "lookFor": "Passagem por valor, protótipos de funções, e por que int f(void) não é o mesmo que int f() no C mais antigo."
-        },
-        {
-          "lookFor": "Opcional: uma variável local static mantém o valor de uma chamada para a outra. A seção \"Global variables\", logo depois, mostra o outro jeito de compartilhar estado, e por que é mais arriscado."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

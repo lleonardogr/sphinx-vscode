@@ -1,32 +1,33 @@
 ## Em resumo
 
-Problemas grandes ficam mais fáceis quando cada método faz **um** trabalho e tem um nome claro. Um método pode chamar outro: `Lcm` chama `Gcd`, `Classify` chama `SumOfDivisors`. A **sobrecarga** deixa vários métodos dividirem um nome quando os parâmetros são diferentes; funciona para métodos numa classe, não para funções locais.
-
-```csharp
-Console.WriteLine(Lcm(4, 6));            // 12
-Console.WriteLine(Shapes.Area(2.0));     // um círculo
-Console.WriteLine(Shapes.Area(2.0, 3.0)); // um retângulo
-
-int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);
-long Lcm(int a, int b) => (long)a / Gcd(a, b) * b;
-
-static class Shapes
-{
-    public static double Area(double r) => Math.PI * r * r;
-    public static double Area(double w, double h) => w * h;
-}
-```
-
-**Cuidado:** no código de nível superior, as classes vêm **depois** de todas as instruções.
+Dê a cada pedaço do problema seu próprio método, e monte métodos maiores a partir dos menores. Cada um é curto, tem um nome que o explica, e pode ser testado sozinho. Os slides mostram `Lcm` pedindo ajuda a `Gcd`.
 
 <!-- readings -->
 
-## Vindo do Java?
+![Lcm(4, 6) chama Gcd(4, 6), que devolve 2, e Lcm o usa para devolver 4 / 2 * 6 = 12](helper-calls-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Métodos que chamam métodos
 
-| Java | C# |
-|---|---|
-| métodos sobrecarregados ao lado do `main` | sobrecarga só dentro de uma classe: `static class Shapes { … }` |
-| `static double area(double r)` | `public static double Area(double r)` |
-| `Math.max`, `Math.PI` | `Math.Max`, `Math.PI` |
+```csharp
+Console.WriteLine($"GCD = {Gcd(12, 18)}, LCM = {Lcm(12, 18)}");
+
+int Gcd(int a, int b)
+{
+    while (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+long Lcm(int a, int b) => (long)a / Gcd(a, b) * b;
+```
+
+🧪 **Experimente:** tente dois números grandes, como 2000000000 e 1999999999. O que daria errado sem o `(long)`?
+
+## Pratique
+
+- MDC e MMC
+- Números perfeitos

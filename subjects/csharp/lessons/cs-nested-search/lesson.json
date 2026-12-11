@@ -1,0 +1,38 @@
+{
+  "title": "Searching with nested loops",
+  "topic": "CsLoops",
+  "order": 4,
+  "challenges": [
+    "cs-primes-up-to-n"
+  ],
+  "readings": [
+    {
+      "title": "Branches and loops: Introductory tutorial",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/branches-and-loops",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"Create nested loops\" and \"Combine branches and loops\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Busca com laços aninhados",
+      "readings": [
+        {
+          "lookFor": "Leia \"Criar laços aninhados\" e \"Combinar ramificações e laços\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Testar valores candidatos em um laço interno e explicar quando a busca pode terminar.",
+        "Imprima os números compostos no lugar. Por que `d * d <= k` basta, e quantas voltas internas o 19 precisa?"
+      ]
+    }
+  },
+  "objectives": [
+    "Test candidate values with an inner loop and explain when the search can stop.",
+    "Print the composite numbers instead. Why is `d * d <= k` enough, and how many inner rounds does 19 need?"
+  ],
+  "notebookRevision": 2
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Polymorphism and method dispatch",
+  "topic": "CsOOP",
+  "order": 5,
+  "challenges": [
+    "cs-payroll"
+  ],
+  "readings": [
+    {
+      "title": "Polymorphism",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read the first example (shapes) and \"Virtual members\"; then skim the Object-oriented programming overview page linked at the top. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Polimorfismo e escolha do método em execução",
+      "readings": [
+        {
+          "lookFor": "Leia o primeiro exemplo (formas) e \"Membros virtuais\"; depois passe os olhos na página de visão geral de programação orientada a objetos, no link do topo. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Prever qual implementação será chamada por uma variável do tipo base.",
+        "Estender um cálculo a um novo subtipo preservando o código que o chama."
+      ]
+    }
+  },
+  "objectives": [
+    "Predict which override runs through a base-type variable.",
+    "Extend a calculation to a new subtype without changing the caller."
+  ],
+  "notebookRevision": 2
+}

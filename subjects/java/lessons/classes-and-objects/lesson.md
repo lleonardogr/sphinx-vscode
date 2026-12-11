@@ -1,39 +1,35 @@
 ## In short
 
-A **class** describes a kind of object: its **fields** (what each object knows) and its **methods** (what it does). `new` creates an object, and the **constructor** (where `this.name` is the field and `name` the parameter) gives its fields their first values. A variable of a class type holds a **reference** to the object, not the object itself.
+So far your values were numbers and text. A **class** lets you create your own kind of value. It describes what each object **knows** (its **fields**, variables inside it) and what it **does** (its **methods**). `new` creates an object from the class, and each object has its own copy of the fields. Use a dot to reach them: `a.count`, `a.add()`.
+
+<!-- readings -->
+
+![new reserves the object in the heap, the constructor fills its fields, rex gets the reference; same = rex shares the object, so a birthday through same shows through rex](constructor-steps.svg)
+
+## 1. A class describes a kind of object
 
 ```java
-class Pet {
-    private final String name;
-    private int age;
-    static int count = 0;
+class Counter {
+    int count;          // a field: each Counter has its own
 
-    Pet(String name, int age) {
-        this.name = name;
-        this.age = age;
+    void add() {        // a method: works on this object's field
         count++;
-    }
-
-    void birthday() {
-        age++;
-    }
-
-    @Override
-    public String toString() {
-        return name + " (" + age + ")";
     }
 }
 
 void main() {
-    Pet rex = new Pet("Rex", 3);
-    Pet same = rex;
-    same.birthday();
-    IO.println(rex + ", " + Pet.count + " pet(s)");
+    Counter a = new Counter();
+    Counter b = new Counter();
+    a.add();
+    a.add();
+    b.add();
+    IO.println("a: " + a.count + ", b: " + b.count);
 }
 ```
 
-Each object has its own copy of the fields; a `static` field belongs to the class and is shared by all objects.
+🧪 **Try it:** add a method `void reset()` that puts `count` back to 0, and call it on `a` only.
 
-**Watch out:** `Pet same = rex;` copies the reference, not the object. Both variables now change the same pet.
+## Practice
 
-<!-- readings -->
+- Your First Class
+- Rectangle Class

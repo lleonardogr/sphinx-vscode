@@ -1,29 +1,32 @@
 ## In short
 
-C has no classes and no `String` or `boolean` built in: a program is functions, starting at `int main(void)`. `#include <stdio.h>` brings in `scanf` and `printf`. A format string says what to read or print: `%d` an `int`, `%f` a `double` (`%lf` in `scanf`), `%c` a `char`.
+A C program has no class around it: it is a set of **functions**, and it starts at `main`. `#include <stdio.h>` brings in the standard input/output functions, such as `printf`. `main` returns an `int` to the operating system: `0` means "everything went fine".
+
+int main(void) {
+    printf("Hello!\n");
+    return 0;
+}
+```
+
+<!-- readings -->
+
+![hello.c is preprocessed, compiled and linked by gcc into machine code, which the CPU runs directly, unlike Java's bytecode on the JVM](compile-steps.svg)
+
+## 1. The shape of a C program
 
 ```c
 #include <stdio.h>
 
 int main(void) {
-    int qty;
-    double price;
-    if (scanf("%d %lf", &qty, &price) != 2) {   // how many values it read
-        printf("invalid input\n");
-        return 1;
-    }
-    printf("%3d x %7.2f\n", qty, price);   // width 3; width 7 with 2 decimals
-    switch (qty) {
-        case 1:  printf("single\n"); break;
-        case 2:  printf("pair\n");   break;
-        default: printf("many\n");
-    }
+    printf("Hello from C!\n");
+    printf("Same ");
+    printf("line\n");
     return 0;
 }
 ```
 
-A `char` is a small number (`'A' + 2` is `'C'`), `7 / 2` is `3`, and an `unsigned` value wraps around past its maximum. A `case` without `break` falls into the next one.
+🧪 **Try it:** remove the `\n` from the first `printf` and run. In the next cells, plain statements are run inside a `main` for you, with the usual `#include`s.
 
-**Watch out:** `scanf` needs the address of each variable: `scanf("%d", &qty)`. Without `&` the program compiles, then writes somewhere it shouldn't.
+## Practice
 
-<!-- readings -->
+- Receipt Line

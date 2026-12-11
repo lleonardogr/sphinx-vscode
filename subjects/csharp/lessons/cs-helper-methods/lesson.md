@@ -21,12 +21,30 @@ static class Shapes
 
 <!-- readings -->
 
-## Coming from Java?
+![Lcm(4, 6) calls Gcd(4, 6), which returns 2, and Lcm uses it to return 4 / 2 * 6 = 12](helper-calls-steps.svg)
 
-The same idea, in each language:
+## 1. Methods that call methods
 
-| Java | C# |
-|---|---|
-| overloaded methods next to `main` | overloads only inside a class: `static class Shapes { … }` |
-| `static double area(double r)` | `public static double Area(double r)` |
-| `Math.max`, `Math.PI` | `Math.Max`, `Math.PI` |
+```csharp
+Console.WriteLine($"GCD = {Gcd(12, 18)}, LCM = {Lcm(12, 18)}");
+
+int Gcd(int a, int b)
+{
+    while (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+long Lcm(int a, int b) => (long)a / Gcd(a, b) * b;
+```
+
+🧪 **Try it:** try two big numbers, like 2000000000 and 1999999999. What would go wrong without `(long)`?
+
+## Practice
+
+- GCD and LCM
+- Perfect Numbers

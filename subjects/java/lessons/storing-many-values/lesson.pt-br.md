@@ -1,27 +1,28 @@
 ## Em resumo
 
-Um **array** guarda um número fixo de valores de um tipo, numerados de 0 a `length - 1`. Você lê ou muda um pelo **índice**: `steps[0]` é o primeiro.
+`steps.length` é o tamanho (sem parênteses, ao contrário do `length()` de uma String). `Arrays.toString(steps)` transforma o array num texto legível.
 
-```java
-void main() {
-    int n = Integer.parseInt(IO.readln());
-    String[] parts = IO.readln().trim().split(" ");
-    int[] steps = new int[n];
-    for (int i = 0; i < n; i++) {
-        steps[i] = Integer.parseInt(parts[i]);
-    }
-    for (int i = 1; i < steps.length; i++) {
-        IO.println("Dia " + (i + 1) + ": " + (steps[i] - steps[i - 1]) + " em relação ao anterior");
-    }
-    for (int s : steps) {
-        IO.print(s / 1000 + "k ");
-    }
-    IO.println();
-}
-```
-
-`for (int s : steps)` visita cada valor quando você não precisa do índice. `int[] b = a;` não copia: os dois nomes alcançam o mesmo array.
-
-**Cuidado:** o último índice é `length - 1`. `steps[steps.length]` para o programa com uma `ArrayIndexOutOfBoundsException`.
+Cada valor tem um **índice**, de **0** até `length - 1`. `ages[0]` é o primeiro valor, e `ages[ages.length - 1]` o último. Use-o como uma variável: leia, ou ponha um valor novo com `=`. Um índice fora dessa faixa para o programa com uma `ArrayIndexOutOfBoundsException`.
 
 <!-- readings -->
+
+## 1. Um array: muitos valores com um nome só
+
+```java
+int[] steps = new int[7];
+int[] ages = {15, 17, 16};
+String[] names = {"Ana", "Bia", "Caio"};
+IO.println(Arrays.toString(steps) + " tem " + steps.length + " valores");
+IO.println(Arrays.toString(ages));
+IO.println(Arrays.toString(names));
+IO.println(ages);   // imprimir o array em si: só um código, não os valores
+```
+
+🧪 **Experimente:** crie um `double[]` com 3 preços e imprima. O que as caixas vazias de `new String[3]` guardam? (`null`: nenhum texto ainda.)
+
+## Pratique
+
+- Soma de um array
+- Maior e menor
+- Contar ocorrências
+- Acima da média (for-each)

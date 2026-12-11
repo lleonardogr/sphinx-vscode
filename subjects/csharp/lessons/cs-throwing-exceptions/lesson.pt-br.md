@@ -1,43 +1,39 @@
 ## Em resumo
 
-Um método que não consegue fazer seu trabalho **lança**: `throw new ArgumentException("mensagem");` o interrompe e manda a exceção para cima, para quem chamou, até um `catch` tratá-la. Sua própria exceção é uma classe que herda de `Exception` e passa a mensagem para `base`.
-
-```csharp
-var account = new Account();
-try
-{
-    account.Withdraw(80);
-}
-catch (InsufficientFundsException e)
-{
-    Console.WriteLine($"Error: {e.Message}");
-}
-
-class InsufficientFundsException(int balance, int requested)
-    : Exception($"Insufficient funds: balance {balance}, requested {requested}");
-
-class Account
-{
-    public int Balance { get; private set; } = 70;
-    public void Withdraw(int amount)
-    {
-        if (amount > Balance) throw new InsufficientFundsException(Balance, amount);
-        Balance -= amount;
-    }
-}
-```
-
-**Cuidado:** lance **antes** de mudar qualquer coisa, para uma operação que falhou deixar o objeto como estava.
+`throw new AlgumaException("mensagem")` para o método ali mesmo. A exceção sobe por cada método que o chamou, terminando cada um, até um `try` com o `catch` certo tratá-la, como mostram os slides. Escolha um tipo que diga o que deu errado: `ArgumentException` para um argumento ruim, `InvalidOperationException` para "agora não".
 
 <!-- readings -->
 
-## Vindo do Java?
+![Withdraw lança, então termina; Transfer não tem catch, então também termina; main tem um catch, trata a exceção e continua](throw-up-the-stack-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. throw
 
-| Java | C# |
-|---|---|
-| `throw new IllegalArgumentException("…")` | `throw new ArgumentException("…")` |
-| `void withdraw(int a) throws InsufficientFundsException` | sem cláusula `throws`: o C# não tem exceções verificadas |
-| `class E extends Exception { E(String m) { super(m); } }` | `class E(string m) : Exception(m);` |
-| `Math.addExact(a, b)` | `checked(a + b)` |
+```csharp
+foreach (string text in new[] { "25", "130" })
+{
+    try
+    {
+        Console.WriteLine($"aceita {ParseAge(text)}");
+    }
+    catch (ArgumentException e)
+    {
+        Console.WriteLine(e.Message);
+    }
+}
+
+int ParseAge(string text)
+{
+    int age = int.Parse(text);
+    if (age < 0 || age > 120)
+    {
+        throw new ArgumentException($"Out of range: {age}");
+    }
+    return age;
+}
+```
+
+🧪 **Experimente:** acrescente `"abc"` ao array: que exceção é essa, e por que ela não é capturada? Acrescente um `catch` para ela.
+
+## Pratique
+
+- Saldo insuficiente (exceção própria)

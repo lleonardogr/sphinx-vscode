@@ -1,37 +1,26 @@
 ## In short
 
-A **condition** is an expression that is `true` or `false`: `age >= 18`, `x == y`, `name != ""`. `if` runs a block only when its condition is true; `else if` tries the next condition; `else` catches everything left.
+The comparison operators are `==` (equal), `!=` (different), `<`, `<=`, `>` and `>=`. Each one gives a `bool`, which you can store or print. Note the double `==`: a single `=` puts a value in a variable.
 
-```csharp
-int score = 83;
-if (score >= 90)
-{
-    Console.WriteLine("A");
-}
-else if (score >= 80)
-{
-    Console.WriteLine("B");
-}
-else
-{
-    Console.WriteLine("C or below");
-}
-bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-```
-
-`&&` is "and", `||` is "or" and `!` is "not". Strings compare by their text with `==`.
-
-**Watch out:** only the **first** true branch runs, so order the tests from the most specific to the most general.
+`if (condition) { … }` runs the block only when the condition is true. Add `else if` for another test and `else` for "everything else". C# checks from top to bottom and runs **only the first** true branch, as the slides show.
 
 <!-- readings -->
 
-## Coming from Java?
+![For score 83, the test score >= 90 is false, score >= 80 is true and prints B, and the else is skipped](else-if-steps.svg)
 
-The same idea, in each language:
+## 1. Comparisons give true or false
 
-| Java | C# |
-|---|---|
-| `boolean` | `bool` |
-| `a.equals(b)` to compare strings | `a == b` compares the text |
-| `if (x > 0) { … } else { … }` | the same, braces usually on their own lines |
-| prints `true` / `false` | prints `True` / `False` |
+```csharp
+int age = 17;
+bool adult = age >= 18;
+Console.WriteLine(adult);
+Console.WriteLine(age == 17);
+Console.WriteLine("ana" == "an" + "a");   // strings compare by their text
+```
+
+🧪 **Try it:** change `age` to 18 and predict the first line. Then write `if (age = 18)` and read the error.
+
+## Practice
+
+- Even or Odd
+- Grade Calculator

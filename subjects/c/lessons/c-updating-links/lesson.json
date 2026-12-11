@@ -1,0 +1,56 @@
+{
+  "title": "Inserting and removing nodes",
+  "topic": "CLinked",
+  "order": 2,
+  "requires": [
+    "CStructs",
+    "CMemory"
+  ],
+  "readings": [
+    {
+      "title": "Lecture 5: Data Structures",
+      "source": "CS50x (Harvard), lecture notes",
+      "url": "https://cs50.harvard.edu/x/2026/notes/5/#data-structures",
+      "type": "article",
+      "minutes": 25,
+      "lang": "en",
+      "lookFor": "From \"Data Structures\" to \"Trees\": queues and stacks, why arrays are hard to grow, linked lists drawn as boxes and arrows, and binary search trees. Hash tables and tries come after, for later."
+    },
+    {
+      "title": "Self-Referential structs",
+      "source": "Beej's Guide to C Programming, chapter 20",
+      "url": "https://beej.us/guide/bgc/html/split/structs-ii-more-fun-with-structs.html#self-referential-structs",
+      "type": "article",
+      "minutes": 4,
+      "lang": "en",
+      "lookFor": "Optional: why a struct can contain a pointer to its own type (but not itself), with a small linked list built and walked."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Inserção e remoção de nós",
+      "readings": [
+        {
+          "lookFor": "De \"Data Structures\" até \"Trees\": filas e pilhas, por que arrays são difíceis de aumentar, listas ligadas desenhadas como caixas e setas, e árvores binárias de busca. Tabelas hash e tries vêm depois, para mais adiante."
+        },
+        {
+          "lookFor": "Opcional: por que uma struct pode conter um ponteiro para o próprio tipo (mas não a si mesma), com uma pequena lista ligada montada e percorrida."
+        }
+      ],
+      "objectives": [
+        "Atualizar os ponteiros durante inserções e remoções preservando o restante da estrutura.",
+        "Compare com o passo do push: agora a ordem é a das chamadas. Tire o caso `if (head == NULL)` e rode: o que dá errado com o primeiro valor?"
+      ]
+    }
+  },
+  "challenges": [
+    "printer-queue",
+    "undo-redo",
+    "bst-word-counter"
+  ],
+  "objectives": [
+    "Update links during insertion and removal while retaining the rest of the structure.",
+    "Compare with the push step: now the order is the order of the calls. Remove the `if (head == NULL)` case and run: what goes wrong with the first value?"
+  ],
+  "notebookRevision": 2
+}

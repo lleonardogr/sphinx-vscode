@@ -1,0 +1,39 @@
+{
+  "title": "Recursive decomposition",
+  "topic": "CsRecursion",
+  "order": 2,
+  "challenges": [
+    "cs-recursive-palindrome",
+    "cs-tower-of-hanoi"
+  ],
+  "readings": [
+    {
+      "title": "How Recursion Works: Explained with Flowcharts and a Video",
+      "source": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/news/how-recursion-works-explained-with-flowcharts-and-a-video-de61f40cb7f9/",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "The boxes example and the base case; the code is in JavaScript, but the idea is the same in C#. The article is in English."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Decomposição recursiva",
+      "readings": [
+        {
+          "lookFor": "O exemplo das caixas e o caso base; o código é em JavaScript, mas a ideia é a mesma em C#. O artigo é em inglês."
+        }
+      ],
+      "objectives": [
+        "Acompanhar a divisão de um problema recursivo e a formação do resultado.",
+        "Tente 1, 2 e 4 discos e compare as contagens de movimentos com 2ⁿ − 1."
+      ]
+    }
+  },
+  "objectives": [
+    "Trace how a recursive problem splits into subproblems and returns a result.",
+    "Try 1, 2 and 4 disks and compare the move counts with 2ⁿ − 1."
+  ],
+  "notebookRevision": 2
+}

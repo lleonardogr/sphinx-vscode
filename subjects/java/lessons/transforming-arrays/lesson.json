@@ -1,0 +1,40 @@
+{
+  "title": "Transforming arrays by index",
+  "topic": "Arrays",
+  "order": 2,
+  "challenges": [
+    "reverse-array",
+    "second-largest",
+    "rotate-array"
+  ],
+  "readings": [
+    {
+      "title": "How to Work with Arrays in Java",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-work-with-arrays-in-java",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Creating an array, reading and changing elements by index, its length, and looping over it. Sorting and searching come in the next lesson. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Transformação de arrays por índice",
+      "readings": [
+        {
+          "lookFor": "Criar um array, ler e mudar elementos pelo índice, o tamanho dele, e percorrê-lo. Ordenar e buscar vêm na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ],
+      "objectives": [
+        "Alterar posições com segurança e distinguir uma cópia do array de uma segunda referência.",
+        "Comece o primeiro laço em `i = 0` e leia a exceção. Depois use a ideia do sinalizador para verificar se **todos** os dias passaram de 3.000 (comece-o em `true`)."
+      ]
+    }
+  },
+  "objectives": [
+    "Change positions safely and distinguish an array copy from a second reference.",
+    "Start the first loop at `i = 0` and read the exception. Then use the flag idea to check whether **every** day was over 3,000 (start it at `true`)."
+  ],
+  "notebookRevision": 2
+}

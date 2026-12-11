@@ -1,43 +1,39 @@
 ## In short
 
-A method that can't do its job **throws**: `throw new ArgumentException("message");` stops it and sends the exception up to whoever called, until a `catch` handles it. Your own exception is a class that inherits from `Exception` and passes its message to `base`.
-
-```csharp
-var account = new Account();
-try
-{
-    account.Withdraw(80);
-}
-catch (InsufficientFundsException e)
-{
-    Console.WriteLine($"Error: {e.Message}");
-}
-
-class InsufficientFundsException(int balance, int requested)
-    : Exception($"Insufficient funds: balance {balance}, requested {requested}");
-
-class Account
-{
-    public int Balance { get; private set; } = 70;
-    public void Withdraw(int amount)
-    {
-        if (amount > Balance) throw new InsufficientFundsException(Balance, amount);
-        Balance -= amount;
-    }
-}
-```
-
-**Watch out:** throw **before** changing anything, so a failed operation leaves the object as it was.
+`throw new SomeException("message")` stops the method right there. The exception travels up through every method that called it, ending each one, until a `try` with a matching `catch` handles it, as the slides show. Pick a type that says what went wrong: `ArgumentException` for a bad argument, `InvalidOperationException` for "not now".
 
 <!-- readings -->
 
-## Coming from Java?
+![Withdraw throws, so it ends; Transfer has no catch, so it ends too; main has a catch, handles the exception and goes on](throw-up-the-stack-steps.svg)
 
-The same idea, in each language:
+## 1. throw
 
-| Java | C# |
-|---|---|
-| `throw new IllegalArgumentException("…")` | `throw new ArgumentException("…")` |
-| `void withdraw(int a) throws InsufficientFundsException` | no `throws` clause: C# has no checked exceptions |
-| `class E extends Exception { E(String m) { super(m); } }` | `class E(string m) : Exception(m);` |
-| `Math.addExact(a, b)` | `checked(a + b)` |
+```csharp
+foreach (string text in new[] { "25", "130" })
+{
+    try
+    {
+        Console.WriteLine($"accepted {ParseAge(text)}");
+    }
+    catch (ArgumentException e)
+    {
+        Console.WriteLine(e.Message);
+    }
+}
+
+int ParseAge(string text)
+{
+    int age = int.Parse(text);
+    if (age < 0 || age > 120)
+    {
+        throw new ArgumentException($"Out of range: {age}");
+    }
+    return age;
+}
+```
+
+🧪 **Try it:** add `"abc"` to the array: which exception is it, and why isn't it caught? Add a `catch` for it.
+
+## Practice
+
+- Insufficient Funds (Custom Exception)

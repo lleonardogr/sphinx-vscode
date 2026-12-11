@@ -1,33 +1,27 @@
 ## In short
 
-A loop inside another runs **completely** for each round of the outer one. The outer loop usually picks a row and the inner one walks across it.
+For every round of the outer loop, the inner loop starts over and runs to the end. With 3 rows and 4 columns, the inner body runs 12 times. The slides show a triangle, where the inner limit grows with the row.
+
+<!-- readings -->
+
+![For each row, the inner loop prints row stars: 1, then 2, then 3, six stars in all](nested-loops-steps.svg)
+
+## 1. Rows and columns
 
 ```csharp
 for (int row = 1; row <= 3; row++)
 {
-    for (int col = 1; col <= row; col++)
+    for (int col = 1; col <= 4; col++)
     {
-        Console.Write("*");
+        Console.Write($"{row * col,4}");
     }
-    Console.WriteLine();     // end the row
+    Console.WriteLine();
 }
-// *
-// **
-// ***
 ```
 
-`Console.Write` keeps printing on the same line; `Console.WriteLine()` ends it. The inner loop's limit can depend on the outer variable, as `col <= row` does.
+🧪 **Try it:** change the inner limit to `col <= row`, then to `col <= 4 - row`. `{x,4}` pads each number to 4 columns: try `{x,2}`.
 
-**Watch out:** give the inner loop its own variable (`col`, not `row` again), and end each line **after** the inner loop.
+## Practice
 
-<!-- readings -->
-
-## Coming from Java?
-
-The same idea, in each language:
-
-| Java | C# |
-|---|---|
-| `IO.print("*")` / `IO.println()` | `Console.Write("*")` / `Console.WriteLine()` |
-| `break outer;` with a label | no labelled break: use a `bool` or `return` |
-| `"%3d".formatted(x)` | `$"{x,3}"` |
+- Multiplication Table
+- Number Pyramid

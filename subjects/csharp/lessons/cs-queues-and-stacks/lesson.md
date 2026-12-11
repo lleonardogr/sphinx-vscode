@@ -1,31 +1,30 @@
 ## In short
 
-A **`Queue<T>`** is a line: `Enqueue` joins at the back, `Dequeue` leaves from the front (first in, first out). A **`Stack<T>`** is a pile: `Push` puts on top, `Pop` takes from the top (last in, first out). Both have `Peek` to look without removing, and `Count`.
+A `Queue<T>` serves things in the order they arrived: help desks, print jobs, tasks waiting their turn. `Enqueue` adds at the back, `Dequeue` removes the front, `Peek` looks at the front. A `foreach` (or `string.Join`) goes from front to back. The slides show both collections.
+
+<!-- readings -->
+
+![A queue ana bia caio loses ana from the front; a stack a b c loses c from the top](queue-stack-steps.svg)
+
+## 1. Queue: first in, first out
 
 ```csharp
 var line = new Queue<string>();
 line.Enqueue("ana");
 line.Enqueue("bia");
-Console.WriteLine(line.Dequeue());   // ana
-var undo = new Stack<string>();
-undo.Push("type a");
-undo.Push("type b");
-Console.WriteLine(undo.Pop());       // type b
-if (line.TryDequeue(out string next)) Console.WriteLine(next);   // bia
+line.Enqueue("caio");
+Console.WriteLine($"waiting: {string.Join(", ", line)}");
+Console.WriteLine($"serving {line.Dequeue()}");
+Console.WriteLine($"next: {line.Peek()}, {line.Count} left");
+while (line.TryDequeue(out string person))
+{
+    Console.WriteLine($"serving {person}");
+}
+Console.WriteLine(line.Count);
 ```
 
-**Watch out:** `Dequeue`, `Pop` and `Peek` throw on an empty collection; check `Count` or use `TryDequeue` / `TryPop`.
+🧪 **Try it:** call `line.Dequeue()` once more at the end and read the exception.
 
-<!-- readings -->
+## Practice
 
-## Coming from Java?
-
-The same idea, in each language:
-
-| Java | C# |
-|---|---|
-| `Queue<String> q = new ArrayDeque<>();` | `var q = new Queue<string>();` |
-| `q.offer(x)` / `q.poll()` (null when empty) | `q.Enqueue(x)` / `q.TryDequeue(out var x)` |
-| `Deque<Character> s = new ArrayDeque<>();` | `var s = new Stack<char>();` |
-| `s.push(x)` / `s.pop()` / `s.peek()` | `s.Push(x)` / `s.Pop()` / `s.Peek()` |
-| `PriorityQueue<E>` | `PriorityQueue<TElement, TPriority>` |
+- Ticket Queue (Queue)

@@ -1,14 +1,34 @@
 {
-  "title": "Dynamic Memory",
+  "title": "Growing a buffer",
   "topic": "CMemory",
   "order": 1,
   "requires": [
     "CPointers"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Expansão de um buffer",
+      "objectives": [
+        "Expandir um buffer alocado preservando seu conteúdo.",
+        "Mude `n` para 12 e rode: o tamanho agora é só uma variável."
+      ],
+      "readings": [
+        {
+          "lookFor": "malloc e free, conferência de erros, calloc e realloc, inclusive \"Reading in Lines of Arbitrary Length\", que é o desafio Longest Line quase linha por linha."
+        },
+        {
+          "lookFor": "Opcional: de \"Copying and malloc\" até \"Garbage Values\": por que copiar um ponteiro não copia a string, e a pilha e o heap numa figura."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "unknown-count",
+    "longest-line"
+  ],
   "objectives": [
-    "Allocate memory whose size is known only while the program runs, with malloc and calloc, check for NULL, and free it.",
-    "Grow a buffer with realloc, doubling its capacity, and explain why the old pointer must not be used afterwards.",
-    "Build arrays of rows with different lengths, or one block indexed by row and column."
+    "Grow an allocated buffer while preserving its contents.",
+    "Change `n` to 12 and run: the size is just a variable now."
   ],
   "readings": [
     {
@@ -30,22 +50,5 @@
       "lookFor": "Optional: from \"Copying and malloc\" to \"Garbage Values\": why copying a pointer doesn't copy the string, and the stack and the heap in a picture."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Memória dinâmica",
-      "objectives": [
-        "Alocar memória cujo tamanho só se conhece durante a execução, com malloc e calloc, conferir NULL e liberá-la.",
-        "Aumentar um buffer com realloc, dobrando a capacidade, e explicar por que o ponteiro antigo não pode mais ser usado.",
-        "Montar arrays de linhas com tamanhos diferentes, ou um bloco só indexado por linha e coluna."
-      ],
-      "readings": [
-        {
-          "lookFor": "malloc e free, conferência de erros, calloc e realloc, inclusive \"Reading in Lines of Arbitrary Length\", que é o desafio Longest Line quase linha por linha."
-        },
-        {
-          "lookFor": "Opcional: de \"Copying and malloc\" até \"Garbage Values\": por que copiar um ponteiro não copia a string, e a pilha e o heap numa figura."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

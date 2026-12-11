@@ -1,19 +1,30 @@
 {
-  "title": "Arrays",
+  "title": "Traversing and counting",
   "topic": "Arrays",
   "order": 1,
   "challenges": [
     "array-sum",
     "array-max-min",
-    "reverse-array",
     "count-occurrences",
-    "above-average",
-    "second-largest",
-    "rotate-array"
+    "above-average"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Percorrer e contar em arrays",
+      "objectives": [
+        "Percorrer um array para calcular uma soma, contagem ou máximo.",
+        "Crie um `double[]` com 3 preços e imprima. O que as caixas vazias de `new String[3]` guardam? (`null`: nenhum texto ainda.)"
+      ],
+      "readings": [
+        {
+          "lookFor": "Criar um array, ler e mudar elementos pelo índice, o tamanho dele, e percorrê-lo. Ordenar e buscar vêm na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Create an array, fill it and go through it with for and for-each.",
-    "Use indexes to compare neighbours or move values around, without going past the end."
+    "Traverse an array to accumulate a sum, count or maximum.",
+    "Create a `double[]` with 3 prices and print it. What do the empty boxes of `new String[3]` hold? (`null`: no text yet.)"
   ],
   "readings": [
     {
@@ -26,18 +37,5 @@
       "lookFor": "Creating an array, reading and changing elements by index, its length, and looping over it. Sorting and searching come in the next lesson. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Arrays",
-      "objectives": [
-        "Criar um array, preenchê-lo e percorrê-lo com for e for-each.",
-        "Usar índices para comparar vizinhos ou mover valores, sem passar do fim."
-      ],
-      "readings": [
-        {
-          "lookFor": "Criar um array, ler e mudar elementos pelo índice, o tamanho dele, e percorrê-lo. Ordenar e buscar vêm na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,0 +1,38 @@
+{
+  "title": "Sharing behavior with abstract classes",
+  "topic": "CsOOP",
+  "order": 7,
+  "challenges": [
+    "cs-notifications-abstract-class"
+  ],
+  "readings": [
+    {
+      "title": "Interfaces: define behavior for multiple types",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read up to \"Interface summary\"; skip default interface members for now. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Comportamento compartilhado em classes abstratas",
+      "readings": [
+        {
+          "lookFor": "Leia até \"Resumo de interfaces\"; pule os membros de interface padrão por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Escolher entre uma classe base compartilhada e uma interface.",
+        "Implementar uma operação comum a objetos com comportamentos diferentes."
+      ]
+    }
+  },
+  "objectives": [
+    "Choose between a shared base class and an interface.",
+    "Implement a common operation for objects with different behavior."
+  ],
+  "notebookRevision": 2
+}

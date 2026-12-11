@@ -1,25 +1,23 @@
 ## In short
 
-`collect(...)` is the terminal operation that builds a container from a stream, and the **Collectors** class makes the common ones: `joining`, `toSet`, `toMap`, `groupingBy` and `partitioningBy`.
+`collect(...)` is the terminal operation that builds a container from the stream's items. `Collectors.toSet()` drops repeats, `Collectors.toCollection(TreeSet::new)` picks the kind of collection, and `Collectors.joining(", ", "[", "]")` glues Strings with a separator (and an optional start and end).
 
-```java
-void main() {
-    List<String> cities = List.of("Lima", "Lisbon", "Paris", "Porto", "Rome");
-    IO.println(cities.stream().collect(Collectors.joining(", ")));
-    Map<Character, List<String>> byLetter = cities.stream()
-            .collect(Collectors.groupingBy(c -> c.charAt(0)));
-    IO.println(byLetter);          // {P=[Paris, Porto], R=[Rome], L=[Lima, Lisbon]}
-    Map<Boolean, Long> short4 = cities.stream()
-            .collect(Collectors.partitioningBy(c -> c.length() <= 4, Collectors.counting()));
-    IO.println(short4);            // {false=3, true=2}
-
-    List<List<Integer>> rows = List.of(List.of(1, 2), List.of(3));
-    IO.println(rows.stream().flatMap(List::stream).toList());   // [1, 2, 3]
-}
-```
-
-`groupingBy` gives a map from each key to its items; a second collector, such as `counting()`, turns each group into something else.
-
-**Watch out:** `toMap` throws an exception when two items have the same key, unless you say how to merge them.
+`Collectors.toMap(keyFunction, valueFunction)` builds a map with one entry per item. Two items with the same key make it throw an `IllegalStateException`, unless a third argument says how to merge their values.
 
 <!-- readings -->
+
+## 1. collect: lists, sets and Strings
+
+```java
+List<String> tags = List.of("java", "c", "java", "sql", "c");
+Set<String> unique = tags.stream().collect(Collectors.toCollection(TreeSet::new));
+IO.println(unique);
+String line = tags.stream().distinct().collect(Collectors.joining(" | ", "<", ">"));
+IO.println(line);
+```
+
+🧪 **Try it:** join the tags in upper case, separated by commas, with no start or end.
+
+## Practice
+
+- Group Words by Length

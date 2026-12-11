@@ -1,0 +1,38 @@
+{
+  "title": "Method overloading",
+  "topic": "CsMethods",
+  "order": 3,
+  "challenges": [
+    "cs-overloaded-area"
+  ],
+  "readings": [
+    {
+      "title": "Local functions",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/local-functions",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read up to \"Local function syntax\"; then, in the Methods page, the overloading example. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Sobrecarga de métodos",
+      "readings": [
+        {
+          "lookFor": "Leia até \"Sintaxe de função local\"; depois, na página de métodos, o exemplo de sobrecarga. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Prever qual sobrecarga uma chamada seleciona a partir dos argumentos.",
+        "Acrescente um quarto `Area` para um quadrado que recebe um lado `int`, e chame `Shapes.Area(3)`: qual roda?"
+      ]
+    }
+  },
+  "objectives": [
+    "Predict which overload a call selects from its arguments.",
+    "Add a fourth `Area` for a square that takes an `int` side, and call `Shapes.Area(3)`: which one runs?"
+  ],
+  "notebookRevision": 2
+}

@@ -1,32 +1,32 @@
 ## In short
 
-Arrays have a size fixed when you write the code. When the size comes from the data, ask for memory while the program runs: `malloc(bytes)` returns a pointer to a new block on the **heap**, or `NULL` when there is none. The block lasts until you `free` it, even after the function that made it returns.
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-int main(void) {
-    int capacity = 4, count = 0, value;
-    int *values = malloc(capacity * sizeof *values);
-    if (values == NULL) return 1;
-    while (scanf("%d", &value) == 1) {
-        if (count == capacity) {                 // full: double it
-            capacity *= 2;
-            int *bigger = realloc(values, capacity * sizeof *values);
-            if (bigger == NULL) { free(values); return 1; }
-            values = bigger;
-        }
-        values[count++] = value;
-    }
-    printf("%d numbers\n", count);
-    free(values);
-    return 0;
-}
-```
-
-`realloc` may move the block, so keep using the pointer it returns.
-
-**Watch out:** after `free(p)`, `p` still holds the old address. Using it, or freeing it twice, is undefined behavior; memory checks catch it.
+An array's size is fixed when you write the code, and a local array disappears when its function returns. Both are a problem when the size comes from the data (how many numbers will the user type?) or when the data must outlive the function. The answer is the **heap**: a big area where the program asks for blocks while it runs, and gives them back when it's done.
 
 <!-- readings -->
+
+![malloc reserves a block in the heap, realloc grows it (maybe moving it), and free gives it back while the pointer keeps the old address until it is set to NULL](malloc-steps.svg)
+
+## 1. Why ask for memory while running?
+
+```c
+int n = 5;                              // imagine this came from the input
+int *squares = malloc(n * sizeof *squares);
+if (squares == NULL) {
+    return 1;                           // no memory: give up
+}
+for (int i = 0; i < n; i++) {
+    squares[i] = i * i;                 // used just like an array
+}
+for (int i = 0; i < n; i++) {
+    printf("%d ", squares[i]);
+}
+printf("\n");
+free(squares);                          // give it back
+```
+
+🧪 **Try it:** change `n` to 12 and run: the size is just a variable now.
+
+## Practice
+
+- Unknown Count
+- Longest Line

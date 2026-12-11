@@ -1,0 +1,40 @@
+{
+  "title": "Converting input and units",
+  "topic": "CsBasics",
+  "order": 3,
+  "challenges": [
+    "cs-temperature-converter",
+    "cs-time-converter",
+    "cs-split-the-bill"
+  ],
+  "readings": [
+    {
+      "title": "Work with Numbers: Introductory tutorial",
+      "source": "Microsoft Learn (A tour of C#)",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/numbers-in-csharp",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "Integer math, the order of operations, then \"Work with the double type\". You can skip the decimal type for now. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Conversão de entradas e unidades",
+      "readings": [
+        {
+          "lookFor": "Matemática com inteiros, a ordem das operações, depois \"Trabalhar com o tipo double\". Pode pular o tipo decimal por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Converter quantidades usando divisão, resto e arredondamento.",
+        "Preveja os dois números antes. Depois acrescente `total /= 4;` e imprima: o resultado é inteiro?"
+      ]
+    }
+  },
+  "objectives": [
+    "Convert quantities with division, remainders and rounding.",
+    "Predict the two numbers first. Then add `total /= 4;` and print it: is the result a whole number?"
+  ],
+  "notebookRevision": 2
+}

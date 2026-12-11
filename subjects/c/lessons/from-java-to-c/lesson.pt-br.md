@@ -1,29 +1,32 @@
 ## Em resumo
 
-O C não tem classes nem `String` ou `boolean` embutidos: um programa é feito de funções, começando em `int main(void)`. `#include <stdio.h>` traz o `scanf` e o `printf`. Uma string de formato diz o que ler ou imprimir: `%d` um `int`, `%f` um `double` (`%lf` no `scanf`), `%c` um `char`.
+Um programa em C não tem classe em volta: ele é um conjunto de **funções**, e começa no `main`. `#include <stdio.h>` traz as funções padrão de entrada e saída, como o `printf`. O `main` devolve um `int` para o sistema operacional: `0` quer dizer "tudo certo".
+
+int main(void) {
+    printf("Olá!\n");
+    return 0;
+}
+```
+
+<!-- readings -->
+
+![O hello.c é pré-processado, compilado e ligado pelo gcc em código de máquina, que a CPU roda direto, ao contrário do bytecode do Java na JVM](compile-steps.pt-br.svg)
+
+## 1. O formato de um programa em C
 
 ```c
 #include <stdio.h>
 
 int main(void) {
-    int qty;
-    double price;
-    if (scanf("%d %lf", &qty, &price) != 2) {   // quantos valores ele leu
-        printf("entrada inválida\n");
-        return 1;
-    }
-    printf("%3d x %7.2f\n", qty, price);   // largura 3; largura 7 com 2 casas
-    switch (qty) {
-        case 1:  printf("single\n"); break;
-        case 2:  printf("pair\n");   break;
-        default: printf("many\n");
-    }
+    printf("Olá do C!\n");
+    printf("Mesma ");
+    printf("linha\n");
     return 0;
 }
 ```
 
-Um `char` é um número pequeno (`'A' + 2` é `'C'`), `7 / 2` é `3`, e um valor `unsigned` dá a volta depois do seu máximo. Um `case` sem `break` cai no seguinte.
+🧪 **Experimente:** tire o `\n` do primeiro `printf` e rode. Nas próximas células, instruções soltas são rodadas dentro de um `main` para você, com os `#include` de costume.
 
-**Cuidado:** o `scanf` precisa do endereço de cada variável: `scanf("%d", &qty)`. Sem o `&` o programa compila, e depois escreve onde não devia.
+## Pratique
 
-<!-- readings -->
+- Linha do recibo

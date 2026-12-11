@@ -1,12 +1,36 @@
 {
-  "title": "Logic and Bitwise Operations",
+  "title": "Gates and binary addition",
   "topic": "Logic",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Portas lógicas e adição binária",
+      "objectives": [
+        "Calcular a soma e o transporte a partir das saídas de portas lógicas.",
+        "Acrescente uma coluna NAND, `1 - (a & b)`. Qual linha é o único 0? (Toda outra porta pode ser montada só com NAND.)",
+        "Some 15 e 1: por quantas voltas o vai-um viaja? Por que somar 0 não leva nenhuma?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Como transistores viram as portas NOT, AND e OR, a tabela-verdade de cada uma, e como o XOR é construído com as outras três."
+        },
+        {
+          "lookFor": "Jogue os primeiros níveis: construa NOT, AND, OR e XOR com portas NAND, depois um meio somador e um somador completo. Seu progresso fica salvo no navegador."
+        },
+        {
+          "lookFor": "O que &, |, ^, ~, << e >> fazem com cada par de bits nos exemplos em binário, e por que ~5 é -6. O resumo aqui mostra como usá-los como máscaras."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "parity-bit",
+    "ripple-carry-adder"
+  ],
   "objectives": [
-    "Evaluate logic gates and read and write truth tables",
-    "Simplify a condition with De Morgan's laws",
-    "Use bit masks to test, set, clear and flip bits",
-    "Explain how XOR and AND gates add binary numbers"
+    "Compute a sum and a carry from the outputs of logic gates.",
+    "Add a NAND column, `1 - (a & b)`. Which row is the only 0? (Every other gate can be built from NAND alone.)",
+    "Add 15 and 1: how many rounds does the carry travel? Why does adding 0 take none?"
   ],
   "readings": [
     {
@@ -37,26 +61,5 @@
       "lookFor": "What &, |, ^, ~, << and >> do to each pair of bits in the binary examples, and why ~5 is -6. The summary here shows how to use them as masks."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Lógica e operações bit a bit",
-      "objectives": [
-        "Avaliar portas lógicas e ler e escrever tabelas-verdade",
-        "Simplificar uma condição com as leis de De Morgan",
-        "Usar máscaras de bits para testar, ligar, desligar e inverter bits",
-        "Explicar como as portas XOR e AND somam números binários"
-      ],
-      "readings": [
-        {
-          "lookFor": "Como transistores viram as portas NOT, AND e OR, a tabela-verdade de cada uma, e como o XOR é construído com as outras três."
-        },
-        {
-          "lookFor": "Jogue os primeiros níveis: construa NOT, AND, OR e XOR com portas NAND, depois um meio somador e um somador completo. Seu progresso fica salvo no navegador."
-        },
-        {
-          "lookFor": "O que &, |, ^, ~, << e >> fazem com cada par de bits nos exemplos em binário, e por que ~5 é -6. O resumo aqui mostra como usá-los como máscaras."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

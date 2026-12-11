@@ -1,15 +1,34 @@
 {
-  "title": "Linked Data Structures",
+  "title": "Nodes and list traversal",
   "topic": "CLinked",
   "order": 1,
   "requires": [
     "CStructs",
     "CMemory"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Nós e percurso de listas",
+      "objectives": [
+        "Alocar nós, conectá-los e acompanhar um percurso.",
+        "Insira um nó `x` com valor 6 entre `a` e `b` mudando só ponteiros: `x.next = &b; a.next = &x;`."
+      ],
+      "readings": [
+        {
+          "lookFor": "De \"Data Structures\" até \"Trees\": filas e pilhas, por que arrays são difíceis de aumentar, listas ligadas desenhadas como caixas e setas, e árvores binárias de busca. Tabelas hash e tries vêm depois, para mais adiante."
+        },
+        {
+          "lookFor": "Opcional: por que uma struct pode conter um ponteiro para o próprio tipo (mas não a si mesma), com uma pequena lista ligada montada e percorrida."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "rpn-calculator"
+  ],
   "objectives": [
-    "Build a linked list from nodes allocated with malloc, each pointing to the next, and insert, remove and free nodes safely.",
-    "Use linked lists as stacks and queues, and doubly linked lists to move both ways.",
-    "Store and find values in a binary search tree, and print them in order with a recursive walk."
+    "Allocate nodes, connect them and trace a traversal.",
+    "Insert a node `x` with value 6 between `a` and `b` by changing only pointers: `x.next = &b; a.next = &x;`."
   ],
   "readings": [
     {
@@ -31,22 +50,5 @@
       "lookFor": "Optional: why a struct can contain a pointer to its own type (but not itself), with a small linked list built and walked."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Estruturas encadeadas",
-      "objectives": [
-        "Montar uma lista ligada com nós alocados com malloc, cada um apontando para o próximo, e inserir, remover e liberar nós com segurança.",
-        "Usar listas ligadas como pilhas e filas, e listas duplamente ligadas para andar nos dois sentidos.",
-        "Guardar e achar valores numa árvore binária de busca, e imprimi-los em ordem com um percurso recursivo."
-      ],
-      "readings": [
-        {
-          "lookFor": "De \"Data Structures\" até \"Trees\": filas e pilhas, por que arrays são difíceis de aumentar, listas ligadas desenhadas como caixas e setas, e árvores binárias de busca. Tabelas hash e tries vêm depois, para mais adiante."
-        },
-        {
-          "lookFor": "Opcional: por que uma struct pode conter um ponteiro para o próprio tipo (mas não a si mesma), com uma pequena lista ligada montada e percorrida."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

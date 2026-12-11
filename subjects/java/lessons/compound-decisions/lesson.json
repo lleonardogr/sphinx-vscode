@@ -1,0 +1,41 @@
+{
+  "title": "Combining classification rules",
+  "topic": "Conditionals",
+  "order": 2,
+  "challenges": [
+    "largest-of-three",
+    "leap-year",
+    "triangle-classifier",
+    "shipping-cost"
+  ],
+  "readings": [
+    {
+      "title": "How to Use Conditional Statements in Java",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-use-conditional-statements-in-java",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "if, else if and else, with the examples of grades. The switch section comes in the next lesson. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Combinação de regras de classificação",
+      "readings": [
+        {
+          "lookFor": "if, else if e else, com os exemplos de notas. A seção de switch vem na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ],
+      "objectives": [
+        "Combinar condições e testar os valores dos dois lados de um limite de classificação.",
+        "Ponha `student` em `false` e preveja as três primeiras linhas. Depois apague `count != 0 && ` do `if` e rode: a divisão por zero quebra, porque nada mais a impede."
+      ]
+    }
+  },
+  "objectives": [
+    "Combine conditions and test values on either side of a classification boundary.",
+    "Set `student` to `false` and predict the first three lines. Then delete `count != 0 && ` from the `if` and run: the division by zero crashes, because nothing stops it anymore."
+  ],
+  "notebookRevision": 2
+}

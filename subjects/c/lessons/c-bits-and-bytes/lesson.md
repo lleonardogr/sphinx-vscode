@@ -1,30 +1,36 @@
 ## In short
 
-C works directly on the bits of integers: `&` (and), `|` (or), `^` (xor), `~` (not), `<<` and `>>` (shifts). Use **unsigned** fixed-width types from `<stdint.h>`, such as `uint32_t`: their size is certain, and their shifts are fully defined.
+Every integer is stored as bits. C lets you write numbers in hexadecimal (`0x2A`), where each hex digit is exactly 4 bits, and print them with `%X`. `%08X` pads with zeros to 8 digits. There's no `printf` code for binary, so the cell below defines a small `print_bits`.
+
+Don't confuse them with `&&` and `||`, which work on whole true/false values.
+
+<!-- readings -->
+
+## 1. Seeing the bits
 
 ```c
-#include <stdio.h>
 #include <stdint.h>
-#include <string.h>
+#include <stdio.h>
+
+void print_bits(uint8_t v) {
+    for (int i = 7; i >= 0; i--) {
+        putchar((v >> i) & 1 ? '1' : '0');
+    }
+}
 
 int main(void) {
-    uint32_t flags = 0;
-    flags |= 1u << 3;                     // set bit 3
-    flags ^= 1u << 0;                     // flip bit 0
-    int bit3 = (flags >> 3) & 1;          // read bit 3
-    flags &= ~(1u << 0);                  // clear bit 0
-    printf("%u %d\n", (unsigned) flags, bit3);   // 8 1
-
-    float f = 1.0f;
-    uint32_t bits;
-    memcpy(&bits, &f, sizeof bits);       // the float's own bits
-    printf("0x%08X\n", (unsigned) bits); // 0x3F800000
+    uint8_t values[] = {5, 0x2A, 255, 128};
+    for (size_t i = 0; i < sizeof values / sizeof values[0]; i++) {
+        printf("%3d = 0x%02X = ", values[i], values[i]);
+        print_bits(values[i]);
+        printf("\n");
+    }
     return 0;
 }
 ```
 
-A **mask** selects a field: `(value >> 5) & 0x3F` takes the 6 bits that start at bit 5.
+🧪 **Try it:** add `0x0F` and `0xF0` to the array: each hex digit is one group of 4 bits.
 
-**Watch out:** shift only unsigned values, by less than their width: other shifts are undefined behavior or depend on the compiler.
+## Practice
 
-<!-- readings -->
+- Count the Bits

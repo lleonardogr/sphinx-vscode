@@ -1,31 +1,32 @@
 ## Em resumo
 
-Um **record** é uma classe para dados: `record Point(int X, int Y);` escreve o construtor, as propriedades, o `ToString` e a **igualdade por valor** (dois pontos com o mesmo X e Y são `==`). Um **enum** dá nome a um conjunto fixo de valores, cada um um número por baixo. Classes comuns comparam por **referência**: dois objetos separados são diferentes, a não ser que você sobrescreva `Equals` e `GetHashCode`.
+Um **record posicional**, `record Point(int X, int Y);`, é uma classe inteira numa linha: construtor, propriedades só de leitura, um `ToString` legível e igualdade por valor. Records não mudam depois de criados; `with` faz uma cópia com alguns valores trocados. Acrescente métodos entre chaves.
 
-```csharp
-var a = new Point(1, 2);
-var b = a with { Y = 5 };          // uma cópia com uma mudança
-Console.WriteLine(a == new Point(1, 2));   // True
-Console.WriteLine(b);                      // Point { X = 1, Y = 5 }
-Coin c = Coin.Dime;
-Console.WriteLine((int)c);                 // 10
-
-record Point(int X, int Y);
-enum Coin { Penny = 1, Nickel = 5, Dime = 10 }
-```
-
-**Cuidado:** um tipo usado como valor de `HashSet` ou chave de `Dictionary` precisa de `Equals` e `GetHashCode` que concordem.
+Para uma classe comum, `==` pergunta "o mesmo objeto?". Sobrescreva `Equals(object)` e `GetHashCode()` para comparar por valor, assim `HashSet` e `Dictionary` tratam objetos iguais como um só; `HashCode.Combine(x, y)` monta o hash. Records fazem isso para você. Uma `struct` é um **tipo de valor**: atribuí-la copia o valor inteiro, então não existe objeto compartilhado.
 
 <!-- readings -->
 
-## Vindo do Java?
+![Dois objetos de classe com os mesmos valores não são iguais, o mesmo objeto é, e dois records com os mesmos valores são iguais](equality-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Records
 
-| Java | C# |
-|---|---|
-| `record Point(int x, int y) {}` imprime `Point[x=1, y=2]` | `record Point(int X, int Y);` imprime `Point { X = 1, Y = 2 }` |
-| `p.equals(q)` para records | `p == q` compara os valores |
-| enums com campos e construtores | enums são números com nome: `Dime = 10` |
-| `equals` / `hashCode`, `Objects.hash(x, y)` | `Equals` / `GetHashCode`, `HashCode.Combine(x, y)` |
-| sem tipos de valor próprios | `struct`: copiado na atribuição |
+```csharp
+var a = new Point(1, 2);
+var b = new Point(4, 6);
+Console.WriteLine(a);
+Console.WriteLine($"distância: {a.DistanceTo(b)}");
+var moved = a with { X = 4, Y = 6 };
+Console.WriteLine(moved == b);
+
+record Point(int X, int Y)
+{
+    public double DistanceTo(Point other) => Math.Sqrt(Math.Pow(other.X - X, 2) + Math.Pow(other.Y - Y, 2));
+}
+```
+
+🧪 **Experimente:** tente `a.X = 10;` e leia o erro. Depois ponha dois pontos iguais num `HashSet<Point>` e imprima o `Count`.
+
+## Pratique
+
+- Pontos como records
+- Pontos iguais (Equals e GetHashCode)

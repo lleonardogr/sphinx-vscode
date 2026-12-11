@@ -1,30 +1,27 @@
 ## Em resumo
 
-`Split` corta uma string num array, `string.Join` cola um array de volta, `Trim` tira espaços das pontas, e `Contains`, `IndexOf`, `StartsWith`, `Replace`, `ToUpper` e `ToLower` resolvem quase tudo. Um **intervalo** pega um pedaço: `s[1..4]` são os índices de 1 a 3.
+`Split(' ')` corta em cada espaço, então espaços a mais deixam pedaços vazios; acrescente `StringSplitOptions.RemoveEmptyEntries` para descartá-los. `string.Join(separador, itens)` faz o contrário. `Trim()` tira os espaços do começo e do fim. Os slides acompanham uma linha bagunçada.
 
-```csharp
-string line = "  ana  bia carla ";
-string[] names = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-Console.WriteLine(string.Join(", ", names));   // ana, bia, carla
-string word = "hello";
-Console.WriteLine(word[..1].ToUpper() + word[1..]);   // Hello
-var sb = new StringBuilder();       // using System.Text;
-for (int i = 0; i < 3; i++) sb.Append(i).Append(';');
-Console.WriteLine(sb);              // 0;1;2;
-```
-
-**Cuidado:** `+=` numa string copia o texto todo a cada vez; num laço longo, use um `StringBuilder`.
+`Contains`, `StartsWith`, `EndsWith` e `IndexOf` (a posição, ou `-1`) buscam numa string. Um **intervalo** `s[a..b]` pega os índices de `a` até `b - 1`; `s[..3]` são os três primeiros caracteres e `s[3..]` o resto. `Replace(antigo, novo)` troca todas as ocorrências.
 
 <!-- readings -->
 
-## Vindo do Java?
+![Cortar "  ana  bia carla " em cada espaço deixa pedaços vazios, RemoveEmptyEntries os descarta, e string.Join cola ana, bia, carla com vírgulas](split-join-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Split, Join e Trim
 
-| Java | C# |
-|---|---|
-| `s.split(" +")` (uma regex) | `s.Split(' ', StringSplitOptions.RemoveEmptyEntries)` |
-| `String.join(", ", list)` | `string.Join(", ", list)` |
-| `s.substring(1, 4)` | `s[1..4]` ou `s.Substring(1, 3)` (início, **tamanho**) |
-| `s.isEmpty()`, `s.isBlank()` | `s == ""`, `string.IsNullOrWhiteSpace(s)` |
-| `StringBuilder sb = new StringBuilder();` | `var sb = new StringBuilder();` (`using System.Text;`) |
+```csharp
+string line = "  ana  bia carla ";
+Console.WriteLine(line.Split(' ').Length);
+string[] names = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+Console.WriteLine(names.Length);
+Console.WriteLine(string.Join(", ", names));
+Console.WriteLine($"[{line.Trim()}]");
+```
+
+🧪 **Experimente:** corte `"a,b,,c"` nas vírgulas, com e sem `RemoveEmptyEntries`. Depois junte `names` com `" | "`.
+
+## Pratique
+
+- Iniciais
+- Letras iniciais maiúsculas

@@ -25,6 +25,11 @@
       "type": "number",
       "description": "Position among the unit's lessons."
     },
+    "notebookRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Increment to offer a fresh notebook copy while preserving previous revisions."
+    },
     "minutes": {
       "type": "number",
       "description": "Reading time. Defaults to an estimate from the text."

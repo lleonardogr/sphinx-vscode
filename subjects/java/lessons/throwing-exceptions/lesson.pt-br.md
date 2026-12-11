@@ -1,30 +1,37 @@
 ## Em resumo
 
-Os seus métodos também podem **lançar**: `throw new IllegalArgumentException("motivo")` para o método quando ele recebe um valor com que não consegue trabalhar. A exceção sobe para quem chamou, depois para quem chamou esse, até algum `catch` tratá-la. A sua própria exceção é uma classe que `extends Exception` (quem chama precisa capturá-la ou declarar `throws`) ou `extends RuntimeException` (não precisa).
+Os seus métodos também podem lançar. Quando um método recebe um valor com que não consegue trabalhar, `throw new IllegalArgumentException("motivo")` o interrompe ali mesmo, em vez de devolver uma resposta errada. Quem chamou decide o que fazer, com um `try`.
+
+Uma exceção é um objeto de uma classe, então você pode criar a sua para problemas específicos do seu programa. Estenda `RuntimeException`, e quem chama não é obrigado a capturá-la. Estenda `Exception`, e ela passa a ser **verificada**: todo método que pode lançá-la precisa dizer `throws` no cabeçalho, e o compilador obriga quem chama a tratá-la.
+
+<!-- readings -->
+
+## 1. throw: recusando um valor ruim
 
 ```java
-class NegativeAgeException extends Exception {
-    NegativeAgeException(int age) {
-        super("a idade não pode ser negativa: " + age);
+double average(int[] values) {
+    if (values.length == 0) {
+        throw new IllegalArgumentException("nenhum valor para a média");
     }
-}
-
-int checkedAge(int age) throws NegativeAgeException {
-    if (age < 0) {
-        throw new NegativeAgeException(age);
+    int total = 0;
+    for (int v : values) {
+        total += v;
     }
-    return age;
+    return (double) total / values.length;
 }
 
 void main() {
+    IO.println(average(new int[] {7, 8, 9}));
     try {
-        IO.println(checkedAge(Integer.parseInt(IO.readln())));
-    } catch (NegativeAgeException e) {
-        IO.println(e.getMessage());
+        IO.println(average(new int[] {}));
+    } catch (IllegalArgumentException e) {
+        IO.println("Não deu para calcular: " + e.getMessage());
     }
 }
 ```
 
-**Cuidado:** lance onde o problema é encontrado, e capture onde você sabe o que fazer com ele.
+🧪 **Experimente:** tire o `if` com o `throw` e rode: o que a média de nada dá agora? O que é melhor, uma exceção ou um número estranho?
 
-<!-- readings -->
+## Pratique
+
+- Saldo insuficiente (exceção própria)

@@ -1,21 +1,32 @@
 ## In short
 
-An **interface** is a contract: a list of members without bodies. A class that implements it (`class Dog : IAnimal`) must provide all of them, and an `IAnimal` variable can then hold any of those classes. C# interface names start with `I`.
+An interface lists what a type can do, without saying how. Classes that implement it promise to have each member, as `public`. Code written against the interface (`IAnimal a`) works with any class that implements it, even ones written later. The slides show the contract.
+
+<!-- readings -->
+
+![IAnimal lists Name and Sound; Dog and Cow each implement them their own way; code that uses an IAnimal works with both](interface-contract-steps.svg)
+
+## 1. Interfaces
 
 ```csharp
 IAnimal[] zoo = { new Dog(), new Cow() };
-foreach (IAnimal a in zoo) Console.WriteLine($"The {a.Name} says {a.Sound()}");
+foreach (IAnimal a in zoo)
+{
+    Console.WriteLine($"The {a.Name} says {a.Sound()}!");
+}
 
 interface IAnimal
 {
     string Name { get; }
     string Sound();
 }
+
 class Dog : IAnimal
 {
     public string Name => "dog";
     public string Sound() => "Woof";
 }
+
 class Cow : IAnimal
 {
     public string Name => "cow";
@@ -23,19 +34,8 @@ class Cow : IAnimal
 }
 ```
 
-An **abstract class** can also hold fields and finished methods. A class inherits from **one** class but can implement **many** interfaces.
+🧪 **Try it:** add a `Duck`. Then remove `Sound()` from `Cow` and read the error.
 
-**Watch out:** the members a class implements must be `public`.
+## Practice
 
-<!-- readings -->
-
-## Coming from Java?
-
-The same idea, in each language:
-
-| Java | C# |
-|---|---|
-| `interface Animal` | `interface IAnimal` (names start with I) |
-| `class Dog implements Animal` | `class Dog : IAnimal` |
-| `class A extends B implements C, D` | `class A : B, C, D` (the class first) |
-| `Comparable<T>` / `compareTo` | `IComparable<T>` / `CompareTo` |
+- Animals (Interfaces)

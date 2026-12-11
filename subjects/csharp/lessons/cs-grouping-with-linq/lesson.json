@@ -1,16 +1,24 @@
 {
-  "title": "Grouping with LINQ",
+  "title": "Grouping by a key",
   "topic": "CsLinq",
   "order": 3,
   "challenges": [
-    "cs-group-by-length",
-    "cs-pass-or-fail",
-    "cs-word-index"
+    "cs-group-by-length"
   ],
-  "objectives": [
-    "Group elements with GroupBy and ToLookup, and summarize each group.",
-    "Flatten nested sequences with SelectMany, and build dictionaries with ToDictionary."
-  ],
+  "translations": {
+    "pt-br": {
+      "title": "Agrupamento por chave",
+      "readings": [
+        {
+          "lookFor": "Leia as seções de GroupBy e ToLookup, com os exemplos na sintaxe de métodos. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Agrupar valores de entrada por uma chave e examinar o conteúdo de cada grupo.",
+        "Agrupe as palavras pela primeira letra. Depois monte um `Dictionary<string, int>` de contagens com `ToDictionary(g => g.Key, g => g.Count())`."
+      ]
+    }
+  },
   "readings": [
     {
       "title": "Grouping data (C#)",
@@ -22,18 +30,9 @@
       "lookFor": "Read the GroupBy and ToLookup sections, with the method-syntax examples. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Agrupando com LINQ",
-      "objectives": [
-        "Agrupar elementos com GroupBy e ToLookup, e resumir cada grupo.",
-        "Achatar sequências aninhadas com SelectMany, e montar dicionários com ToDictionary."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia as seções de GroupBy e ToLookup, com os exemplos na sintaxe de métodos. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "objectives": [
+    "Group input values by a key and inspect the contents of each group.",
+    "Group the words by their first letter. Then build a `Dictionary<string, int>` of counts with `ToDictionary(g => g.Key, g => g.Count())`."
+  ],
+  "notebookRevision": 2
 }

@@ -1,0 +1,40 @@
+{
+  "title": "Converting input and units",
+  "topic": "Basics",
+  "order": 3,
+  "challenges": [
+    "temperature-converter",
+    "time-converter",
+    "split-the-bill"
+  ],
+  "readings": [
+    {
+      "title": "How to Use Operators in Java",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-how-to-use-operators-in-java",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "The arithmetic operators, then the assignment shortcuts (+=, ++). Notice what / does with two ints. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Conversão de entradas e unidades",
+      "readings": [
+        {
+          "lookFor": "Os operadores aritméticos, depois os atalhos de atribuição (+=, ++). Repare no que o / faz com dois ints. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ],
+      "objectives": [
+        "Converter quantidades usando divisão, resto e arredondamento.",
+        "Preveja os três números antes. Depois acrescente `total /= 4;` e imprima: o resultado é inteiro? Por quê?"
+      ]
+    }
+  },
+  "objectives": [
+    "Convert quantities with division, remainders and rounding.",
+    "Predict the three numbers first. Then add `total /= 4;` and print it: is the result a whole number? Why?"
+  ],
+  "notebookRevision": 2
+}

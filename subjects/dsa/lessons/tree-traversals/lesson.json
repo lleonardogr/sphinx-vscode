@@ -1,0 +1,56 @@
+{
+  "title": "Traversals and prefix trees",
+  "topic": "Trees",
+  "order": 2,
+  "requires": [
+    "Recursion"
+  ],
+  "readings": [
+    {
+      "title": "Binary Search Tree",
+      "source": "VisuAlgo (National University of Singapore)",
+      "url": "https://visualgo.net/en/bst",
+      "type": "interactive",
+      "minutes": 20,
+      "lang": "en",
+      "lookFor": "Insert your own keys, then try Search and the in-order traversal. Insert 1, 2, 3, 4, 5 into an empty tree to see it become a chain, and note what the AVL tree in the same module does to avoid that."
+    },
+    {
+      "title": "Introduction to Tree Algorithms",
+      "source": "USACO Guide",
+      "url": "https://usaco.guide/silver/intro-tree",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "The vocabulary (root, parent, subtree, depth), the three traversal orders, and the Subordinates example: a node's subtree size is one plus its children's, the same idea as a folder's total size. Pick Java in the site's settings to see Java code."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Percursos e árvores de prefixos",
+      "readings": [
+        {
+          "lookFor": "Insira suas próprias chaves e depois experimente Search e o percurso em ordem (inorder). Insira 1, 2, 3, 4, 5 numa árvore vazia para vê-la virar uma corrente, e repare no que a árvore AVL do mesmo módulo faz para evitar isso."
+        },
+        {
+          "lookFor": "O vocabulário (raiz, pai, subárvore, profundidade), as três ordens de percurso e o exemplo Subordinates: o tamanho da subárvore de um nó é um mais o dos filhos, a mesma ideia do tamanho total de uma pasta. Escolha Java nas configurações do site para ver código em Java."
+        }
+      ],
+      "objectives": [
+        "Escolher um percurso para totalizar subárvores ou uma árvore de prefixos para buscar texto.",
+        "Qual percurso imprimiu as chaves ordenadas, e por quê? Onde está a raiz em cada uma das três linhas?",
+        "Acrescente \"cartoon\" e \"dove\". Que prefixos não batem com nada, e por que o intervalo fica aberto em \"x{\"?"
+      ]
+    }
+  },
+  "challenges": [
+    "autocomplete",
+    "folder-sizes"
+  ],
+  "objectives": [
+    "Choose a traversal for subtree totals or a prefix tree for text search.",
+    "Which traversal printed the keys sorted, and why? Where is the root in each of the three lines?",
+    "Add \"cartoon\" and \"dove\". Which prefixes match nothing, and why is the range open at \"x{\"?"
+  ],
+  "notebookRevision": 2
+}

@@ -1,7 +1,7 @@
 {
   "title": "2D Arrays",
   "topic": "CsArrays",
-  "order": 3,
+  "order": 4,
   "challenges": [
     "cs-matrix-sums",
     "cs-tic-tac-toe-winner"

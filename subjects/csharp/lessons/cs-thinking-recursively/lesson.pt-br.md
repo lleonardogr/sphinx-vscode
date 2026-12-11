@@ -1,34 +1,29 @@
 ## Em resumo
 
-Um método **recursivo** resolve um problema chamando **a si mesmo** numa versão menor dele. Todo método recursivo precisa de um **caso base**, pequeno o bastante para responder direto, e de um **caso recursivo** que anda em direção a ele.
-
-```csharp
-Console.WriteLine(Factorial(5));          // 120
-Console.WriteLine(IsPalindrome("level")); // True
-
-long Factorial(int n)
-{
-    if (n <= 1) return 1;                 // caso base
-    return n * Factorial(n - 1);          // problema menor
-}
-
-bool IsPalindrome(string s) =>
-    s.Length <= 1 || (s[0] == s[^1] && IsPalindrome(s[1..^1]));
-```
-
-Cada chamada espera na **pilha de chamadas** até a chamada de baixo voltar.
-
-**Cuidado:** sem caso base, ou com uma chamada que não fica menor, a pilha estoura e o programa quebra.
+Para pensar recursivamente, suponha que o método já funciona para uma entrada menor e use-o: `n! = n × (n − 1)!`. Depois acrescente o caso base que para a corrente: `1! = 1`. Cada chamada espera na pilha de chamadas enquanto a menor roda, e os resultados voltam, como mostram os slides.
 
 <!-- readings -->
 
-## Vindo do Java?
+![Fact(3) chama Fact(2), que chama Fact(1); o caso base devolve 1, depois Fact(2) devolve 2 e Fact(3) devolve 6](recursion-stack-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Caso base e caso recursivo
 
-| Java | C# |
-|---|---|
-| `long factorial(int n)` antes do `main` | `long Factorial(int n)` como função local |
-| `s.substring(1, s.length() - 1)` | `s[1..^1]` |
-| `StackOverflowError` | `StackOverflowException` (não dá para capturar: o processo termina) |
-| sobrecargas para um parâmetro a mais | um parâmetro opcional: `long Factorial(int n, long acc = 1)` |
+```csharp
+Console.WriteLine(Fact(3));
+
+long Fact(int n)
+{
+    Console.WriteLine($"Fact({n}) começa");
+    if (n <= 1) return 1;
+    long result = n * Fact(n - 1);
+    Console.WriteLine($"Fact({n}) devolve {result}");
+    return result;
+}
+```
+
+🧪 **Experimente:** chame `Fact(5)` e acompanhe as linhas. O que aconteceria sem o caso base? (Pense; não rode.)
+
+## Pratique
+
+- Fatorial recursivo
+- Soma dos dígitos recursiva

@@ -1,0 +1,66 @@
+{
+  "title": "Prefixes, routes and transport",
+  "topic": "Networks",
+  "order": 2,
+  "readings": [
+    {
+      "title": "The Internet",
+      "source": "Crash Course Computer Science #29",
+      "url": "https://www.youtube.com/watch?v=AEaKrq3SpW8",
+      "type": "video",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "How a message becomes packets, how routers pass them along hop by hop, why TCP numbers and acknowledges packets while UDP doesn't, and what DNS does before any of it."
+    },
+    {
+      "title": "How DNS Works",
+      "source": "DNSimple (a comic in 6 short episodes)",
+      "url": "https://howdns.works/",
+      "type": "article",
+      "minutes": 15,
+      "lang": "en",
+      "lookFor": "Follow one name from the browser cache to the resolver, then the root, TLD and authoritative servers, and notice where each answer is cached for next time."
+    },
+    {
+      "title": "Subnet Cheat Sheet",
+      "source": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/news/subnet-cheat-sheet-24-subnet-mask-30-26-27-29-and-other-ip-address-cidr-network-references/",
+      "type": "article",
+      "minutes": 9,
+      "lang": "en",
+      "lookFor": "How a prefix such as /26 splits an address into network and host bits, how a mask in binary marks the network part, and the table of prefixes with their usable addresses (/26 has 62). The wildcard masks and the /31 special case are more than you need."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Prefixos, rotas e transporte",
+      "readings": [
+        {
+          "lookFor": "Como uma mensagem vira pacotes, como os roteadores os passam adiante salto a salto, por que o TCP numera e confirma os pacotes e o UDP não, e o que o DNS faz antes de tudo isso."
+        },
+        {
+          "lookFor": "Acompanhe um nome desde o cache do navegador até o resolvedor, depois os servidores raiz, de TLD e autoritativo, e repare onde cada resposta fica em cache para a próxima vez."
+        },
+        {
+          "lookFor": "Como um prefixo como /26 divide um endereço em bits de rede e de host, como uma máscara em binário marca a parte de rede, e a tabela de prefixos com os endereços utilizáveis (/26 tem 62). As máscaras curinga e o caso especial do /31 são mais do que você precisa."
+        }
+      ],
+      "objectives": [
+        "Calcular um prefixo de rede e escolher a rota correspondente mais específica.",
+        "Que prefixo atende um escritório de 100 dispositivos com o menor desperdício? O que `/31` e `/32` têm de especial?",
+        "Tente `10.9.9.9` e `8.8.8.8`. Que rota cada um segue, e por quê?"
+      ]
+    }
+  },
+  "challenges": [
+    "routing-table",
+    "http-request",
+    "subnet-calculator"
+  ],
+  "objectives": [
+    "Calculate a network prefix and select the most specific matching route.",
+    "Which prefix fits an office of 100 devices with the least waste? What is special about `/31` and `/32`?",
+    "Try `10.9.9.9` and `8.8.8.8`. Which route does each one take, and why?"
+  ],
+  "notebookRevision": 2
+}

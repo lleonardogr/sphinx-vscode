@@ -1,21 +1,27 @@
 ## Em resumo
 
-Um computador tem quatro partes principais. A **CPU** executa instruções; a **RAM** guarda os programas e dados em uso agora, e esquece tudo quando a energia é desligada; o **armazenamento** (um SSD ou um disco) guarda os arquivos; os dispositivos de **entrada e saída** conversam com o mundo. Para rodar, um programa é copiado do armazenamento para a RAM, porque o armazenamento é lento demais para a CPU ler instruções dele.
+A CPU repete um ciclo, bilhões de vezes por segundo. Ela **busca** a instrução no endereço que está no **contador de programa** (PC), **decodifica** o que ela pede, **executa**, e move o PC para a próxima. Uma instrução de **salto** muda o PC: é assim que `if` e laços funcionam lá embaixo. Os slides rodam um programa minúsculo, passo a passo.
 
-A CPU repete um ciclo bilhões de vezes por segundo: ela **busca** a instrução cujo endereço está no **contador de programa**, **decodifica** o que ela pede, **executa** e passa para a próxima, a menos que a instrução seja um **salto**, que é como `if` e laços funcionam nesse nível. Um clock de 3 GHz bate 3 bilhões de vezes por segundo.
-
-![O ciclo de busca, decodificação e execução](cycle.pt-br.svg)
-
-A RAM é cerca de 100 vezes mais lenta que a CPU, então os processadores guardam os dados usados recentemente em **caches** pequenos e rápidos. Um dado que já está no cache (um **acerto**) chega em cerca de 1 ns; uma **falha** espera cerca de 100 ns pela RAM. Uma falha traz um bloco inteiro de bytes vizinhos, então ler um array em ordem é muito mais rápido do que pular de um lugar para outro nele.
-
-O Java acrescenta um passo: o `javac` compila o seu código para **bytecode**, e a **JVM** o executa, transformando o código que mais roda em código de máquina de verdade para a sua CPU.
+Uma CPU é, no fundo, um laço em volta de um `switch`: lê a instrução no PC, faz o que ela diz, avança. Esta máquina de brinquedo tem um registrador, o **acumulador**, e três instruções. Processadores de verdade têm centenas de instruções e dezenas de registradores, mas o laço é o mesmo.
 
 <!-- readings -->
 
-## Verifique
+![Um programa de três instruções rodado passo a passo: o contador de programa avança e o acumulador vai de 0 a 5 e a 8](cpu-cycle-steps.pt-br.svg)
 
-1. O que o contador de programa guarda, e quando ele não passa simplesmente para a próxima instrução?
-2. Por que ler um array grande em ordem pode ser dez vezes mais rápido do que lê-lo em ordem aleatória?
-3. O que o `javac` produz, e o que transforma isso em instruções que a sua CPU consegue executar?
+## 1. As quatro partes
 
-O quiz confere essas respostas, e os desafios deixam você construir uma CPU pequena, uma máquina de pilha e um cache.
+```java
+Runtime runtime = Runtime.getRuntime();
+IO.println("Versão do Java:      " + System.getProperty("java.version"));
+IO.println("Sistema operacional: " + System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ")");
+IO.println("Núcleos do processador: " + runtime.availableProcessors());
+IO.println("Memória que a JVM pode usar: " + runtime.maxMemory() / (1024 * 1024) + " MiB");
+IO.println("Armazenamento (primeiro disco): " + java.io.File.listRoots()[0].getTotalSpace() / (1024L * 1024 * 1024) + " GiB");
+```
+
+🧪 **Experimente:** compare a linha da memória com a RAM total do seu computador (nas configurações): a JVM fica só com uma parte. Qual linha é a CPU, qual é a RAM, e qual é o armazenamento? Entrada e saída não aparecem: qual dispositivo mostra estas linhas para você?
+
+## Pratique
+
+- Decodificador de instruções
+- Máquina de pilha

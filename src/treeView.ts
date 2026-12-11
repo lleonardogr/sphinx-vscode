@@ -124,7 +124,7 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
 
   private status(it: PathItem): 'todo' | 'doing' | 'done' {
     if (it.kind === 'lesson') {
-      return this.lessonProgress?.isRead(it.lesson.id) ? 'done' : 'todo';
+      return this.lessonProgress?.isRead(it.lesson.id) ? 'done' : this.lessonProgress?.isStarted(it.lesson.id) ? 'doing' : 'todo';
     }
     if (it.kind === 'quiz') {
       const score = this.quizProgress.get(it.quiz.id);
@@ -283,7 +283,7 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
     item.id = `lesson:${lesson.id}`;
     item.contextValue = 'lesson';
     item.description = `${tr('Lesson', 'Lição')} · ${lesson.minutes} min${lesson.readings.length ? ` · ${readingCount(lesson.readings.length)}` : ''}${view !== 'path' && lesson.topic ? ` · ${unitName(lesson.topic)}` : ''}`;
-    item.iconPath = read ? new vscode.ThemeIcon('pass-filled', new vscode.ThemeColor('testing.iconPassed')) : new vscode.ThemeIcon('book');
+    item.iconPath = read ? new vscode.ThemeIcon('pass-filled', new vscode.ThemeColor('testing.iconPassed')) : new vscode.ThemeIcon(this.lessonProgress?.isStarted(lesson.id) ? 'circle-large-filled' : 'book');
     item.command = { command: 'sphinx.openLesson', title: tr('Open Lesson', 'Abrir lição'), arguments: [lesson.id] };
     item.tooltip = new vscode.MarkdownString(
       `**${lesson.title}** · ${tr('Lesson', 'Lição')}${lesson.topic ? ` · ${unitName(lesson.topic)}` : ''}\n\n${tr(`About ${lesson.minutes} min to read.`, `Cerca de ${lesson.minutes} min de leitura.`)} ${read ? tr('✅ Read', '✅ Lida') : ''}` +

@@ -1,26 +1,30 @@
 ## Em resumo
 
-Uma **fila** atende os itens na ordem em que chegaram: o primeiro a entrar é o primeiro a sair, como numa fila de banco. Uma **pilha** devolve o último item posto: o último a entrar é o primeiro a sair, como uma pilha de pratos. O `ArrayDeque` faz as duas coisas.
-
-```java
-void main() {
-    Deque<String> line = new ArrayDeque<>();
-    line.offer("Ana");                    // entra no fim
-    line.offer("Bia");
-    IO.println(line.poll() + " atendida, " + line + " esperando");
-
-    Deque<String> undo = new ArrayDeque<>();
-    undo.push("digitar a");               // no topo
-    undo.push("digitar b");
-    IO.println("desfazer " + undo.pop()); // a última ação primeiro
-
-    Queue<Integer> urgent = new PriorityQueue<>(List.of(5, 1, 3));
-    IO.println(urgent.poll());            // 1: o menor sai primeiro
-}
-```
-
-`peek` olha o próximo item sem tirá-lo.
-
-**Cuidado:** num deque vazio, `poll` e `peek` devolvem `null`, mas `pop` lança uma exceção. Confira `isEmpty()` antes.
+Um `ArrayDeque` pode ser usado pelas duas pontas. Como **fila** (o primeiro a entrar é o primeiro a sair, como numa fila de banco): `offer` entra no fim, `poll` tira da frente. Como **pilha** (o último a entrar é o primeiro a sair, como uma pilha de pratos): `push` põe no topo, `pop` tira do topo. `peek` olha sem tirar.
 
 <!-- readings -->
+
+![Uma pilha: push A, push B, e o pop tira B. Uma fila: D entra no fundo, e o poll tira A da frente.](stack-and-queue-steps.pt-br.svg)
+
+## 1. Filas e pilhas com ArrayDeque
+
+```java
+Deque<String> line = new ArrayDeque<>();
+line.offer("Ana");
+line.offer("Bia");
+line.offer("Caio");
+IO.println("Atendida: " + line.poll() + ", esperando: " + line);
+
+Deque<String> plates = new ArrayDeque<>();
+plates.push("azul");
+plates.push("vermelho");
+plates.push("verde");
+IO.println("Topo: " + plates.peek());
+IO.println("Tirado: " + plates.pop() + ", sobraram: " + plates);
+```
+
+🧪 **Experimente:** atenda todo mundo num laço `while (!line.isEmpty())`. Depois chame `poll()` na fila vazia (devolve `null`) e `pop()` numa pilha vazia (lança uma exceção).
+
+## Pratique
+
+- Fila de atendimento (ArrayDeque)

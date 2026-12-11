@@ -1,0 +1,40 @@
+{
+  "title": "Building and transforming strings",
+  "topic": "Strings",
+  "order": 3,
+  "challenges": [
+    "password-checker",
+    "anagrams",
+    "string-compression"
+  ],
+  "readings": [
+    {
+      "title": "String Builders",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/numbers-strings/string-builders/",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "Why a StringBuilder exists, its append and insert methods, and turning it back into a String with toString."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Construção e transformação de strings",
+      "readings": [
+        {
+          "lookFor": "Por que o StringBuilder existe, os métodos append e insert, e como voltar para String com toString."
+        }
+      ],
+      "objectives": [
+        "Construir um texto por partes usando um construtor de strings.",
+        "Tire o `if` e veja a vírgula a mais no começo. Depois monte `\"1 4 9 16 25\"`, os quadrados."
+      ]
+    }
+  },
+  "objectives": [
+    "Build a result incrementally with a string builder.",
+    "Remove the `if` and see the extra comma at the start. Then build `\"1 4 9 16 25\"`, the squares."
+  ],
+  "notebookRevision": 2
+}

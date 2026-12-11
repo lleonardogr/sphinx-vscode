@@ -1,12 +1,36 @@
 {
-  "title": "Representing Numbers",
+  "title": "Signed binary numbers",
   "topic": "NumberRepresentation",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Números binários com sinal",
+      "objectives": [
+        "Codificar e decodificar inteiros com sinal em complemento de dois.",
+        "Por que −1 é tudo uns? Some 1 a `11111111` à mão: o que acontece com o \"vai um\"?",
+        "Tente `x = 0`: quanto é −0 em complemento de dois? Depois `byte x = -128;` e imprima `(byte) (~x + 1)` (o Java calcula o `~` em `int`, então converta de volta para `byte`): sai −128 de novo. Por que não existe +128 num byte?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Por que um bit de sinal e o complemento de um dão problema, e como o complemento de dois faz a soma comum funcionar também para números negativos."
+        },
+        {
+          "lookFor": "Por que 0,1 + 0,2 não dá 0,3, e as três saídas: arredondar ao imprimir, comparar com uma tolerância, ou usar números inteiros ou um tipo decimal. O site também tem uma página sobre Java."
+        },
+        {
+          "lookFor": "Como o ponto flutuante funciona como a notação científica em binário, e por que algumas frações decimais nunca podem ser guardadas exatamente."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "twos-complement",
+    "signed-byte"
+  ],
   "objectives": [
-    "Write and read 8-bit numbers in two's complement",
-    "Predict when a Java int or byte calculation overflows, and what it gives",
-    "Explain why 0.1 + 0.2 is not exactly 0.3 in a double",
-    "Choose a safe way to store money and to compare decimals"
+    "Encode and decode signed integers using two’s complement.",
+    "Why is −1 all ones? Add 1 to `11111111` by hand: what happens to the carry?",
+    "Try `x = 0`: what is −0 in two's complement? Then `byte x = -128;` and print `(byte) (~x + 1)` (Java computes `~` in `int`, so cast back to `byte`): you get −128 again. Why is there no +128 in a byte?"
   ],
   "readings": [
     {
@@ -37,26 +61,5 @@
       "lookFor": "How floating point works like scientific notation in binary, and why some decimal fractions can never be stored exactly."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Representação de números",
-      "objectives": [
-        "Escrever e ler números de 8 bits em complemento de dois",
-        "Prever quando uma conta com int ou byte do Java estoura, e o que ela dá",
-        "Explicar por que 0,1 + 0,2 não é exatamente 0,3 num double",
-        "Escolher um jeito seguro de guardar dinheiro e de comparar decimais"
-      ],
-      "readings": [
-        {
-          "lookFor": "Por que um bit de sinal e o complemento de um dão problema, e como o complemento de dois faz a soma comum funcionar também para números negativos."
-        },
-        {
-          "lookFor": "Por que 0,1 + 0,2 não dá 0,3, e as três saídas: arredondar ao imprimir, comparar com uma tolerância, ou usar números inteiros ou um tipo decimal. O site também tem uma página sobre Java."
-        },
-        {
-          "lookFor": "Como o ponto flutuante funciona como a notação científica em binário, e por que algumas frações decimais nunca podem ser guardadas exatamente."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

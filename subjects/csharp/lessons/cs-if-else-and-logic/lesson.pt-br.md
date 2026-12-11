@@ -1,37 +1,26 @@
 ## Em resumo
 
-Uma **condição** é uma expressão que dá `true` ou `false`: `age >= 18`, `x == y`, `name != ""`. O `if` executa um bloco só quando a condição é verdadeira; o `else if` tenta a próxima condição; o `else` pega tudo o que sobrou.
+Os operadores de comparação são `==` (igual), `!=` (diferente), `<`, `<=`, `>` e `>=`. Cada um dá um `bool`, que você pode guardar ou imprimir. Repare no `==` duplo: um `=` sozinho põe um valor numa variável.
 
-```csharp
-int score = 83;
-if (score >= 90)
-{
-    Console.WriteLine("A");
-}
-else if (score >= 80)
-{
-    Console.WriteLine("B");
-}
-else
-{
-    Console.WriteLine("C ou menos");
-}
-bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-```
-
-`&&` é "e", `||` é "ou" e `!` é "não". Strings são comparadas pelo texto com `==`.
-
-**Cuidado:** só o **primeiro** ramo verdadeiro roda, então ordene os testes do mais específico para o mais geral.
+`if (condição) { … }` executa o bloco só quando a condição é verdadeira. Acrescente `else if` para outro teste e `else` para "todo o resto". O C# confere de cima para baixo e executa **só o primeiro** ramo verdadeiro, como mostram os slides.
 
 <!-- readings -->
 
-## Vindo do Java?
+![Para score 83, o teste score >= 90 é falso, score >= 80 é verdadeiro e imprime B, e o else é pulado](else-if-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Comparações dão true ou false
 
-| Java | C# |
-|---|---|
-| `boolean` | `bool` |
-| `a.equals(b)` para comparar strings | `a == b` compara o texto |
-| `if (x > 0) { … } else { … }` | igual, com as chaves em geral em linhas próprias |
-| imprime `true` / `false` | imprime `True` / `False` |
+```csharp
+int age = 17;
+bool adult = age >= 18;
+Console.WriteLine(adult);
+Console.WriteLine(age == 17);
+Console.WriteLine("ana" == "an" + "a");   // strings são comparadas pelo texto
+```
+
+🧪 **Experimente:** mude `age` para 18 e preveja a primeira linha. Depois escreva `if (age = 18)` e leia o erro.
+
+## Pratique
+
+- Par ou ímpar
+- Calculadora de conceitos

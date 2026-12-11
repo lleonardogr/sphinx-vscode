@@ -1,30 +1,27 @@
 ## Em resumo
 
-`+ - * /` funcionam como na matemática, com `*` e `/` antes de `+` e `-`. Entre dois `int`, `/` fica só com a parte inteira e `%` dá o resto. `Console.ReadLine()` lê uma linha como **texto**; `int.Parse` e `double.Parse` a transformam em número.
+O C# faz contas como uma calculadora: `+`, `-`, `*` (vezes) e `/` (dividido por). Como na matemática, `*` e `/` vêm **antes** de `+` e `-`, e os parênteses mudam a ordem: `2 + 3 * 4` é `14`, enquanto `(2 + 3) * 4` é `20`.
 
-```csharp
-int minutes = int.Parse(Console.ReadLine());     // digamos 135
-Console.WriteLine($"{minutes / 60}h {minutes % 60}min");
-double bill = double.Parse(Console.ReadLine());  // digamos 100
-double each = bill / 3;
-Console.WriteLine($"{each:F2} cada");            // 33.33 cada
-Console.WriteLine($"{Math.Round(each)} arredondado");
-```
-
-`{x:F2}` mostra 2 casas decimais; `Math.Round` arredonda para o inteiro mais próximo, e um valor exatamente no meio vai para o **par** (2.5 vira 2).
-
-**Cuidado:** `7 / 2` é `3`, não `3.5`. Escreva `7 / 2.0` quando precisar das casas decimais.
+Quando **os dois** lados de `/` são `int`, o resultado também é `int`, e as casas decimais são **descartadas**: `17 / 6` é `2`. A outra metade é o `%`, o **resto**: `17 % 6` é `5`. Para manter as casas decimais, faça um dos lados ser `double`: `17 / 6.0`, ou `(double)a / b` com variáveis. Os slides acompanham isso.
 
 <!-- readings -->
 
-## Vindo do Java?
+![17 / 6 são 2 caixas cheias, 17 % 6 são os 5 que sobram (6 × 2 + 5 = 17), e 17 / 6.0 mantém as casas decimais: 2,8333](division-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. Aritmética e a ordem das operações
 
-| Java | C# |
-|---|---|
-| `Integer.parseInt(IO.readln())` | `int.Parse(Console.ReadLine())` |
-| `Double.parseDouble(text)` | `double.Parse(text)` |
-| `Math.round(2.5)` é `3` | `Math.Round(2.5)` é `2` (as metades vão para o par) |
-| `Math.pow`, `Math.sqrt`, `Math.abs` | `Math.Pow`, `Math.Sqrt`, `Math.Abs` |
-| `NumberFormatException` | `FormatException` (ou `OverflowException`) |
+```csharp
+Console.WriteLine(2 + 3 * 4);
+Console.WriteLine((2 + 3) * 4);
+Console.WriteLine(10 - 4 - 3);    // da esquerda para a direita: (10 - 4) - 3
+double width = 2.5;
+double height = 4;
+Console.WriteLine($"Área: {width * height}");
+```
+
+🧪 **Experimente:** preveja `10 - (4 - 3)` antes de rodar. Depois calcule a média de 6, 7 e 9: onde vão os parênteses?
+
+## Pratique
+
+- Operadores aritméticos
+- Área e perímetro do retângulo

@@ -28,6 +28,12 @@ describe('backup merging never loses progress', () => {
     });
   });
 
+  it('preserves a start date when merging a completed lesson from an older backup', () => {
+    assert.deepEqual(mergeLessons({ a: { startedAt: '2026-10-01' } }, { a: { readAt: '2026-10-02' } }), {
+      a: { startedAt: '2026-10-01', readAt: '2026-10-02' },
+    });
+  });
+
   it('only adds exam sessions this computer lacks, never replacing one', () => {
     const local = { 'exam-1': { finishedAt: 'today', submissions: 3 } };
     const backup = { 'exam-1': { submissions: 0 }, 'exam-2': { finishedAt: 'yesterday' } };

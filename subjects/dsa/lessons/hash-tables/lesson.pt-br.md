@@ -1,25 +1,30 @@
 ## Em resumo
 
-Uma **tabela hash** acha uma chave mais ou menos no mesmo tempo, seja quantas chaves ela guardar. Uma **função hash** transforma a chave num número, seu **código hash**, e a tabela o usa para escolher um **balde**, como `índice = hash % baldes`.
+Uma **tabela hash** acha uma chave mais ou menos no mesmo tempo, quantas chaves ela tiver. Uma **função hash** transforma a chave num número, o **hash code**, e a tabela o usa para escolher um **balde**, como `índice = hash % baldes`. Duas chaves podem cair no mesmo balde, uma **colisão**: cada balde guarda uma listinha, e quando a tabela fica cheia demais ela dobra o número de baldes. Os slides inserem algumas chaves.
 
-![Quatro chaves em cinco baldes, com uma colisão no balde 2](buckets.pt-br.svg)
-
-Duas chaves podem cair no mesmo balde: uma **colisão**. Cada balde guarda uma lista curta (encadeamento separado), ou a tabela tenta a próxima posição livre (endereçamento aberto). Quando a tabela fica cheia demais, ela dobra os baldes e reinsere tudo, o que mantém as listas curtas: O(1) por operação, em média.
-
-Em Java, `HashMap` e `HashSet` são tabelas hash. Eles chamam o `hashCode()` da chave para achar o balde e o `equals()` para comparar dentro dele, então os dois precisam concordar, e uma chave não pode mudar enquanto está no mapa.
-
-Tabelas hash substituem laços aninhados que perguntam "já vi isto?" ou "quantos?":
-
-- **Contar:** `counts.merge(chave, 1, Integer::sum)`.
-- **Agrupar** por uma chave escolhida: palavras com as mesmas letras ordenadas são anagramas.
-- **Somas de prefixo:** a soma de `a[i..j]` é `prefix[j + 1] − prefix[i]`, então um mapa das somas de prefixo vistas até agora acha todo intervalo com uma soma dada numa passada.
-
-Cuidado: uma função hash que manda muitas chaves para o mesmo balde transforma a tabela numa lista lenta.
+No Java, `HashMap` e `HashSet` chamam o `hashCode()` da chave para achar o balde e o `equals()` para comparar dentro dele, então os dois precisam concordar: chaves iguais precisam de hash codes iguais. Uma classe que sobrescreve só o `equals` quebra o conjunto; um record escreve os dois para você.
 
 <!-- readings -->
 
-## Verifique
+![As chaves 12, 7, 15 e 9 vão para o balde chave % 5; 12 e 7 colidem no balde 2, e uma busca só procura nesse balde](bucket-steps.pt-br.svg)
 
-1. Por que um HashMap continua rápido depois de um milhão de inserções?
-2. Que chave coloca "listen", "silent" e "enlist" no mesmo grupo?
-3. Em `3 4 -1 2`, qual intervalo soma 6?
+## 1. Hash codes e baldes
+
+```java
+IO.println("\"Aa\".hashCode() = " + "Aa".hashCode());
+IO.println("\"BB\".hashCode() = " + "BB".hashCode());
+
+int[] baldes = new int[16];
+Random random = new Random(4);
+for (int i = 0; i < 1000; i++) {
+    String palavra = "palavra" + random.nextInt(1_000_000);
+    baldes[Math.floorMod(palavra.hashCode(), 16)]++;
+}
+IO.println("palavras por balde: " + Arrays.toString(baldes));
+```
+
+🧪 **Experimente:** troque 16 baldes por 7: as contagens continuam equilibradas? Por que "Aa" e "BB" colidem?
+
+## Pratique
+
+- Tabela hash

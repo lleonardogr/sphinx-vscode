@@ -1,15 +1,34 @@
 {
-  "title": "Structs",
+  "title": "Struct values and functions",
   "topic": "CStructs",
   "order": 1,
   "requires": [
     "CPointers",
     "OOP"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Valores struct e funções",
+      "objectives": [
+        "Passar uma struct a uma função e distinguir a alteração de uma cópia da alteração do original.",
+        "Acrescente um campo `char label` à struct, dê um valor a ele nos dois pontos e imprima."
+      ],
+      "readings": [
+        {
+          "lookFor": "Declarar uma struct, inicializadores, passar uma struct para uma função (e por que um ponteiro é o comum), o operador seta, a cópia, e por que == não compara structs."
+        },
+        {
+          "lookFor": "Opcional: structs com typedef, e \"Enumerated types\" logo antes, para o enum usado em Bank Ledger."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "fractions"
+  ],
   "objectives": [
-    "Group related values in a struct, give it a name with typedef, and use arrays of structs.",
-    "Pass structs to functions by value or through a pointer with ->, and explain what copying a struct copies.",
-    "Name a fixed set of choices with an enum and switch on it."
+    "Pass a struct to a function and distinguish changing a copy from changing the original.",
+    "Add a field `char label` to the struct, give it a value in both points and print it."
   ],
   "readings": [
     {
@@ -31,22 +50,5 @@
       "lookFor": "Optional: structs with typedef, then \"Enumerated types\" just before it, for the enum used in Bank Ledger."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Structs",
-      "objectives": [
-        "Agrupar valores relacionados numa struct, dar um nome a ela com typedef, e usar arrays de structs.",
-        "Passar structs para funções por valor ou por um ponteiro com ->, e explicar o que copiar uma struct copia.",
-        "Dar nome a um conjunto fixo de opções com um enum e fazer switch nele."
-      ],
-      "readings": [
-        {
-          "lookFor": "Declarar uma struct, inicializadores, passar uma struct para uma função (e por que um ponteiro é o comum), o operador seta, a cópia, e por que == não compara structs."
-        },
-        {
-          "lookFor": "Opcional: structs com typedef, e \"Enumerated types\" logo antes, para o enum usado em Bank Ledger."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

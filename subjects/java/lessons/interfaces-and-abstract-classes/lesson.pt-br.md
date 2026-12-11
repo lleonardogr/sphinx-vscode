@@ -1,44 +1,44 @@
 ## Em resumo
 
-Uma **interface** é um contrato: ela lista os métodos que uma classe precisa ter, em geral sem código (um método `default` pode trazer um), e qualquer classe pode prometer tê-los com `implements`. Uma **classe abstrata** é um pai que não pode ser criado com `new`: ela guarda campos e métodos prontos, e deixa alguns métodos `abstract` para cada subclasse escrever.
+Uma **interface** lista os métodos que uma classe precisa ter, em geral sem código (um método `default` pode trazer um): ela diz *o que* uma classe sabe fazer, não *como*. Uma classe promete ter esses métodos com `implements`, e precisa escrever cada um deles, como `public`. Aí o código pode usar qualquer uma dessas classes pelo tipo da interface, sem saber qual tem em mãos.
+
+<!-- readings -->
+
+## 1. Uma interface é um contrato
 
 ```java
-interface Priced {
-    double price();
+interface Discount {
+    double apply(double price);
 }
 
-abstract class Ticket implements Priced {
-    final String event;
+class Percent implements Discount {
+    private final int percent;
 
-    Ticket(String event) {
-        this.event = event;
+    Percent(int percent) {
+        this.percent = percent;
     }
 
-    abstract double discount();
-
-    public double price() {
-        return 100 * (1 - discount());
+    public double apply(double price) {
+        return price * (100 - percent) / 100;
     }
 }
 
-class StudentTicket extends Ticket {
-    StudentTicket(String event) {
-        super(event);
-    }
-
-    double discount() {
-        return 0.5;
+class Fixed implements Discount {
+    public double apply(double price) {
+        return Math.max(0, price - 10);
     }
 }
 
 void main() {
-    Priced p = new StudentTicket("Show");
-    IO.println(p.price());
+    List<Discount> offers = List.of(new Percent(20), new Fixed());
+    for (Discount d : offers) {
+        IO.println(d.getClass().getSimpleName() + ": " + d.apply(30));
+    }
 }
 ```
 
-Use uma **interface** quando classes sem parentesco compartilham uma capacidade (uma classe pode implementar várias). Use uma **classe abstrata** quando classes parentes compartilham estado e código (uma classe estende só uma).
+🧪 **Experimente:** tire o `public` de um `apply` e leia o erro. Depois escreva um terceiro desconto, `HalfPrice`, e ponha na lista.
 
-**Cuidado:** os métodos que implementam uma interface precisam ser `public`, porque os métodos de interface são públicos.
+## Pratique
 
-<!-- readings -->
+- Animais (interfaces)

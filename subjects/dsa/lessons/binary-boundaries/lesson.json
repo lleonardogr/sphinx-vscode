@@ -1,0 +1,68 @@
+{
+  "title": "Searching for boundaries",
+  "topic": "Complexity",
+  "order": 2,
+  "requires": [
+    "Algorithms"
+  ],
+  "readings": [
+    {
+      "title": "Time Complexity",
+      "source": "USACO Guide",
+      "url": "https://usaco.guide/bronze/time-comp",
+      "type": "article",
+      "minutes": 15,
+      "lang": "en",
+      "lookFor": "The table under \"Common Complexities and Constraints\": it turns an input limit into the slowest complexity that still fits. The examples can be shown in Java: pick it in the site's settings."
+    },
+    {
+      "title": "Binary Search",
+      "source": "USACO Guide",
+      "url": "https://usaco.guide/silver/binary-search",
+      "type": "article",
+      "minutes": 20,
+      "lang": "en",
+      "lookFor": "Binary search on a yes/no function (the first x where f(x) is true) and the three common mistakes: off by one, negative bounds and overflow. The first index with a value ≥ x is the same search, with f(i) = \"a[i] ≥ x\". Skip the problem lists."
+    },
+    {
+      "title": "Two Pointers",
+      "source": "USACO Guide",
+      "url": "https://usaco.guide/silver/two-pointers",
+      "type": "article",
+      "minutes": 12,
+      "lang": "en",
+      "lookFor": "\"Sum of Two Values\" (pointers from both ends of a sorted array) and \"Sliding Window\" (a start and an end that only move right, shown in an animation). Skip the problem lists."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Busca por limites",
+      "readings": [
+        {
+          "lookFor": "A tabela em \"Common Complexities and Constraints\": ela transforma um limite da entrada na complexidade mais lenta que ainda cabe. Os exemplos podem aparecer em Java: escolha a linguagem nas configurações do site."
+        },
+        {
+          "lookFor": "Busca binária numa função de sim ou não (o primeiro x em que f(x) é verdadeira) e os três erros comuns: errar por um, limites negativos e estouro. O primeiro índice com valor ≥ x é a mesma busca, com f(i) = \"a[i] ≥ x\". Pule as listas de problemas."
+        },
+        {
+          "lookFor": "\"Sum of Two Values\" (ponteiros vindo das duas pontas de um array ordenado) e \"Sliding Window\" (um início e um fim que só andam para a direita, numa animação). Pule as listas de problemas."
+        }
+      ],
+      "objectives": [
+        "Usar busca binária para localizar um limite ou a menor resposta viável.",
+        "Quantos valores estão entre 3 e 8, inclusive? (Dois lower bounds: do 3 e do 9.)",
+        "Tente o alvo 16 e o 17: que x cada um dá? Por que o `hi` começa em 3.037.000.499 e não no próprio alvo?"
+      ]
+    }
+  },
+  "challenges": [
+    "truck-capacity",
+    "log-window"
+  ],
+  "objectives": [
+    "Use binary search to locate a boundary or the smallest feasible answer.",
+    "How many values are between 3 and 8, inclusive? (Two lower bounds: of 3 and of 9.)",
+    "Try the target 16 and 17: which x does each give? Why does `hi` start at 3,037,000,499 and not at the target itself?"
+  ],
+  "notebookRevision": 2
+}

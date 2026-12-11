@@ -1,15 +1,34 @@
 {
-  "title": "From Java to C",
+  "title": "Input, output and types in C",
   "topic": "CBasics",
   "order": 1,
   "requires": [
     "Conditionals",
     "Loops"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Entrada, saída e tipos em C",
+      "objectives": [
+        "Ler e imprimir um valor usando o especificador de formato correspondente.",
+        "Tire o `\\n` do primeiro `printf` e rode. Nas próximas células, instruções soltas são rodadas dentro de um `main` para você, com os `#include` de costume."
+      ],
+      "readings": [
+        {
+          "lookFor": "De \"Hello, World\" até \"Types\", \"Format Codes\" e \"Loops and meow.c\". O CS50 usa uma biblioteca própria: get_int e string vêm de cs50.h, que você não tem aqui. Leia a entrada com scanf, como no exemplo acima."
+        },
+        {
+          "lookFor": "Opcional: os especificadores de formato do printf e o scanf com &. \"Unsigned integers\" e \"The problem with overflow\", antes no mesmo livro, explicam a volta dos unsigned."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "receipt-line"
+  ],
   "objectives": [
-    "Read input with scanf (each variable with its &) and print with printf, using widths and precision such as %7.2f.",
-    "Choose between char, int, unsigned and double, and predict integer division, char arithmetic and unsigned wrap-around.",
-    "Write if, loops and switch the C way, with break and deliberate fall-through."
+    "Read and print a typed value using the matching format specifier.",
+    "Remove the `\\n` from the first `printf` and run. In the next cells, plain statements are run inside a `main` for you, with the usual `#include`s."
   ],
   "readings": [
     {
@@ -31,22 +50,5 @@
       "lookFor": "Optional: the printf format specifiers and scanf with &. \"Unsigned integers\" and \"The problem with overflow\", earlier in the same handbook, explain the wrap-around."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Do Java para o C",
-      "objectives": [
-        "Ler a entrada com scanf (cada variável com seu &) e imprimir com printf, usando largura e precisão como %7.2f.",
-        "Escolher entre char, int, unsigned e double, e prever a divisão inteira, a aritmética com char e a volta dos unsigned.",
-        "Escrever if, laços e switch do jeito do C, com break e com queda proposital (fall-through)."
-      ],
-      "readings": [
-        {
-          "lookFor": "De \"Hello, World\" até \"Types\", \"Format Codes\" e \"Loops and meow.c\". O CS50 usa uma biblioteca própria: get_int e string vêm de cs50.h, que você não tem aqui. Leia a entrada com scanf, como no exemplo acima."
-        },
-        {
-          "lookFor": "Opcional: os especificadores de formato do printf e o scanf com &. \"Unsigned integers\" e \"The problem with overflow\", antes no mesmo livro, explicam a volta dos unsigned."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,34 +1,29 @@
 ## In short
 
-A **recursive** method solves a problem by calling **itself** on a smaller version of it. Every recursive method needs a **base case**, small enough to answer directly, and a **recursive case** that moves toward it.
-
-```csharp
-Console.WriteLine(Factorial(5));          // 120
-Console.WriteLine(IsPalindrome("level")); // True
-
-long Factorial(int n)
-{
-    if (n <= 1) return 1;                 // base case
-    return n * Factorial(n - 1);          // smaller problem
-}
-
-bool IsPalindrome(string s) =>
-    s.Length <= 1 || (s[0] == s[^1] && IsPalindrome(s[1..^1]));
-```
-
-Each call waits on the **call stack** until the call below it returns.
-
-**Watch out:** without a base case, or with a call that doesn't get smaller, the stack overflows and the program crashes.
+To think recursively, assume the method already works for a smaller input and use it: `n! = n × (n − 1)!`. Then add the base case that stops the chain: `1! = 1`. Each call waits on the call stack while the smaller one runs, and the results come back up, as the slides show.
 
 <!-- readings -->
 
-## Coming from Java?
+![Fact(3) calls Fact(2), which calls Fact(1); the base case returns 1, then Fact(2) returns 2 and Fact(3) returns 6](recursion-stack-steps.svg)
 
-The same idea, in each language:
+## 1. Base case and recursive case
 
-| Java | C# |
-|---|---|
-| `long factorial(int n)` before `main` | `long Factorial(int n)` as a local function |
-| `s.substring(1, s.length() - 1)` | `s[1..^1]` |
-| `StackOverflowError` | `StackOverflowException` (it can't be caught: the process ends) |
-| overloads for an extra parameter | an optional parameter: `long Factorial(int n, long acc = 1)` |
+```csharp
+Console.WriteLine(Fact(3));
+
+long Fact(int n)
+{
+    Console.WriteLine($"Fact({n}) starts");
+    if (n <= 1) return 1;
+    long result = n * Fact(n - 1);
+    Console.WriteLine($"Fact({n}) returns {result}");
+    return result;
+}
+```
+
+🧪 **Try it:** call `Fact(5)` and follow the lines. What would happen with the base case removed? (Think; don't run it.)
+
+## Practice
+
+- Recursive Factorial
+- Recursive Digit Sum

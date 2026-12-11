@@ -1,12 +1,35 @@
 {
-  "title": "Algorithms and Complexity",
+  "title": "Searching and counting comparisons",
   "topic": "Algorithms",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Busca e contagem de comparações",
+      "objectives": [
+        "Contar comparações em uma busca e relacionar a contagem ao tamanho da entrada.",
+        "Dez bilhões de itens em cerca de 33 passos: quantos passos a busca linear precisaria no pior caso?",
+        "Em que n o n² + 100n passa o 3n + 5 por um fator de 100? Que parte de n² + 100n importa em n = 10.000?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Como a ordenação por seleção funciona e por que ela leva cerca de n² passos, como o merge sort chega a n log n, e o que a notação Big O diz sobre os dois."
+        },
+        {
+          "lookFor": "As buscas linear e binária, o gráfico de tempo de execução e as definições de O e Ω. Os exemplos são em C, mas se leem quase como Java."
+        },
+        {
+          "lookFor": "Escolha Selection Sort, digite alguns números e avance passo a passo: veja como ele procura o menor número em cada passada. Depois compare com o Merge Sort."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "search-steps"
+  ],
   "objectives": [
-    "Compare linear and binary search by counting their steps",
-    "Trace a simple sorting algorithm step by step",
-    "Estimate the Big O of code from its loops",
-    "Explain why a better algorithm beats a faster computer as the input grows"
+    "Count comparisons in a search and relate the count to the input size.",
+    "Ten billion items in about 33 steps: how many steps would linear search need in the worst case?",
+    "At which n does n² + 100n pass 3n + 5 by a factor of 100? What part of n² + 100n matters at n = 10,000?"
   ],
   "readings": [
     {
@@ -37,26 +60,5 @@
       "lookFor": "Pick Selection Sort, enter a few numbers and step through it: watch how it searches for the smallest number on every pass. Then compare with Merge Sort."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Algoritmos e complexidade",
-      "objectives": [
-        "Comparar a busca linear e a binária contando seus passos",
-        "Acompanhar passo a passo um algoritmo de ordenação simples",
-        "Estimar o Big O de um código a partir dos seus laços",
-        "Explicar por que um algoritmo melhor vence um computador mais rápido conforme a entrada cresce"
-      ],
-      "readings": [
-        {
-          "lookFor": "Como a ordenação por seleção funciona e por que ela leva cerca de n² passos, como o merge sort chega a n log n, e o que a notação Big O diz sobre os dois."
-        },
-        {
-          "lookFor": "As buscas linear e binária, o gráfico de tempo de execução e as definições de O e Ω. Os exemplos são em C, mas se leem quase como Java."
-        },
-        {
-          "lookFor": "Escolha Selection Sort, digite alguns números e avance passo a passo: veja como ele procura o menor número em cada passada. Depois compare com o Merge Sort."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

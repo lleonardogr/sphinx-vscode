@@ -1,15 +1,38 @@
 {
-  "title": "Hash Tables",
+  "title": "Keys, buckets and equality",
   "topic": "Hashing",
   "order": 1,
   "requires": [
     "Collections"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Chaves, buckets e igualdade",
+      "objectives": [
+        "Acompanhar uma chave até seu bucket e distinguir chaves iguais de colisões.",
+        "Troque 16 baldes por 7: as contagens continuam equilibradas? Por que \"Aa\" e \"BB\" colidem?",
+        "Acrescente um `hashCode` em `PontoClasse` (`return 31 * x + y;`) e rode de novo: quantos pontos agora?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Insira algumas chaves com Separate Chaining, depois com Linear Probing, e veja para onde vão as colisões. Repare no fator de carga α = N/M e por que a tabela é refeita maior quando α cresce."
+        },
+        {
+          "lookFor": "O array de prefixos e a fórmula da soma de um intervalo, prefix[r + 1] − prefix[l]. Budget Periods acrescenta um passo: um mapa das somas de prefixo vistas até agora. Escolha Java nas configurações do site para ver código em Java."
+        },
+        {
+          "lookFor": "Como o HashMap guarda pares, as operações para obter, conferir, atualizar e remover, como percorrer as entradas, e por que uma chave não pode mudar enquanto está num mapa."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "hash-table"
+  ],
   "objectives": [
-    "Explain how a hash table finds a key in about O(1): hash codes, buckets, collisions and resizing",
-    "Choose a key that makes equal things land together, such as an anagram's sorted letters",
-    "Replace a nested loop with a map of counts or prefix sums",
-    "Build a hash table by hand"
+    "Trace a key to its bucket and distinguish equal keys from collisions.",
+    "Change 16 buckets to 7: are the counts still even? Why do \"Aa\" and \"BB\" collide?",
+    "Add a `hashCode` to `PointClass` (`return 31 * x + y;`) and run again: how many points now?"
   ],
   "readings": [
     {
@@ -40,26 +63,5 @@
       "lookFor": "How HashMap stores pairs, the operations to get, check, update and remove them, iterating over the entries, and why a key must not change while it is in a map."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Tabelas hash",
-      "objectives": [
-        "Explicar como uma tabela hash acha uma chave em cerca de O(1): códigos hash, baldes, colisões e redimensionamento",
-        "Escolher uma chave que junta coisas equivalentes, como as letras ordenadas de um anagrama",
-        "Trocar um laço aninhado por um mapa de contagens ou de somas de prefixo",
-        "Construir uma tabela hash à mão"
-      ],
-      "readings": [
-        {
-          "lookFor": "Insira algumas chaves com Separate Chaining, depois com Linear Probing, e veja para onde vão as colisões. Repare no fator de carga α = N/M e por que a tabela é refeita maior quando α cresce."
-        },
-        {
-          "lookFor": "O array de prefixos e a fórmula da soma de um intervalo, prefix[r + 1] − prefix[l]. Budget Periods acrescenta um passo: um mapa das somas de prefixo vistas até agora. Escolha Java nas configurações do site para ver código em Java."
-        },
-        {
-          "lookFor": "Como o HashMap guarda pares, as operações para obter, conferir, atualizar e remover, como percorrer as entradas, e por que uma chave não pode mudar enquanto está num mapa."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

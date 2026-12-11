@@ -1,0 +1,38 @@
+{
+  "title": "Stack operations",
+  "topic": "CsCollections",
+  "order": 4,
+  "challenges": [
+    "cs-balanced-brackets"
+  ],
+  "readings": [
+    {
+      "title": "Commonly used collection types",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/commonly-used-collection-types",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "In the table of collections, look at Queue<T> and Stack<T>, then follow their links for the examples. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Operações de pilha",
+      "readings": [
+        {
+          "lookFor": "Na tabela de coleções, veja Queue<T> e Stack<T>, e siga os links deles para os exemplos. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Usar uma pilha para associar uma operação à última que ainda não tem par.",
+        "Tente os textos `\"(]\"`, `\"((\"` e `\")(\"`: por que cada um falha?"
+      ]
+    }
+  },
+  "objectives": [
+    "Use a stack to match an operation with the most recent unmatched one.",
+    "Try the texts `\"(]\"`, `\"((\"` and `\")(\"`: why does each one fail?"
+  ],
+  "notebookRevision": 2
+}

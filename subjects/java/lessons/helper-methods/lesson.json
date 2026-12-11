@@ -1,15 +1,28 @@
 {
-  "title": "Breaking Problems into Methods",
+  "title": "Composing helper methods",
   "topic": "Methods",
   "order": 2,
   "challenges": [
     "gcd-lcm",
-    "overloaded-area",
     "perfect-numbers"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Composição de métodos auxiliares",
+      "objectives": [
+        "Dividir um cálculo em métodos menores e combinar seus resultados.",
+        "Escreva `double squareArea(double side)` e use-o num método para a área de uma moldura quadrada (lado de fora menos lado de dentro)."
+      ],
+      "readings": [
+        {
+          "lookFor": "Dois ou mais métodos com o mesmo nome e parâmetros diferentes, e como o Java escolhe um pelos argumentos. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Split a problem into small helper methods that call each other, such as yes/no questions (isX).",
-    "Overload a method: same name, different parameters."
+    "Break a calculation into smaller methods and combine their results.",
+    "Write `double squareArea(double side)` and use it in a method for the area of a square frame (outer side minus inner side)."
   ],
   "readings": [
     {
@@ -22,18 +35,5 @@
       "lookFor": "Two or more methods with the same name and different parameters, and how Java picks one from the arguments. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Quebrando problemas em métodos",
-      "objectives": [
-        "Dividir um problema em métodos auxiliares pequenos que chamam uns aos outros, como perguntas de sim ou não (isX).",
-        "Sobrecarregar um método: mesmo nome, parâmetros diferentes."
-      ],
-      "readings": [
-        {
-          "lookFor": "Dois ou mais métodos com o mesmo nome e parâmetros diferentes, e como o Java escolhe um pelos argumentos. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

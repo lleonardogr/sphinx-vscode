@@ -1,12 +1,36 @@
 {
-  "title": "How a Computer Works",
+  "title": "Instructions and the CPU",
   "topic": "Computers",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Instruções e CPU",
+      "objectives": [
+        "Acompanhar uma sequência de instruções nos registradores e na memória.",
+        "Compare a linha da memória com a RAM total do seu computador (nas configurações): a JVM fica só com uma parte. Qual linha é a CPU, qual é a RAM, e qual é o armazenamento? Entrada e saída não aparecem: qual dispositivo mostra estas linhas para você?",
+        "Nos slides, que passo mudaria se a segunda instrução fosse um salto de volta para o endereço 0? O que o programa faria então?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Acompanhe uma instrução pela busca, decodificação e execução. Repare no registrador de endereço da instrução (o contador de programa) e em como o clock conduz cada passo."
+        },
+        {
+          "lookFor": "Por que a RAM é lenta perto da CPU, como um cache guarda blocos inteiros de dados por perto, e o que são um acerto e uma falha de cache. Pipeline e múltiplos núcleos são extras."
+        },
+        {
+          "lookFor": "O que o javac produz, como o carregador de classes traz os arquivos .class para a memória, e como o compilador JIT transforma em código de máquina o código que roda muito."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "instruction-decoder",
+    "stack-machine"
+  ],
   "objectives": [
-    "Say what the CPU, RAM and storage do, and why a program is copied into RAM to run",
-    "Trace the fetch-decode-execute cycle of a short program",
-    "Explain why caches make programs faster, and pick the access pattern that uses them well",
-    "Describe how javac and the JVM turn Java code into instructions the CPU runs"
+    "Trace a short instruction sequence through registers and memory.",
+    "Compare the memory line with your computer's total RAM (in its settings): the JVM gets only part of it. Which line is the CPU, which is RAM, and which is storage? Input and output don't appear: which device shows you these lines?",
+    "In the slides, which step would change if the second instruction were a jump back to address 0? What would the program do then?"
   ],
   "readings": [
     {
@@ -37,26 +61,5 @@
       "lookFor": "What javac produces, how the class loader brings .class files into memory, and how the JIT compiler turns code that runs often into machine code."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Como um computador funciona",
-      "objectives": [
-        "Dizer o que fazem a CPU, a RAM e o armazenamento, e por que um programa é copiado para a RAM para rodar",
-        "Acompanhar o ciclo de busca, decodificação e execução de um programa curto",
-        "Explicar por que os caches deixam os programas mais rápidos, e escolher o padrão de acesso que os aproveita",
-        "Descrever como o javac e a JVM transformam código Java em instruções que a CPU executa"
-      ],
-      "readings": [
-        {
-          "lookFor": "Acompanhe uma instrução pela busca, decodificação e execução. Repare no registrador de endereço da instrução (o contador de programa) e em como o clock conduz cada passo."
-        },
-        {
-          "lookFor": "Por que a RAM é lenta perto da CPU, como um cache guarda blocos inteiros de dados por perto, e o que são um acerto e uma falha de cache. Pipeline e múltiplos núcleos são extras."
-        },
-        {
-          "lookFor": "O que o javac produz, como o carregador de classes traz os arquivos .class para a memória, e como o compilador JIT transforma em código de máquina o código que roda muito."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

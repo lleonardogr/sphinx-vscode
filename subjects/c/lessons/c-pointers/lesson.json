@@ -1,14 +1,34 @@
 {
-  "title": "Pointers",
+  "title": "Changing values through pointers",
   "topic": "CPointers",
   "order": 1,
   "requires": [
     "CStrings"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Alteração de valores por ponteiros",
+      "objectives": [
+        "Usar um endereço para atualizar um valor de quem chamou a função.",
+        "Rode duas vezes: os endereços mudam? Qual a distância entre `x` e `y`?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Memória e variáveis, desreferência, passar ponteiros como argumentos (o swap que você não conseguia escrever em Funções), e o ponteiro NULL. A aritmética de ponteiros está no capítulo 11 do mesmo guia."
+        },
+        {
+          "lookFor": "Opcional: de \"Pointers\" até \"Pointer Arithmetic\", e depois \"Swapping\". As figuras de endereços e setas deixam a ideia concreta; deixe \"Copying and malloc\" para a próxima unidade."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "sort-three",
+    "stats-out-parameters"
+  ],
   "objectives": [
-    "Take an address with &, follow it with *, and use pointer parameters to change the caller's variables or return several results.",
-    "Walk an array or a string with a pointer, and explain why a[i] is *(a + i).",
-    "Pass a function to another function through a function pointer, as qsort does."
+    "Use an address to update a value in the caller.",
+    "Run it twice: do the addresses change? How far apart are `x` and `y`?"
   ],
   "readings": [
     {
@@ -30,22 +50,5 @@
       "lookFor": "Optional: from \"Pointers\" to \"Pointer Arithmetic\", then \"Swapping\". The pictures of addresses and arrows make the idea concrete; skip \"Copying and malloc\" until the next unit."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Ponteiros",
-      "objectives": [
-        "Pegar um endereço com &, segui-lo com *, e usar parâmetros ponteiro para mudar as variáveis de quem chamou ou devolver vários resultados.",
-        "Percorrer um array ou uma string com um ponteiro, e explicar por que a[i] é *(a + i).",
-        "Passar uma função para outra função por um ponteiro para função, como o qsort faz."
-      ],
-      "readings": [
-        {
-          "lookFor": "Memória e variáveis, desreferência, passar ponteiros como argumentos (o swap que você não conseguia escrever em Funções), e o ponteiro NULL. A aritmética de ponteiros está no capítulo 11 do mesmo guia."
-        },
-        {
-          "lookFor": "Opcional: de \"Pointers\" até \"Pointer Arithmetic\", e depois \"Swapping\". As figuras de endereços e setas deixam a ideia concreta; deixe \"Copying and malloc\" para a próxima unidade."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,15 +1,24 @@
 {
-  "title": "Interfaces and Abstract Classes",
+  "title": "Interface contracts",
   "topic": "CsOOP",
-  "order": 3,
+  "order": 6,
   "challenges": [
-    "cs-animal-interface",
-    "cs-notifications-abstract-class"
+    "cs-animal-interface"
   ],
-  "objectives": [
-    "Write an interface as a contract and implement it in several classes.",
-    "Choose between an interface and an abstract class, and use built-in interfaces like IComparable."
-  ],
+  "translations": {
+    "pt-br": {
+      "title": "Contratos de interfaces",
+      "readings": [
+        {
+          "lookFor": "Leia até \"Resumo de interfaces\"; pule os membros de interface padrão por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Declarar uma interface com uma operação comum a tipos diferentes.",
+        "Usar a mesma interface para chamar duas implementações."
+      ]
+    }
+  },
   "readings": [
     {
       "title": "Interfaces: define behavior for multiple types",
@@ -21,18 +30,9 @@
       "lookFor": "Read up to \"Interface summary\"; skip default interface members for now. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Interfaces e classes abstratas",
-      "objectives": [
-        "Escrever uma interface como contrato e implementá-la em várias classes.",
-        "Escolher entre uma interface e uma classe abstrata, e usar interfaces prontas como IComparable."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia até \"Resumo de interfaces\"; pule os membros de interface padrão por enquanto. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "objectives": [
+    "Declare an interface with an operation shared by different types.",
+    "Use the same interface to call two implementations."
+  ],
+  "notebookRevision": 2
 }

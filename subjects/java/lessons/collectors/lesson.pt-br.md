@@ -1,25 +1,23 @@
 ## Em resumo
 
-`collect(...)` é a operação terminal que monta um recipiente a partir de um stream, e a classe **Collectors** faz os mais comuns: `joining`, `toSet`, `toMap`, `groupingBy` e `partitioningBy`.
+`collect(...)` é a operação terminal que monta um recipiente com os itens do stream. `Collectors.toSet()` tira os repetidos, `Collectors.toCollection(TreeSet::new)` escolhe o tipo de coleção, e `Collectors.joining(", ", "[", "]")` cola Strings com um separador (e um começo e um fim opcionais).
 
-```java
-void main() {
-    List<String> cities = List.of("Lima", "Lisboa", "Paris", "Porto", "Roma");
-    IO.println(cities.stream().collect(Collectors.joining(", ")));
-    Map<Character, List<String>> byLetter = cities.stream()
-            .collect(Collectors.groupingBy(c -> c.charAt(0)));
-    IO.println(byLetter);          // {P=[Paris, Porto], R=[Roma], L=[Lima, Lisboa]}
-    Map<Boolean, Long> short4 = cities.stream()
-            .collect(Collectors.partitioningBy(c -> c.length() <= 4, Collectors.counting()));
-    IO.println(short4);            // {false=3, true=2}
-
-    List<List<Integer>> rows = List.of(List.of(1, 2), List.of(3));
-    IO.println(rows.stream().flatMap(List::stream).toList());   // [1, 2, 3]
-}
-```
-
-O `groupingBy` dá um map de cada chave para os itens dela; um segundo collector, como `counting()`, transforma cada grupo em outra coisa.
-
-**Cuidado:** o `toMap` lança uma exceção quando dois itens têm a mesma chave, a não ser que você diga como juntá-los.
+`Collectors.toMap(funçãoDaChave, funçãoDoValor)` monta um map com uma entrada por item. Dois itens com a mesma chave fazem ele lançar uma `IllegalStateException`, a não ser que um terceiro argumento diga como juntar os valores.
 
 <!-- readings -->
+
+## 1. collect: listas, sets e Strings
+
+```java
+List<String> tags = List.of("java", "c", "java", "sql", "c");
+Set<String> unique = tags.stream().collect(Collectors.toCollection(TreeSet::new));
+IO.println(unique);
+String line = tags.stream().distinct().collect(Collectors.joining(" | ", "<", ">"));
+IO.println(line);
+```
+
+🧪 **Experimente:** junte as tags em maiúsculas, separadas por vírgulas, sem começo nem fim.
+
+## Pratique
+
+- Agrupar palavras por tamanho

@@ -1,43 +1,58 @@
 ## In short
 
-- **Encapsulation:** keep data `private` and change it only through methods that enforce the rules.
-- **Inheritance:** `class Square : Shape` reuses and extends a base class.
-- **Polymorphism:** a `Shape` variable can hold any shape, and calling `Area()` runs the right version.
-- **Abstraction:** an `abstract` class says *what* every subclass can do, not *how*.
-
-```csharp
-Shape[] shapes = { new Circle(1), new Square(2) };
-foreach (Shape s in shapes) Console.WriteLine($"{s.Name}: {s.Area():F2}");
-
-abstract class Shape
-{
-    public abstract string Name { get; }
-    public abstract double Area();
-}
-class Circle(double r) : Shape
-{
-    public override string Name => "Circle";
-    public override double Area() => Math.PI * r * r;
-}
-class Square(double side) : Shape
-{
-    public override string Name => "Square";
-    public override double Area() => side * side;
-}
-```
-
-**Watch out:** C# methods can only be overridden when the base marks them `virtual` or `abstract`.
+Keep the data `private` and offer methods that enforce the rules: a bank account's balance can't go negative because the only way to change it is `Withdraw`, which checks. A property with a public `get` and no public `set` lets others read without changing.
 
 <!-- readings -->
 
-## Coming from Java?
+## 1. Encapsulation
 
-The same idea, in each language:
+```csharp
+var account = new Account();
+Console.WriteLine(account.Deposit(100));
+Console.WriteLine(account.Withdraw(250));
+Console.WriteLine(account.Balance);
 
-| Java | C# |
-|---|---|
-| `class Square extends Shape` | `class Square : Shape` |
-| `super(name)` | `: base(name)` |
-| every method can be overridden | only `virtual` or `abstract` ones, with `override` |
-| `final` class / method | `sealed` |
-| `protected` | `protected` (only subclasses, not the package) |
+class Account
+{
+    public int Balance { get; private set; }
+
+    public bool Deposit(int amount)
+    {
+        if (amount <= 0) return false;
+        Balance += amount;
+        return true;
+    }
+
+    public bool Withdraw(int amount)
+    {
+        if (amount > Balance) return false;
+        Balance -= amount;
+        return true;
+    }
+}
+```
+
+🧪 **Try it:** try `account.Balance = 1000;` and read the error: only the class can set it.
+
+### Try a new case
+
+A seat reservation must keep its previous state when a request exceeds capacity. Predict the two outputs. Add a check that also rejects a negative request.
+
+```csharp
+var seats = new Seats();
+seats.Reserve(4);
+Console.WriteLine(seats.Remaining);
+seats.Reserve(-1);
+Console.WriteLine(seats.Remaining);
+
+class Seats {
+    public int Remaining { get; private set; } = 3;
+    public void Reserve(int n) {
+        if (n <= Remaining) Remaining -= n;
+    }
+}
+```
+
+## Practice
+
+- Bank Account (Encapsulation)

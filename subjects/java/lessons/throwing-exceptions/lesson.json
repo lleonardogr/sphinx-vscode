@@ -1,14 +1,27 @@
 {
-  "title": "Throwing and Creating Exceptions",
+  "title": "Rejecting invalid operations",
   "topic": "Exceptions",
   "order": 2,
   "challenges": [
-    "insufficient-funds",
-    "robust-calculator"
+    "insufficient-funds"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Rejeição de operações inválidas",
+      "objectives": [
+        "Recusar uma operação inválida lançando uma exceção adequada.",
+        "Tire o `if` com o `throw` e rode: o que a média de nada dá agora? O que é melhor, uma exceção ou um número estranho?"
+      ],
+      "readings": [
+        {
+          "lookFor": "A cláusula throws, a instrução throw, e a hierarquia de Throwable: a diferença entre Exception e RuntimeException."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Throw an exception when a method gets a value it can't accept, and follow it up the call stack.",
-    "Create your own exception class, checked or unchecked."
+    "Reject an invalid operation by throwing an appropriate exception.",
+    "Remove the `if` with the `throw` and run: what does the average of nothing give now? Which is better, an exception or a strange number?"
   ],
   "readings": [
     {
@@ -21,18 +34,5 @@
       "lookFor": "The throws clause, the throw statement, and the Throwable hierarchy: the difference between Exception and RuntimeException."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Lançando e criando exceções",
-      "objectives": [
-        "Lançar uma exceção quando um método recebe um valor que não aceita, e acompanhá-la subindo a pilha de chamadas.",
-        "Criar a sua própria classe de exceção, verificada ou não."
-      ],
-      "readings": [
-        {
-          "lookFor": "A cláusula throws, a instrução throw, e a hierarquia de Throwable: a diferença entre Exception e RuntimeException."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

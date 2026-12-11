@@ -1,27 +1,54 @@
 ## In short
 
-A **record** is a class for plain data in one line: `record Song(String title, int seconds) {}` writes the constructor, the accessors `title()` and `seconds()`, `toString`, `equals` and `hashCode`, and its fields never change. An **enum** lists a fixed set of values, such as `enum Size { SMALL, MEDIUM, LARGE }`.
+Many classes just hold data. A **record** writes all the usual code for you from one line: `record Song(String title, int seconds) {}` gives a constructor, the accessors `title()` and `seconds()`, a readable `toString`, and an `equals` and `hashCode` that compare the values. Its fields can't change after creation. You can still add methods inside the braces.
+
+<!-- readings -->
+
+![Two news make two objects even with equal values; assigning shares one object; == compares objects and equals compares values](objects-memory-steps.svg)
+
+## 1. Records: classes for plain data
 
 ```java
-record Song(String title, int seconds) {}
-
-enum Size { SMALL, MEDIUM, LARGE }
+record Song(String title, int seconds) {
+    String length() {
+        return seconds / 60 + ":" + String.format("%02d", seconds % 60);
+    }
+}
 
 void main() {
-    Song a = new Song("Intro", 95);
-    Song b = new Song("Intro", 95);
-    IO.println(a == b);          // false: two objects
-    IO.println(a.equals(b));     // true: the same values
-    Set<Song> playlist = new HashSet<>(List.of(a, b));
-    IO.println(playlist.size()); // 1: equal songs count once
-
-    Size s = Size.valueOf("MEDIUM");
-    IO.println(s + " is size number " + (s.ordinal() + 1));
+    Song intro = new Song("Intro", 95);
+    IO.println(intro);
+    IO.println(intro.title() + " lasts " + intro.length());
 }
 ```
 
-`==` asks "the same object?"; `equals` asks "the same values?". A plain class inherits an `equals` that only compares references, so to compare values you override `equals` **and** `hashCode` together.
+🧪 **Try it:** add a field `String artist` to the record and fix the `new Song(...)` call. Then try `intro.seconds = 10;`: records can't change.
 
-**Watch out:** two objects that are `equals` must have the same `hashCode`, or a `HashSet` or `HashMap` treats them as different.
+### A closed set of payment results
 
-<!-- readings -->
+A sealed interface lists the types that may implement it. Each record carries just the data that its case needs. The switch extracts that data and must cover every permitted type.
+
+Predict the label for a declined payment. Add a third result type and use the compiler feedback to update the switch.
+
+```java
+sealed interface Payment permits Approved, Declined {}
+record Approved(int cents) implements Payment {}
+record Declined(String reason) implements Payment {}
+
+String label(Payment payment) {
+    return switch (payment) {
+        case Approved(int cents) -> "+" + cents;
+        case Declined(String reason) -> reason;
+    };
+}
+
+void main() {
+    IO.println(label(new Approved(250)));
+    IO.println(label(new Declined("limit")));
+}
+```
+
+## Practice
+
+- Points as Records
+- Equal Points (equals and hashCode)
