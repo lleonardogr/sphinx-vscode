@@ -5,7 +5,7 @@ import { ExamManager, formatDuration, formatWait } from './examSession';
 import { ExamDefinition, ExamQuestion, maxScore, questionKey, questionTitle } from './exams';
 import { QuizProgress } from './quizController';
 import { QuizDefinition } from './quizzes';
-import { PathGroup, PathItem, Requirement, TESTS_TOPIC, buildPath, groupLabel, pathSequence, requirementStatus, solvedToUnlock, unitIcon, unitItems, unitName } from './path';
+import { PathGroup, PathItem, Requirement, TESTS_TOPIC, buildPath, groupLabel, pathItemId, pathItemTitle, pathSequence, requirementStatus, solvedToUnlock, unitIcon, unitItems, unitName } from './path';
 import { LockRule } from './subjects';
 import { LessonDefinition } from './lessons';
 import { LessonProgress, readingCount } from './lessonPanel';
@@ -19,6 +19,7 @@ export type GroupMode = 'path' | 'difficulty' | 'progress';
 export const GROUP_MODES: GroupMode[] = ['path', 'difficulty', 'progress'];
 
 export type ChallengeNode =
+  | { kind: 'resume'; target: PathItem; unit: string; returning: boolean }
   | { kind: 'group'; group: PathGroup }
   /** A group in the difficulty and progress views. */
   | { kind: 'bucket'; id: string; label: string; icon: string; items: ChallengeNode[] }
@@ -52,6 +53,7 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
     private readonly javaProblems: () => JavaProblem[] = () => [],
     private readonly getLessons: () => LessonDefinition[] = () => [],
     private readonly lessonProgress?: LessonProgress,
+    private readonly lastItem: (subject: string) => string | undefined = () => undefined,
   ) {
     lessonProgress?.onDidChange(() => this.refresh());
     progress.onDidChange(() => this.refresh());
@@ -65,11 +67,19 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
 
   getChildren(node?: ChallengeNode): ChallengeNode[] {
     if (!node) {
+      const groups = this.path();
+      const sequence = pathSequence(groups);
+      const last = this.lastItem(this.subject);
+      const index = sequence.findIndex((it) => pathItemId(it) === last);
+      const pending = (it: PathItem) => this.status(it) !== 'done';
+      const target = sequence.slice(Math.max(index, 0)).find(pending) ?? sequence.find(pending);
+      const group = target && groups.find((g) => unitItems(g).some((it) => pathItemId(it) === pathItemId(target)));
       return [
+        ...(target && group ? [{ kind: 'resume', target, unit: groupLabel(group), returning: index >= 0 } as ChallengeNode] : []),
         ...this.javaProblems().slice(0, 1).map((problem): ChallengeNode => ({ kind: 'javaNotice', problem })),
         ...(this.visibleExams().length ? [{ kind: 'examsRoot' } as ChallengeNode] : []),
         ...(this.mode === 'path'
-          ? this.path().map((group): ChallengeNode => ({ kind: 'group', group }))
+          ? groups.map((group): ChallengeNode => ({ kind: 'group', group }))
           : this.buckets(this.mode)),
       ];
     }
@@ -147,6 +157,18 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
 
   getTreeItem(node: ChallengeNode): vscode.TreeItem {
     switch (node.kind) {
+      case 'resume': {
+        const label = node.returning ? tr('Resume', 'Retomar') : tr('Start here', 'Começar aqui');
+        const item = new vscode.TreeItem(`${label} · ${pathItemTitle(node.target)}`);
+        item.description = node.unit;
+        item.iconPath = new vscode.ThemeIcon('play-circle');
+        item.command = {
+          command: node.target.kind === 'lesson' ? 'sphinx.openLesson' : node.target.kind === 'quiz' ? 'sphinx.openQuiz' : 'sphinx.open',
+          title: label,
+          arguments: [pathItemId(node.target)],
+        };
+        return item;
+      }
       case 'group':
         return this.groupItem(node.group);
       case 'bucket':
@@ -196,7 +218,21 @@ export class ChallengeTreeProvider implements vscode.TreeDataProvider<ChallengeN
     const item = new vscode.TreeItem(groupLabel(group), vscode.TreeItemCollapsibleState.Expanded);
     item.id = `group:${group.kind}:${group.key}`;
     const stars = this.progress.bonusCount([...group.challenges, ...group.tests]);
-    item.description = ids.length ? `${solved}/${ids.length}${stars.total ? ` · ★ ${stars.earned}/${stars.total}` : ''}` : undefined;
+    const lessonCount = group.lessons.filter((l) => this.lessonProgress?.isRead(l.id)).length;
+    const progress = [];
+    if (group.lessons.length) {
+      progress.push(`${lessonCount}/${group.lessons.length} ${tr('lessons', 'lições')}`);
+    }
+    if (group.challenges.length) {
+      progress.push(`${this.progress.solvedCount(group.challenges.map((c) => c.id))}/${group.challenges.length} ${tr('challenges', 'desafios')}`);
+    }
+    if (group.tests.length) {
+      progress.push(`${this.progress.solvedCount(group.tests.map((c) => c.id))}/${group.tests.length} ${tr('tests', 'testes')}`);
+    }
+    if (stars.total) {
+      progress.push(`★ ${stars.earned}/${stars.total}`);
+    }
+    item.description = progress.join(' · ');
     item.iconPath = new vscode.ThemeIcon(
       done ? 'pass-filled' : (unitIcon(group.key) ?? (group.kind === 'custom' ? 'star-empty' : 'folder')),
       done ? new vscode.ThemeColor('testing.iconPassed') : undefined,

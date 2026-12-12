@@ -131,6 +131,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     () => javaSetup.problems(),
     () => lessons,
     lessonProgress,
+    (subject) => context.workspaceState.get<string>(`sphinx.resume.${subject}`),
   );
   javaSetup.onDidChange(() => tree.refresh());
   const GROUP_KEY = 'sphinx.groupBy';
@@ -140,8 +141,20 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   /** The units an item needs, with the student's progress in each. */
   const requirementsOf = (requires: string[]) => requirementStatus(requires, challenges, (id) => progress.isSolved(id));
   tree.locks = { lockedBy: (item, done) => lockedBy(item, done), rule: (item) => lockRuleFor(item) };
+  async function rememberPractice(item: Challenge | LessonDefinition | QuizDefinition): Promise<void> {
+    if (currentView() === 'teacher') {
+      return;
+    }
+    await context.workspaceState.update(`sphinx.resume.${subjectOf(item)}`, item.id);
+    tree.refresh();
+  }
+  async function clearResumeItems(): Promise<void> {
+    const keys = context.workspaceState.keys().filter((key) => key.startsWith('sphinx.resume.'));
+    await Promise.all(keys.map((key) => context.workspaceState.update(key, undefined)));
+    tree.refresh();
+  }
   const quizController = new QuizController(context.extensionUri, quizProgress, examManager, () => quizzes, () => exams, requirementsOf, (quiz) =>
-    allowedToOpen(quiz, quiz.title, !!quizProgress.get(quiz.id)),
+    allowedToOpen(quiz, quiz.title, !!quizProgress.get(quiz.id)), rememberPractice,
   );
   const lessonPanel = new LessonPanel(context.extensionUri, (msg, lesson) => void onLessonMessage(msg.type, lesson));
   const treeView = vscode.window.createTreeView('sphinx.list', { treeDataProvider: tree, showCollapseAll: true });
@@ -686,6 +699,9 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     await panel.show(c);
     postExamStatus(c);
     await showCodeBeside(ensureCodeFile(c));
+    if (!tq) {
+      await rememberPractice(c);
+    }
   }
 
   /** Opens the code in the second column, beside the description. */
@@ -775,6 +791,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     const notebook = config().get<boolean>('notebookLessons', true) ? lessonNotebookFile(lesson.dir, language()) : undefined;
     if (notebook) {
       await openLessonNotebook(lesson, notebook);
+      await rememberPractice(lesson);
       return;
     }
     const next = nextItem(lesson);
@@ -786,6 +803,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         .filter((c) => c.bonus.length)
         .map((c) => ({ challenge: c.title, goals: c.bonus.map((b) => ({ title: b.title, earned: progress.bonusEarned(c.id).includes(b.id) })) })),
     });
+    await rememberPractice(lesson);
   }
 
   /** Opens the student's copy of a lesson's notebook, with Sphinx's Java runner chosen for it. */
@@ -869,6 +887,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       await panel.show(c);
       panel.post({ type: 'running', mode });
 
+      const version = doc?.version;
       const tests = mode === 'run' ? c.tests.filter((t) => !t.hidden) : c.tests;
       const outcome = await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Window, title: mode === 'run' ? tr('Running sample tests…', 'Rodando os testes de exemplo…') : tr('Submitting…', 'Enviando…') },
@@ -886,7 +905,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       updateDiagnostics(file, outcome);
       cSetup.offerAfter(outcome);
       lastOutcome.set(c.id, redact(outcome));
-      panel.post({ type: 'result', mode, outcome: redact(outcome) });
+      panel.post({ type: 'result', mode, outcome: redact(outcome), currentCode: doc?.version === version }, c.id);
 
       if (outcome.kind === 'toolMissing') {
         // For C, the panel shows how to get a compiler (and cSetup offers the portable one on Windows).
@@ -901,7 +920,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       if (tq) {
         if (mode === 'submit') {
           const score = await examManager.recordSubmission(tq.exam, tq.question, outcome, fs.readFileSync(file, 'utf8'));
-          panel.post({ type: 'examScore', ...score, points: tq.question.points });
+          panel.post({ type: 'examScore', ...score, points: tq.question.points }, c.id);
         }
         postExamStatus(c);
         return; // exam questions don't count towards practice progress
@@ -916,19 +935,19 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       // Bonus goals: checked once the challenge's own tests pass; they never change whether it is solved.
       let newStars: string[] = [];
       if (solvedNow && c.bonus.length) {
-        panel.post({ type: 'bonusRunning' });
+        panel.post({ type: 'bonusRunning' }, c.id);
         const results = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: tr('Checking bonus goals…', 'Verificando os objetivos bônus…') }, () =>
           evaluateBonuses(c, file, runnerOptions()),
         );
         const fresh = await progress.recordBonus(c.id, results.filter((r) => r.achieved).map((r) => r.id));
         newStars = c.bonus.filter((b) => fresh.includes(b.id)).map((b) => b.title);
-        panel.post({ type: 'bonus', results, earned: progress.bonusEarned(c.id) });
+        panel.post({ type: 'bonus', results, earned: progress.bonusEarned(c.id) }, c.id);
         lastBonus.set(c.id, results);
       }
 
       const next = solvedNow ? nextItem(c) : undefined;
       if (solvedNow) {
-        panel.post({ type: 'solved', next: next && { title: itemTitle(next), quiz: next.kind === 'quiz' } });
+        panel.post({ type: 'solved', next: next && { title: itemTitle(next), quiz: next.kind === 'quiz' } }, c.id);
       }
       if (!firstSolve && newStars.length) {
         vscode.window.showInformationMessage(tr(`⭐ Bonus goal earned on "${c.title}": ${newStars.join(', ')}!`, `⭐ Objetivo bônus conquistado em "${c.title}": ${newStars.join(', ')}!`));
@@ -1002,7 +1021,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       cSetup.offerAfter(outcome);
       // When the input is one of the visible examples, we know what the output should be.
       const example = c.tests.find((t) => !t.hidden && normalizeOutput(t.input) === normalizeOutput(input));
-      panel.post({ type: 'customResult', outcome, expected: example?.output });
+      panel.post({ type: 'customResult', outcome, expected: example?.output }, c.id);
       if (outcome.kind === 'toolMissing') {
         await showToolMissing(outcome.message);
       }
@@ -1129,6 +1148,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     await progress.reset();
     await quizProgress.reset();
     await lessonProgress.reset();
+    await clearResumeItems();
     updateStatus();
     const current = panel.current;
     if (current && !parseExamChallengeId(current.id)) {
@@ -1622,6 +1642,12 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   };
 
   context.subscriptions.push(
+    vscode.workspace.onDidChangeTextDocument(({ document, contentChanges }) => {
+      const c = panel.current;
+      if (contentChanges.length && c && document.uri.fsPath === codePath(c)) {
+        panel.post({ type: 'codeChanged' });
+      }
+    }),
     vscode.commands.registerCommand('sphinx.open', withChallenge(openChallenge)),
     vscode.commands.registerCommand('sphinx.openQuiz', (arg?: unknown) => quizController.open(arg)),
     vscode.commands.registerCommand('sphinx.run', withChallenge((c) => runChallenge(c, 'run'))),
@@ -1844,6 +1870,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         await progress.reset();
         await quizProgress.reset();
         await lessonProgress.reset();
+        await clearResumeItems();
         updateStatus();
       }
     }),

@@ -138,8 +138,8 @@ export class ChallengePanel {
     return this.panel?.webview.html;
   }
 
-  post(message: unknown): void {
-    if (!this.panel) {
+  post(message: unknown, challengeId?: string): void {
+    if (!this.panel || (challengeId && this.challenge?.id !== challengeId)) {
       return;
     }
     if (this.ready) {
@@ -175,12 +175,10 @@ export class ChallengePanel {
       .join('');
 
     const visible = c.tests.filter((t) => !t.hidden);
+    const t = this.examInfo(c);
     const customInput = `
     <h3>${tr('Try your own input', 'Teste com sua própria entrada')}</h3>
-    <p class="muted">${tr(
-      "Run your program with any input you like and see what it prints. Rules and hidden tests are not checked here and it doesn't count as an attempt. Use <strong>Run</strong> and <strong>Submit</strong> for the real tests, or <strong>⌨ Run in Terminal</strong> to type the input while the program runs.",
-      'Execute seu programa com a entrada que quiser e veja o que ele imprime. Aqui as regras e os testes ocultos não são verificados, e não conta como tentativa. Use <strong>Executar</strong> e <strong>Enviar</strong> para os testes de verdade, ou <strong>⌨ Executar no terminal</strong> para digitar a entrada enquanto o programa roda.',
-    )}</p>
+    <p class="muted">${tr('Edit the input and run your code to inspect its output. You can experiment here without recording an attempt.', 'Edite a entrada e execute seu código para observar a saída. Você pode experimentar aqui sem registrar uma tentativa.')}</p>
     <textarea id="custom-input" rows="4" spellcheck="false" aria-label="${tr('Custom input', 'Entrada personalizada')}">${escapeHtml(visible[0]?.input ?? '')}</textarea>
     <div class="custom-buttons">
       <button class="secondary" id="run-custom">${tr('▶ Run with this input', '▶ Executar com esta entrada')}</button>
@@ -199,7 +197,6 @@ export class ChallengePanel {
       ? `<button class="secondary" data-action="aiHint" title="${tr('Get a hint about your current code from an AI tutor', 'Receba uma dica sobre o seu código de um tutor de IA')}">${tr('✨ Ask AI for a hint', '✨ Pedir uma dica à IA')}</button>
          <button class="link" data-action="aiSetup" title="${tr('Choose a local model or your own API key', 'Escolha um modelo local ou sua própria chave de API')}">${tr('AI settings', 'Configurar IA')}</button>`
       : `<span class="muted">${tr('AI hints are disabled for this challenge.', 'As dicas de IA estão desativadas neste desafio.')}</span>`;
-    const t = this.examInfo(c);
     const hints = t?.mode === 'closed'
       ? `<h3>${tr('Hints', 'Dicas')}</h3><p class="muted">${tr('Hints and AI hints are turned off during this closed exam.', 'As dicas e as dicas de IA ficam desativadas nesta prova fechada.')}</p>`
       : `<h3>${tr('Hints', 'Dicas')}</h3>
@@ -225,7 +222,7 @@ export class ChallengePanel {
       : '';
 
     const solved = !t && this.progress.isSolved(c.id);
-    const submitLabel = t ? tr(`✔ Submit (${t.submissionsLeft} left)`, `✔ Enviar (restam ${t.submissionsLeft})`) : tr('✔ Submit', '✔ Enviar');
+    const submitLabel = t ? tr(`✔ Submit (${t.submissionsLeft} left)`, `✔ Enviar (restam ${t.submissionsLeft})`) : tr('Submit solution', 'Enviar solução');
     const submitDisabled = t && (t.submissionsLeft === 0 || t.finished || !t.started) ? 'disabled' : '';
     const examBanner = t
       ? `<div id="exam-banner" class="banner ${t.finished ? 'success' : 'info'}"><strong>📝 ${escapeHtml(t.examTitle)}</strong> · ${t.mode === 'closed' ? tr('Closed exam', 'Prova fechada') : tr('Open exam', 'Prova aberta')}
@@ -254,12 +251,14 @@ export class ChallengePanel {
       <span class="skills" title="${tr('Topics this challenge combines', 'Assuntos que este desafio combina')}">${tr('Mixes', 'Combina')}: ${c.skills.map((s) => `<span class="badge skill">${escapeHtml(unitName(s))}</span>`).join('')}</span>` : ''}
     </div>${requirementsHtml(t ? [] : this.requirements(c))}
     <div class="toolbar">
-      <button data-action="run" title="${tr('Compile and run the sample tests (Cmd/Ctrl+Alt+R)', 'Compilar e executar os testes de exemplo (Cmd/Ctrl+Alt+R)')}">${tr('▶ Run', '▶ Executar')}</button>
-      <button data-action="submit" class="primary" title="${tr('Run all tests, including hidden ones (Cmd/Ctrl+Alt+Enter)', 'Executar todos os testes, inclusive os ocultos (Cmd/Ctrl+Alt+Enter)')}" ${submitDisabled}>${submitLabel}</button>
-      <button data-action="terminal" class="secondary" title="${tr('Run your program in a terminal and type the input yourself', 'Executar o programa em um terminal e digitar a entrada você mesmo')}">${tr('⌨ Run in Terminal', '⌨ Executar no terminal')}</button>
-      <span class="spacer"></span>
+      <button data-action="run" class="${t ? 'secondary' : 'primary'}" title="${tr('Compile and run the sample tests (Cmd/Ctrl+Alt+R)', 'Compilar e executar os testes de exemplo (Cmd/Ctrl+Alt+R)')}">${tr('Test examples', 'Testar exemplos')}</button>
+      <button data-action="submit" class="${t ? 'primary' : 'secondary'}" title="${tr('Run all tests, including hidden ones (Cmd/Ctrl+Alt+Enter)', 'Executar todos os testes, inclusive os ocultos (Cmd/Ctrl+Alt+Enter)')}" ${submitDisabled}>${submitLabel}</button>
       <button data-action="openCode" class="secondary">${tr('Open code', 'Abrir código')}</button>
+      <details class="more-actions"><summary>${tr('More actions', 'Mais ações')}</summary><div>
+      <button data-action="terminal" class="secondary" title="${tr('Run your program in a terminal and type the input yourself', 'Executar o programa em um terminal e digitar a entrada você mesmo')}">${tr('⌨ Run in Terminal', '⌨ Executar no terminal')}</button>
+
       <button data-action="reset" class="secondary">${tr('Reset code', 'Restaurar código')}</button>
+      </div></details>
     </div>
   </header>
 
@@ -267,14 +266,33 @@ export class ChallengePanel {
   <section id="results" aria-live="polite"></section>
 
   <main>
+    ${!t ? `<nav class="challenge-views" aria-label="${tr('Challenge view', 'Visualização do desafio')}">
+      <button type="button" data-view="brief" aria-pressed="true">${tr('Problem', 'Enunciado')}</button>
+      ${visible.length ? `<button type="button" data-view="predict" aria-pressed="false">${tr('Predict output', 'Prever saída')}</button>` : ''}
+      <button type="button" data-view="lab" aria-pressed="false">${tr('Input lab', 'Laboratório')}</button>
+    </nav>` : ''}
+    <div data-pane="brief">
     <section class="description">${description}</section>
     ${requirements}
     <h3>${tr('Examples', 'Exemplos')}</h3>
     ${examples}
     ${hiddenCount ? `<p class="muted">${tr(`+ ${hiddenCount} hidden test${hiddenCount > 1 ? 's' : ''} run when you submit.`, `+ ${hiddenCount} teste${hiddenCount > 1 ? 's' : ''} oculto${hiddenCount > 1 ? 's' : ''} ao enviar.`)}</p>` : ''}
-    ${customInput}
     ${bonus}
     ${hints}
+    </div>
+    ${!t && visible.length ? `<section data-pane="predict" hidden>
+      <h2>${tr('What will the program print?', 'Qual será a saída do programa?')}</h2>
+      <label for="prediction-case">${tr('Public example', 'Exemplo público')}</label>
+      <select id="prediction-case">${visible.map((_, i) => `<option value="${i}">${tr('Example', 'Exemplo')} ${i + 1}</option>`).join('')}</select>
+      <p class="label">${tr('Input', 'Entrada')}</p><pre id="prediction-input"></pre>
+      <label for="prediction-answer">${tr('Your predicted output', 'Sua previsão da saída')}</label>
+      <textarea rows="3" id="prediction-answer" spellcheck="false"></textarea>
+      <button id="prediction-check">${tr('Check prediction', 'Conferir previsão')}</button>
+      <button id="explore-prediction">${tr('Try in the lab', 'Testar no laboratório')}</button>
+      <div id="prediction-result" aria-live="polite"></div>
+      <script type="application/json" id="prediction-outputs">${JSON.stringify(visible.map((test) => test.output)).replace(/</g, '\\u003c')}</script>
+    </section>` : ''}
+    <section data-pane="lab" ${!t ? 'hidden' : ''}>${customInput}</section>
     <p class="muted style-note">${
       c.language === 'csharp'
         ? tr(

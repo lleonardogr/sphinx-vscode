@@ -109,18 +109,16 @@ button:hover {
   background: var(--vscode-button-secondaryHoverBackground);
 }
 
-button.primary,
-button[data-action='run'] {
+button.primary {
   color: var(--vscode-button-foreground);
   background: var(--vscode-button-background);
 }
 
-button.primary:hover,
-button[data-action='run']:hover {
+button.primary:hover {
   background: var(--vscode-button-hoverBackground);
 }
 
-button.primary {
+body:not([data-challenge]) button.primary {
   background: var(--pass);
   color: #fff;
 }
@@ -365,7 +363,7 @@ button.link {
   margin: 0;
 }
 
-#custom-input {
+#custom-input, #prediction-answer {
   width: 100%;
   box-sizing: border-box;
   font-family: var(--vscode-editor-font-family);
@@ -378,7 +376,7 @@ button.link {
   resize: vertical;
 }
 
-#custom-input:focus {
+#custom-input:focus, #prediction-answer:focus {
   outline: 1px solid var(--vscode-focusBorder);
 }
 
@@ -510,3 +508,51 @@ ul.bonus-results li.earned {
 ul.bonus details {
   margin: 4px 0 0 20px;
 }
+
+body[data-challenge] .toolbar, .challenge-views {
+  flex-wrap: wrap;
+}
+.challenge-views {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+.challenge-views button {
+  padding: 6px 10px;
+  color: var(--vscode-foreground);
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.challenge-views button[aria-pressed="true"] {
+  border-bottom-color: var(--vscode-focusBorder);
+  font-weight: 600;
+}
+.challenge-views button:hover, .more-actions summary:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.more-actions {
+  position: relative;
+  margin-inline-start: auto;
+}
+.more-actions summary {
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.more-actions > div {
+  position: absolute;
+  right: 0;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  min-width: max-content;
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--border);
+}
+#prediction-case {
+  color: var(--vscode-dropdown-foreground);
+  background: var(--vscode-dropdown-background);
+}
+#prediction-answer { display: block; margin: 4px 0 8px; }
+[data-pane] { scroll-margin-top: 10em; }

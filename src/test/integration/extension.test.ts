@@ -67,6 +67,14 @@ test('opening a challenge creates Main.java with the starter code, beside the de
   await vscode.commands.executeCommand('sphinx.open', 'fizzbuzz');
   assert.ok(fs.existsSync(api.codePath(challenge('fizzbuzz'))));
   assert.ok(isStarter('fizzbuzz'));
+  const resume = api.tree.getChildren().find((n) => n.kind === 'resume');
+  assert.ok(resume);
+  assert.deepEqual(api.tree.getTreeItem(resume).command?.arguments, ['fizzbuzz']);
+  const html = api.panelHtml() ?? '';
+  assert.match(html, /data-view="predict"/);
+  assert.match(html, /data-view="lab"/);
+  const publicOutputs = JSON.parse(html.match(/id="prediction-outputs">([^<]*)<\/script>/)![1]);
+  assert.deepEqual(publicOutputs, challenge('fizzbuzz').tests.filter((test) => !test.hidden).map((test) => test.output));
   // The description on the left, the code on the right: two editor groups.
   const layout = vscode.window.tabGroups.all.map((g) => `${g.viewColumn}:${g.tabs.map((t) => t.label).join(',')}`);
   const groupOf = (match: (t: vscode.Tab) => boolean) => vscode.window.tabGroups.all.find((g) => g.tabs.some(match))?.viewColumn;
@@ -307,6 +315,7 @@ test('an exam: start, submit a question, finish, and hand in a results file', as
   fs.mkdirSync(path.dirname(answer), { recursive: true });
   fs.writeFileSync(answer, read(path.join(ROOT, 'exams', 'exam-1', 'parking-fee', 'Solution.java')));
   await vscode.commands.executeCommand('sphinx.open', 'exam:exam-1:parking-fee');
+  assert.doesNotMatch(api.panelHtml() ?? '', /data-view="predict"|id="prediction-outputs"/);
   // Exams confirm before using up one of the limited submissions.
   dialogs.answer = (m, buttons) => (m.startsWith('Submit your answer') ? buttons.find((b) => b === 'Submit') : undefined);
   await vscode.commands.executeCommand('sphinx.submit', 'exam:exam-1:parking-fee');
