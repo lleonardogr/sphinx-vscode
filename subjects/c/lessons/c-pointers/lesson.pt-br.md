@@ -1,29 +1,26 @@
 ## Em resumo
 
-Um **ponteiro** guarda o endereço de uma variável. `&x` é o endereço de `x`; se `p` o guarda, `*p` é o próprio `x`, para ler ou mudar. É assim que uma função muda as variáveis de quem a chamou, e como o `scanf` preenche as suas.
+A memória é uma fileira enorme de bytes numerados, e cada variável fica num **endereço**. `&x` devolve o endereço de `x`; o `printf` mostra endereços com `%p`. Os números mudam de uma execução para outra, mas a ideia não.
 
-```c
-#include <stdio.h>
-
-void min_max(const int *values, int n, int *min, int *max) {
-    *min = *max = values[0];
-    for (const int *p = values + 1; p < values + n; p++) {
-        if (*p < *min) *min = *p;
-        if (*p > *max) *max = *p;
-    }
-}
-
-int main(void) {
-    int temps[] = {21, 17, 25, 19};
-    int low, high;
-    min_max(temps, 4, &low, &high);
-    printf("%d to %d\n", low, high);    // 17 to 25
-    return 0;
-}
-```
-
-O nome de um array é o endereço do primeiro elemento, então `values + 1` aponta para o elemento seguinte e `a[i]` quer dizer `*(a + i)`.
-
-**Cuidado:** um ponteiro precisa apontar para um lugar válido antes de você usar `*`. Seguir `NULL`, ou um endereço que nunca foi definido, trava ou corrompe a memória.
+Um **ponteiro** é uma variável que guarda um endereço. `int *p = &x;` faz `p` apontar para `x`. Aí `*p` quer dizer "a variável para onde `p` aponta": ler `*p` lê `x`, e `*p = 9;` escreve em `x`. O `*` tem dois trabalhos: numa declaração ele diz "ponteiro"; numa expressão ele **segue** o ponteiro. Os slides mostram isso passo a passo.
 
 <!-- readings -->
+
+![int x = 5 mora em 0x1000; p = &x guarda esse endereço; *p = 9 escreve 9 em x pelo ponteiro](pointer-steps.pt-br.svg)
+
+## 1. Toda variável tem um endereço
+
+```c
+int x = 5;
+int y = 7;
+printf("x = %d mora em %p\n", x, (void *) &x);
+printf("y = %d mora em %p\n", y, (void *) &y);
+printf("um int ocupa %zu bytes\n", sizeof x);
+```
+
+🧪 **Experimente:** rode duas vezes: os endereços mudam? Qual a distância entre `x` e `y`?
+
+## Pratique
+
+- Ordenar três
+- Estatísticas por ponteiros

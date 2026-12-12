@@ -1,52 +1,61 @@
 ## In short
 
-OOP has four pillars:
+Object-oriented programming rests on four ideas. You've already used the first two a little; this lesson goes through each one.
 
-| Pillar | Means |
-|---|---|
-| **Encapsulation** | `private` fields, changed only through methods |
-| **Inheritance** | `class Dog extends Animal` reuses and extends a parent class |
-| **Polymorphism** | an `Animal` variable holds any subclass, each answering its own way |
-| **Abstraction** | code uses the general idea (`Animal`), not each kind's details |
+If any code can change a field, nothing stops an invalid value, such as a thermostat at 500 degrees. Mark the fields `private`: only the class's own methods can touch them. Other code goes through methods that check every change. A method that only reads a field is often called a **getter**.
+
+<!-- readings -->
+
+## 1. The four pillars
 
 ```java
-class Animal {
-    private final String name;
+class Thermostat {
+    private int target = 20;
 
-    Animal(String name) {
-        this.name = name;
+    void setTarget(int degrees) {
+        if (degrees < 10 || degrees > 30) {
+            IO.println("Ignored: " + degrees + " is out of range");
+            return;
+        }
+        target = degrees;
     }
 
-    String describe() {
-        return name + ": " + sound();
-    }
-
-    String sound() {
-        return "...";
-    }
-}
-
-class Dog extends Animal {
-    Dog(String name) {
-        super(name);
-    }
-
-    @Override
-    String sound() {
-        return "Woof";
+    int getTarget() {
+        return target;
     }
 }
 
 void main() {
-    List<Animal> zoo = List.of(new Dog("Rex"), new Animal("Generic"));
-    for (Animal a : zoo) {
-        IO.println(a.describe());
-    }
+    Thermostat t = new Thermostat();
+    t.setTarget(23);
+    t.setTarget(500);
+    IO.println("Target: " + t.getTarget());
 }
 ```
 
-`describe()` calls `sound()`, and Java picks the version of the **object's** class while the program runs.
+🧪 **Try it:** in `main`, write `t.target = 500;`: it compiles here, because a compact source file wraps everything, `main` included, in one class, and `private` only stops code outside that class. In a separate file, the same line is an error, so always go through `setTarget`. Then add `void warmer()`, which raises the target by 1 but never above 30.
 
-**Watch out:** `@Override` asks the compiler to check that you really replace a parent's method. Without it, a typo such as `Sound()` silently creates a new method.
+### Try a new case
 
-<!-- readings -->
+A seat reservation must keep its previous state when a request exceeds capacity. Predict the two outputs. Add a check that also rejects a negative request.
+
+```java
+class Seats {
+    private int available = 3;
+    void reserve(int n) {
+        if (n <= available) available -= n;
+    }
+    int remaining() { return available; }
+}
+void main() {
+    Seats seats = new Seats();
+    seats.reserve(4);
+    IO.println(seats.remaining());
+    seats.reserve(-1);
+    IO.println(seats.remaining());
+}
+```
+
+## Practice
+
+- Bank Account (Encapsulation)

@@ -1,0 +1,39 @@
+{
+  "title": "Object display and class state",
+  "topic": "CsOOP",
+  "order": 2,
+  "challenges": [
+    "cs-book-tostring",
+    "cs-id-generator"
+  ],
+  "readings": [
+    {
+      "title": "Classes",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read \"Reference types\", \"Declaring classes\", \"Creating objects\" and \"Constructors and initialization\". The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Representação do objeto e estado da classe",
+      "readings": [
+        {
+          "lookFor": "Leia \"Tipos de referência\", \"Declarando classes\", \"Criando objetos\" e \"Construtores e inicialização\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Escolher o texto que representa um objeto.",
+        "Acompanhar um estado compartilhado com um membro estático."
+      ]
+    }
+  },
+  "objectives": [
+    "Choose the text that represents an object.",
+    "Track shared state with a static member."
+  ],
+  "notebookRevision": 2
+}

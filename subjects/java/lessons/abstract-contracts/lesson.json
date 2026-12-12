@@ -1,0 +1,38 @@
+{
+  "title": "Sharing behavior with abstract classes",
+  "topic": "OOP",
+  "order": 7,
+  "challenges": [
+    "notifications-abstract-class"
+  ],
+  "readings": [
+    {
+      "title": "Abstract Methods and Classes",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/oop/inheritance/abstract-classes/",
+      "type": "article",
+      "minutes": 7,
+      "lang": "en",
+      "lookFor": "What makes a method or a class abstract, then the section \"Abstract Classes Compared to Interfaces\", which says when to choose each one, and the GraphicObject example."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Comportamento compartilhado em classes abstratas",
+      "readings": [
+        {
+          "lookFor": "O que torna um método ou uma classe abstratos, depois a seção \"Abstract Classes Compared to Interfaces\", que diz quando escolher cada um, e o exemplo do GraphicObject."
+        }
+      ],
+      "objectives": [
+        "Escolher entre uma classe base compartilhada e uma interface.",
+        "Implementar uma operação comum a objetos com comportamentos diferentes."
+      ]
+    }
+  },
+  "objectives": [
+    "Choose between a shared base class and an interface.",
+    "Implement a common operation for objects with different behavior."
+  ],
+  "notebookRevision": 2
+}

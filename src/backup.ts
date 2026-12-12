@@ -103,7 +103,7 @@ export function readBackup(zip: Uint8Array): { manifest: BackupManifest; files: 
 
 // ---------------------------------------------------------------- merging
 
-type Lessons = Record<string, { readAt: string }>;
+type Lessons = Record<string, { readAt?: string; startedAt?: string }>;
 type Quizzes = Record<string, { best: number; total: number; attempts: number }>;
 
 const earliest = (a?: string, b?: string) => (a && b ? (a < b ? a : b) : a ?? b);
@@ -144,7 +144,9 @@ export function mergeQuizzes(local: Quizzes = {}, backup: Quizzes = {}): Quizzes
 export function mergeLessons(local: Lessons = {}, backup: Lessons = {}): Lessons {
   const out: Lessons = { ...local };
   for (const [id, b] of Object.entries(backup)) {
-    out[id] = { readAt: earliest(out[id]?.readAt, b.readAt) ?? b.readAt };
+    const readAt = earliest(out[id]?.readAt, b.readAt);
+    const startedAt = earliest(out[id]?.startedAt, b.startedAt);
+    out[id] = { ...(readAt && { readAt }), ...(startedAt && { startedAt }) };
   }
   return out;
 }
@@ -177,7 +179,7 @@ export function summarize(manifest: BackupManifest, files: BackupFile[]): { solv
   return {
     solved: Object.values(progress).filter((p) => p.status === 'solved').length,
     quizzes: Object.keys(manifest.state['sphinx.quizzes'] ?? {}).length,
-    lessons: Object.keys(manifest.state['sphinx.lessons'] ?? {}).length,
+    lessons: Object.values((manifest.state['sphinx.lessons'] ?? {}) as Lessons).filter((lesson) => lesson?.readAt).length,
     exams: Object.keys(manifest.state['sphinx.exams'] ?? {}).length,
     codeFiles: files.filter((f) => f.path.startsWith('code/')).length,
     libraryFiles: files.filter((f) => f.path.startsWith('library/')).length,

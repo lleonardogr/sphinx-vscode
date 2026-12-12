@@ -1,16 +1,39 @@
 {
-  "title": "Stacks and Queues",
+  "title": "Queues and monotonic stacks",
   "topic": "StacksQueues",
   "order": 1,
   "requires": [
     "Collections"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Filas e pilhas monotônicas",
+      "objectives": [
+        "Acompanhar a ordem de atendimento de uma fila e manter uma pilha de elementos pendentes.",
+        "Empilhe 1, 2, 3 e desempilhe duas vezes: o que sobra? Faça o mesmo com uma fila.",
+        "Troque `>=` por `<=`: o que a pilha acha agora? Conte os push e pop para 7 valores."
+      ],
+      "readings": [
+        {
+          "lookFor": "As tabelas de métodos: quais lançam uma exceção num deque vazio (ou cheio) e quais devolvem null ou false, e por que o ArrayDeque substitui a velha classe Stack."
+        },
+        {
+          "lookFor": "\"Nearest Smaller Element\": a pilha guarda só os valores que ainda podem ser resposta, e isso a deixa monotônica. Warmer Days é a mesma ideia com \"maior\" e para a direita. Escolha Java nas configurações do site para ver código em Java."
+        },
+        {
+          "lookFor": "\"Sliding Window Maximum in O(N)\", Method 1 (Deque): os valores saem pelo fundo quando chega um maior e pela frente quando saem da janela. Pule \"With Two Pointers\" (a unidade 1 cobriu) e as listas de problemas."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "round-robin",
+    "warmer-days"
+  ],
   "objectives": [
-    "Choose between a stack and a queue for a task, and use ArrayDeque as either",
-    "Simulate a process that takes turns with a queue",
-    "Find each element's next bigger value with a monotonic stack, in O(n)",
-    "Keep a sliding window's maximum with a monotonic deque",
-    "Evaluate an expression with operator precedence using two stacks"
+    "Trace queue service order and maintain a stack of unresolved elements.",
+    "Push 1, 2, 3 and pop twice: what is left? Do the same with a queue.",
+    "Change `>=` to `<=`: what does the stack find now? Count the pushes and pops for 7 values."
   ],
   "readings": [
     {
@@ -41,27 +64,5 @@
       "lookFor": "\"Sliding Window Maximum in O(N)\", Method 1 (Deque): values leave the back when a bigger one arrives and the front when they leave the window. Skip \"With Two Pointers\" (unit 1 covered it) and the problem lists."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Pilhas e filas",
-      "objectives": [
-        "Escolher entre uma pilha e uma fila para uma tarefa, e usar ArrayDeque como qualquer uma das duas",
-        "Simular um processo que funciona em turnos com uma fila",
-        "Achar o próximo valor maior de cada elemento com uma pilha monotônica, em O(n)",
-        "Manter o máximo de uma janela deslizante com um deque monotônico",
-        "Calcular uma expressão com precedência de operadores usando duas pilhas"
-      ],
-      "readings": [
-        {
-          "lookFor": "As tabelas de métodos: quais lançam uma exceção num deque vazio (ou cheio) e quais devolvem null ou false, e por que o ArrayDeque substitui a velha classe Stack."
-        },
-        {
-          "lookFor": "\"Nearest Smaller Element\": a pilha guarda só os valores que ainda podem ser resposta, e isso a deixa monotônica. Warmer Days é a mesma ideia com \"maior\" e para a direita. Escolha Java nas configurações do site para ver código em Java."
-        },
-        {
-          "lookFor": "\"Sliding Window Maximum in O(N)\", Method 1 (Deque): os valores saem pelo fundo quando chega um maior e pela frente quando saem da janela. Pule \"With Two Pointers\" (a unidade 1 cobriu) e as listas de problemas."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,31 +1,32 @@
 ## In short
 
-A **record** is a class for data: `record Point(int X, int Y);` writes the constructor, properties, `ToString`, and **value equality** (two points with the same X and Y are `==`). An **enum** names a fixed set of values, each a number underneath. Plain classes compare by **reference**: two separate objects are different unless you override `Equals` and `GetHashCode`.
+A **positional record**, `record Point(int X, int Y);`, is a whole class in one line: constructor, read-only properties, a readable `ToString`, and equality by value. Records don't change after they're built; `with` makes a copy with some values replaced. Add methods in braces.
 
-```csharp
-var a = new Point(1, 2);
-var b = a with { Y = 5 };          // a copy with one change
-Console.WriteLine(a == new Point(1, 2));   // True
-Console.WriteLine(b);                      // Point { X = 1, Y = 5 }
-Coin c = Coin.Dime;
-Console.WriteLine((int)c);                 // 10
-
-record Point(int X, int Y);
-enum Coin { Penny = 1, Nickel = 5, Dime = 10 }
-```
-
-**Watch out:** a type used as a `HashSet` value or `Dictionary` key needs `Equals` and `GetHashCode` that agree.
+For a plain class, `==` asks "the same object?". Override `Equals(object)` and `GetHashCode()` to compare by value, so `HashSet` and `Dictionary` treat equal objects as one; `HashCode.Combine(x, y)` builds the hash. Records do this for you. A `struct` is a **value type**: assigning it copies the whole value, so there's no shared object at all.
 
 <!-- readings -->
 
-## Coming from Java?
+![Two class objects with the same values are not equal, the same object is, and two records with the same values are equal](equality-steps.svg)
 
-The same idea, in each language:
+## 1. Records
 
-| Java | C# |
-|---|---|
-| `record Point(int x, int y) {}` prints `Point[x=1, y=2]` | `record Point(int X, int Y);` prints `Point { X = 1, Y = 2 }` |
-| `p.equals(q)` for records | `p == q` compares the values |
-| enums with fields and constructors | enums are named numbers: `Dime = 10` |
-| `equals` / `hashCode`, `Objects.hash(x, y)` | `Equals` / `GetHashCode`, `HashCode.Combine(x, y)` |
-| no user-defined value types | `struct`: copied on assignment |
+```csharp
+var a = new Point(1, 2);
+var b = new Point(4, 6);
+Console.WriteLine(a);
+Console.WriteLine($"distance: {a.DistanceTo(b)}");
+var moved = a with { X = 4, Y = 6 };
+Console.WriteLine(moved == b);
+
+record Point(int X, int Y)
+{
+    public double DistanceTo(Point other) => Math.Sqrt(Math.Pow(other.X - X, 2) + Math.Pow(other.Y - Y, 2));
+}
+```
+
+🧪 **Try it:** try `a.X = 10;` and read the error. Then put two equal points in a `HashSet<Point>` and print its `Count`.
+
+## Practice
+
+- Points as Records
+- Equal Points (Equals and GetHashCode)

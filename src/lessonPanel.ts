@@ -14,17 +14,30 @@ export class LessonProgress {
 
   constructor(private readonly state: vscode.Memento) {}
 
-  private all(): Record<string, { readAt: string }> {
-    return this.state.get<Record<string, { readAt: string }>>(KEY, {});
+  private all(): Record<string, { startedAt?: string; readAt?: string }> {
+    return this.state.get(KEY, {});
   }
 
   isRead(id: string): boolean {
-    return id in this.all();
+    return !!this.all()[id]?.readAt;
+  }
+
+  isStarted(id: string): boolean {
+    return !!this.all()[id]?.startedAt;
+  }
+
+  async markStarted(id: string): Promise<void> {
+    const all = this.all();
+    if (!all[id]) {
+      await this.state.update(KEY, { ...all, [id]: { startedAt: new Date().toISOString() } });
+      this.changed.fire();
+    }
   }
 
   async markRead(id: string): Promise<void> {
-    if (!this.isRead(id)) {
-      await this.state.update(KEY, { ...this.all(), [id]: { readAt: new Date().toISOString() } });
+    const all = this.all();
+    if (!all[id]?.readAt) {
+      await this.state.update(KEY, { ...all, [id]: { ...all[id], readAt: new Date().toISOString() } });
       this.changed.fire();
     }
   }

@@ -445,7 +445,7 @@ Share your lessons like challenges: in a [pack](#the-easy-way-export-a-pack-then
 
 #### Notebook lessons
 
-A lesson can also come as a **notebook**: put `lesson.ipynb` (and `lesson.pt-br.ipynb`) in its folder. Clicking the lesson then copies the notebook to the student's `sphinx/notebooks/` folder, with the images next to it, and opens it in VS Code's notebook editor, where students run and change the code. A copy that is already there is kept, with the student's changes. Every built-in lesson works this way. The setting `sphinx.notebookLessons` turns it off.
+A lesson can also come as a **notebook**: put `lesson.ipynb` (and `lesson.pt-br.ipynb`) in its folder. Clicking the lesson then copies the notebook to the student's `sphinx/notebooks/` folder, with the images next to it, and opens it in VS Code's notebook editor, where students run and change the code. A copy that is already there is kept, with the student's changes. When a revision substantially changes the lesson, set `notebookRevision` in `lesson.json` to 2 or a higher integer. Sphinx opens a new copy under `notebooks/<lesson-id>/v<revision>/`, with separate files for each language and the diagrams for that lesson. Every built-in lesson works this way. The setting `sphinx.notebookLessons` turns it off.
 
 Sphinx runs the notebook's cells itself (the **Sphinx** kernel): Java with the student's JDK, and C with the same compiler and memory checks as C challenges. There's no Jupyter or kernel to install. A notebook in a C subject has C cells (`"languageId": "c"` in each cell's metadata, or `"language_info": {"name": "c"}` for the whole notebook); everything else is Java:
 

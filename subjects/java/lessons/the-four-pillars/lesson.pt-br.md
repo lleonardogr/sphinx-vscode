@@ -1,52 +1,61 @@
 ## Em resumo
 
-A orientação a objetos tem quatro pilares:
+A programação orientada a objetos se apoia em quatro ideias. Você já usou as duas primeiras um pouco; esta lição passa por cada uma.
 
-| Pilar | Significa |
-|---|---|
-| **Encapsulamento** | os campos são `private`; os métodos cuidam de cada mudança |
-| **Herança** | `class Dog extends Animal` reaproveita e estende uma classe pai |
-| **Polimorfismo** | uma variável `Animal` pode guardar qualquer subclasse, e cada uma responde do seu jeito |
-| **Abstração** | o código trabalha com a ideia geral (`Animal`), não com os detalhes de cada tipo |
+Se qualquer código pode mudar um campo, nada impede um valor inválido, como um termostato a 500 graus. Marque os campos como `private`: só os métodos da própria classe podem mexer neles. O resto do código passa por métodos que conferem cada mudança. Um método que só lê um campo costuma se chamar **getter**.
+
+<!-- readings -->
+
+## 1. Os quatro pilares
 
 ```java
-class Animal {
-    private final String name;
+class Thermostat {
+    private int target = 20;
 
-    Animal(String name) {
-        this.name = name;
+    void setTarget(int degrees) {
+        if (degrees < 10 || degrees > 30) {
+            IO.println("Ignorado: " + degrees + " está fora da faixa");
+            return;
+        }
+        target = degrees;
     }
 
-    String describe() {
-        return name + ": " + sound();
-    }
-
-    String sound() {
-        return "...";
-    }
-}
-
-class Dog extends Animal {
-    Dog(String name) {
-        super(name);
-    }
-
-    @Override
-    String sound() {
-        return "Au";
+    int getTarget() {
+        return target;
     }
 }
 
 void main() {
-    List<Animal> zoo = List.of(new Dog("Rex"), new Animal("Genérico"));
-    for (Animal a : zoo) {
-        IO.println(a.describe());
-    }
+    Thermostat t = new Thermostat();
+    t.setTarget(23);
+    t.setTarget(500);
+    IO.println("Alvo: " + t.getTarget());
 }
 ```
 
-O `describe()` chama `sound()`, e o Java escolhe a versão da classe do **objeto** enquanto o programa roda.
+🧪 **Experimente:** no `main`, escreva `t.target = 500;`: aqui compila, porque um arquivo de código compacto põe tudo, o `main` incluído, dentro de uma classe só, e o `private` só barra código de fora dessa classe. Num arquivo separado, a mesma linha dá erro, então passe sempre pelo `setTarget`. Depois acrescente `void warmer()`, que sobe o alvo em 1, mas nunca acima de 30.
 
-**Cuidado:** o `@Override` pede ao compilador para conferir que você realmente substitui um método do pai. Sem ele, um erro de digitação como `Sound()` cria um método novo sem avisar.
+### Experimente outro caso
 
-<!-- readings -->
+Uma reserva deve manter o número de lugares disponíveis quando o pedido excede a capacidade. Preveja as duas saídas. Acrescente uma verificação que também recuse pedidos negativos.
+
+```java
+class Seats {
+    private int available = 3;
+    void reserve(int n) {
+        if (n <= available) available -= n;
+    }
+    int remaining() { return available; }
+}
+void main() {
+    Seats seats = new Seats();
+    seats.reserve(4);
+    IO.println(seats.remaining());
+    seats.reserve(-1);
+    IO.println(seats.remaining());
+}
+```
+
+## Pratique
+
+- Conta bancária (encapsulamento)

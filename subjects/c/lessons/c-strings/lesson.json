@@ -1,15 +1,35 @@
 {
-  "title": "Strings in C",
+  "title": "Character buffers",
   "topic": "CStrings",
   "order": 1,
   "requires": [
     "CArrays",
     "Strings"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Buffers de caracteres",
+      "objectives": [
+        "Reservar espaço para o terminador de uma string e editar caracteres.",
+        "Mude o texto para `\"hello\"`: o que `sizeof` e `strlen` dão agora? Depois ponha `s[1] = '\\0';` antes do último `printf`: onde o texto termina?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Literais de string, variáveis de string, o tamanho, o terminador '\\0', e por que copiar uma string exige strcpy. \"String Variables as Arrays\" é a seção principal."
+        },
+        {
+          "lookFor": "Opcional: figuras de uma string na memória, terminando em \\0, e \"String Length\". O tipo string do CS50 é um nome próprio para char *; no Sphinx escreva arrays de char."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "word-stats",
+    "vigenere-cipher"
+  ],
   "objectives": [
-    "Store text in char arrays ended by '\\0', with room for the terminator, and read whole lines safely with fgets.",
-    "Use strlen, strcmp, strcpy, strchr and snprintf, and explain why == does not compare strings.",
-    "Walk through a string character by character to split, transform or wrap it."
+    "Allocate room for a string terminator and edit individual characters.",
+    "Change the text to `\"hello\"`: what do `sizeof` and `strlen` give now? Then set `s[1] = '\\0';` before the last `printf`: where does the text end?"
   ],
   "readings": [
     {
@@ -31,22 +51,5 @@
       "lookFor": "Optional: pictures of a string in memory, ending in \\0, and \"String Length\". CS50's string type is its own name for char *; in Sphinx write char arrays."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Strings em C",
-      "objectives": [
-        "Guardar texto em arrays de char terminados por '\\0', com espaço para o terminador, e ler linhas inteiras com segurança com fgets.",
-        "Usar strlen, strcmp, strcpy, strchr e snprintf, e explicar por que == não compara strings.",
-        "Percorrer uma string caractere por caractere para dividir, transformar ou quebrar o texto."
-      ],
-      "readings": [
-        {
-          "lookFor": "Literais de string, variáveis de string, o tamanho, o terminador '\\0', e por que copiar uma string exige strcpy. \"String Variables as Arrays\" é a seção principal."
-        },
-        {
-          "lookFor": "Opcional: figuras de uma string na memória, terminando em \\0, e \"String Length\". O tipo string do CS50 é um nome próprio para char *; no Sphinx escreva arrays de char."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

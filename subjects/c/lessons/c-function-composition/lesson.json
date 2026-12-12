@@ -1,0 +1,56 @@
+{
+  "title": "State and function composition",
+  "topic": "CFunctions",
+  "order": 2,
+  "requires": [
+    "CBasics",
+    "Methods"
+  ],
+  "readings": [
+    {
+      "title": "Functions",
+      "source": "Beej's Guide to C Programming, chapter 4",
+      "url": "https://beej.us/guide/bgc/html/split/functions.html",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Passing by value, function prototypes, and why int f(void) is not the same as int f() in older C."
+    },
+    {
+      "title": "Static variables",
+      "source": "freeCodeCamp, The C Beginner's Handbook",
+      "url": "https://www.freecodecamp.org/news/the-c-beginners-handbook/#heading-static-variables",
+      "type": "article",
+      "minutes": 3,
+      "lang": "en",
+      "lookFor": "Optional: a static local variable keeps its value from one call to the next. The \"Global variables\" section right after shows the other way to share state, and why it is riskier."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Estado e composição de funções",
+      "readings": [
+        {
+          "lookFor": "Passagem por valor, protótipos de funções, e por que int f(void) não é o mesmo que int f() no C mais antigo."
+        },
+        {
+          "lookFor": "Opcional: uma variável local static mantém o valor de uma chamada para a outra. A seção \"Global variables\", logo depois, mostra o outro jeito de compartilhar estado, e por que é mais arriscado."
+        }
+      ],
+      "objectives": [
+        "Acompanhar o estado entre chamadas sucessivas e combinar funções em um cálculo.",
+        "Tente imprimir `count` dentro do `main`: nenhuma das duas é visível ali."
+      ]
+    }
+  },
+  "challenges": [
+    "month-calendar",
+    "change-making",
+    "expression-evaluator"
+  ],
+  "objectives": [
+    "Trace state across successive calls and combine functions in a calculation.",
+    "Try to print `count` inside `main`: neither one is visible there."
+  ],
+  "notebookRevision": 2
+}

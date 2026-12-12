@@ -12,8 +12,18 @@ Por cima do IP, o **TCP** numera os dados, confirma o que chegou e reenvia o que
 
 <!-- readings -->
 
-## Verifique
+## 1. Pacotes
 
-1. Por que uma chamada de vídeo usa UDP enquanto um download usa TCP?
-2. Quais são os endereços de rede e de broadcast de `10.20.30.40/24`?
-3. Um roteador tem rotas para `10.0.0.0/8` e `10.1.0.0/16`. Para onde ele manda um pacote para `10.1.2.3`, e por quê?
+```java
+int payload = 1460; // bytes de dados num pacote típico de 1500 bytes, depois de 40 bytes de cabeçalhos
+for (long size : new long[] {1_000, 100_000, 5_000_000}) {
+    long packets = (size + payload - 1) / payload; // arredondado para cima
+    IO.println(String.format("%,10d bytes: %,6d pacotes", size, packets));
+}
+```
+
+🧪 **Experimente:** quantos pacotes um vídeo de 700 MB precisa? Que fração de todos os bytes enviados são cabeçalhos?
+
+## Pratique
+
+- Endereço IPv4 válido

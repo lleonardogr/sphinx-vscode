@@ -1,20 +1,28 @@
 ## In short
 
-`+ - * /` work as in math, with `*` and `/` before `+` and `-`. Between two `int`s, `/` keeps only the whole part and `%` gives the remainder. `IO.readln()` reads a line as **text**; `Integer.parseInt` and `Double.parseDouble` turn it into a number.
+Java does arithmetic like a calculator: `+`, `-`, `*` (times) and `/` (divided by). As in math, `*` and `/` come **before** `+` and `-`, and parentheses change the order: `2 + 3 * 4` is `14`, while `(2 + 3) * 4` is `20`.
 
-```java
-void main() {
-    int minutes = Integer.parseInt(IO.readln());   // say 135
-    IO.println(minutes / 60 + "h " + minutes % 60 + "min");
-    double bill = Double.parseDouble(IO.readln()); // say 100
-    double each = bill / 3;
-    IO.println(String.format("%.2f each", each));  // 33.33 each
-    IO.println(Math.round(each) + " rounded");
-}
-```
-
-`String.format("%.2f", x)` shows 2 decimals; `Math.round` rounds to the nearest whole number.
-
-**Watch out:** `7 / 2` is `3`, not `3.5`. Write `7 / 2.0` when you need the decimals.
+Here is the surprise: when **both** sides of `/` are `int`s, the result is an `int` too, and the decimals are **dropped**. `17 / 6` is `2`, not `2.83`. The other half of that division is `%`, the **remainder**: `17 % 6` is `5`, because 17 = 6 × 2 + 5.
 
 <!-- readings -->
+
+![17 / 6 is 2 full boxes, 17 % 6 is the 5 left over (6 × 2 + 5 = 17), and 17 / 6.0 keeps the decimals: 2.8333](division-steps.svg)
+
+## 1. Arithmetic: + - * / and the order of operations
+
+```java
+IO.println(2 + 3 * 4);
+IO.println((2 + 3) * 4);
+IO.println(10 - 4 - 3);    // left to right: (10 - 4) - 3
+
+double width = 2.5;
+double height = 4;
+IO.println("Area: " + width * height);
+```
+
+🧪 **Try it:** predict `10 - 4 - 3` and `10 - (4 - 3)` before running. Then compute the average of 6, 7 and 9: where do the parentheses go?
+
+## Practice
+
+- Arithmetic Operators
+- Rectangle Area and Perimeter

@@ -1,31 +1,30 @@
 ## Em resumo
 
-Uma **`Queue<T>`** é uma fila: `Enqueue` entra no fim, `Dequeue` sai da frente (o primeiro a entrar é o primeiro a sair). Uma **`Stack<T>`** é uma pilha: `Push` põe no topo, `Pop` tira do topo (o último a entrar é o primeiro a sair). As duas têm `Peek` para olhar sem tirar, e `Count`.
+Uma `Queue<T>` atende as coisas na ordem em que chegaram: balcões de atendimento, filas de impressão, tarefas esperando a vez. `Enqueue` põe no fim, `Dequeue` tira da frente, `Peek` olha a frente. Um `foreach` (ou `string.Join`) vai da frente para o fim. Os slides mostram as duas coleções.
+
+<!-- readings -->
+
+![Uma fila ana bia caio perde ana pela frente; uma pilha a b c perde c pelo topo](queue-stack-steps.pt-br.svg)
+
+## 1. Queue: o primeiro a entrar, primeiro a sair
 
 ```csharp
 var line = new Queue<string>();
 line.Enqueue("ana");
 line.Enqueue("bia");
-Console.WriteLine(line.Dequeue());   // ana
-var undo = new Stack<string>();
-undo.Push("type a");
-undo.Push("type b");
-Console.WriteLine(undo.Pop());       // type b
-if (line.TryDequeue(out string next)) Console.WriteLine(next);   // bia
+line.Enqueue("caio");
+Console.WriteLine($"esperando: {string.Join(", ", line)}");
+Console.WriteLine($"atendendo {line.Dequeue()}");
+Console.WriteLine($"próximo: {line.Peek()}, {line.Count} restam");
+while (line.TryDequeue(out string person))
+{
+    Console.WriteLine($"atendendo {person}");
+}
+Console.WriteLine(line.Count);
 ```
 
-**Cuidado:** `Dequeue`, `Pop` e `Peek` lançam exceção numa coleção vazia; confira `Count` ou use `TryDequeue` / `TryPop`.
+🧪 **Experimente:** chame `line.Dequeue()` mais uma vez no fim e leia a exceção.
 
-<!-- readings -->
+## Pratique
 
-## Vindo do Java?
-
-A mesma ideia, em cada linguagem:
-
-| Java | C# |
-|---|---|
-| `Queue<String> q = new ArrayDeque<>();` | `var q = new Queue<string>();` |
-| `q.offer(x)` / `q.poll()` (null when empty) | `q.Enqueue(x)` / `q.TryDequeue(out var x)` |
-| `Deque<Character> s = new ArrayDeque<>();` | `var s = new Stack<char>();` |
-| `s.push(x)` / `s.pop()` / `s.peek()` | `s.Push(x)` / `s.Pop()` / `s.Peek()` |
-| `PriorityQueue<E>` | `PriorityQueue<TElement, TPriority>` |
+- Fila de atendimento (Queue)

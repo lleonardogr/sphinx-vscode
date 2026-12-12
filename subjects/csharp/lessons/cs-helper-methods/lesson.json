@@ -1,15 +1,28 @@
 {
-  "title": "Breaking Problems into Methods",
+  "title": "Composing helper methods",
   "topic": "CsMethods",
   "order": 2,
   "challenges": [
     "cs-gcd-lcm",
-    "cs-overloaded-area",
     "cs-perfect-numbers"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Composição de métodos auxiliares",
+      "objectives": [
+        "Dividir um cálculo em métodos menores e combinar seus resultados.",
+        "Tente dois números grandes, como 2000000000 e 1999999999. O que daria errado sem o `(long)`?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia até \"Sintaxe de função local\"; depois, na página de métodos, o exemplo de sobrecarga. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Split a problem into small methods that call each other.",
-    "Overload methods inside a class, and know why local functions can't share a name."
+    "Break a calculation into smaller methods and combine their results.",
+    "Try two big numbers, like 2000000000 and 1999999999. What would go wrong without `(long)`?"
   ],
   "readings": [
     {
@@ -22,18 +35,5 @@
       "lookFor": "Read up to \"Local function syntax\"; then, in the Methods page, the overloading example. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Quebrando problemas em métodos",
-      "objectives": [
-        "Dividir um problema em métodos pequenos que chamam uns aos outros.",
-        "Sobrecarregar métodos dentro de uma classe, e saber por que funções locais não podem repetir o nome."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia até \"Sintaxe de função local\"; depois, na página de métodos, o exemplo de sobrecarga. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

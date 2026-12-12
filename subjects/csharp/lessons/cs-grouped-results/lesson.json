@@ -1,0 +1,39 @@
+{
+  "title": "Partitioning and indexing groups",
+  "topic": "CsLinq",
+  "order": 4,
+  "challenges": [
+    "cs-pass-or-fail",
+    "cs-word-index"
+  ],
+  "readings": [
+    {
+      "title": "Grouping data (C#)",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/grouping-data",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read the GroupBy and ToLookup sections, with the method-syntax examples. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Particionamento e indexação de grupos",
+      "readings": [
+        {
+          "lookFor": "Leia as seções de GroupBy e ToLookup, com os exemplos na sintaxe de métodos. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Construir um índice ou uma partição a partir de valores agrupados.",
+        "Faça todos passarem: quanto é `groups[false].Count()`? Depois acrescente uma segunda `\"ana\"` e leia o que o `ToDictionary` diz."
+      ]
+    }
+  },
+  "objectives": [
+    "Build a lookup or partition from grouped values.",
+    "Make everyone pass: what is `groups[false].Count()`? Then add a second `\"ana\"` and read what `ToDictionary` says."
+  ],
+  "notebookRevision": 2
+}

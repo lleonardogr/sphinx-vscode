@@ -35,7 +35,7 @@ describe('import', () => {
     const { ok, errors } = checkImportables(findImportables(dir, 'shared'), builtIn, builtInQuizzes);
     assert.deepEqual(errors, []);
     assert.equal(ok.length, 4);
-    assert.equal(ok.find((i) => i.kind === 'lesson')?.title, 'Bits and Bytes');
+    assert.equal(ok.find((i) => i.kind === 'lesson')?.title, 'Bits and storage units');
     assert.deepEqual(findSolutions(path.join(dir, 'my-fizzbuzz')).map((f) => path.basename(f)).sort(), FIZZBUZZ_SOLUTIONS);
   });
 

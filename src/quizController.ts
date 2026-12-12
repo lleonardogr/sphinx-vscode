@@ -68,6 +68,7 @@ export class QuizController implements vscode.Disposable {
     private readonly requirements: (requires: string[]) => Requirement[] = () => [],
     /** Whether a practice quiz may open (prerequisite locks); it explains why not. */
     private readonly canOpen: (quiz: QuizDefinition) => Promise<boolean> = async () => true,
+    private readonly onPracticeOpen?: (quiz: QuizDefinition) => Promise<void>,
   ) {
     this.panel = new QuizPanel(extensionUri, (msg, quiz) => void this.onMessage(msg, quiz));
   }
@@ -139,6 +140,7 @@ export class QuizController implements vscode.Disposable {
     }
     const score = this.progress.get(quiz.id);
     await this.panel.show(quiz, { best: score ? `${score.best} / ${score.total}` : undefined, requirements: this.requirements(quiz.requires ?? []) });
+    await this.onPracticeOpen?.(quiz);
   }
 
   /** Whether the quiz panel is showing this quiz. */

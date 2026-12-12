@@ -1,0 +1,39 @@
+{
+  "title": "Recursive decomposition",
+  "topic": "Recursion",
+  "order": 2,
+  "challenges": [
+    "recursive-palindrome",
+    "tower-of-hanoi"
+  ],
+  "readings": [
+    {
+      "title": "How Recursion Works — Explained with Flowcharts and a Video",
+      "source": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/news/how-recursion-works-explained-with-flowcharts-and-a-video-de61f40cb7f9/",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "The box-inside-a-box story, the base case and the recursive case, and the call stack drawn as a pile of boxes."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Decomposição recursiva",
+      "readings": [
+        {
+          "lookFor": "A história da caixa dentro da caixa, o caso base e o caso recursivo, e a pilha de chamadas desenhada como uma pilha de caixas."
+        }
+      ],
+      "objectives": [
+        "Acompanhar a divisão de um problema recursivo e a formação do resultado.",
+        "Mude o `sum` para devolver o **maior** valor: o caso base e o passo que combina mudam os dois."
+      ]
+    }
+  },
+  "objectives": [
+    "Trace how a recursive problem splits into subproblems and returns a result.",
+    "Change `sum` to return the **largest** value instead: the base case and the combining step both change."
+  ],
+  "notebookRevision": 2
+}

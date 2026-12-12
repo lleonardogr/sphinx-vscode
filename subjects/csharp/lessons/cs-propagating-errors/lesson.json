@@ -1,0 +1,38 @@
+{
+  "title": "Handling errors across method calls",
+  "topic": "CsExceptions",
+  "order": 3,
+  "challenges": [
+    "cs-robust-calculator"
+  ],
+  "readings": [
+    {
+      "title": "Create and throw exceptions",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Read \"Throw exceptions\" and \"Define exception classes\"; skip the parts about tasks. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Tratamento de erros entre chamadas",
+      "readings": [
+        {
+          "lookFor": "Leia \"Lançar exceções\" e \"Definir classes de exceção\"; pule as partes sobre tasks. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Identificar quem trata uma exceção e decidir como continuar a execução.",
+        "Tire o `checked` da multiplicação: quanto `65536 * 32768` dá agora?"
+      ]
+    }
+  },
+  "objectives": [
+    "Identify the caller that handles an exception and decide how it can recover.",
+    "Remove `checked` from the multiplication: what does `65536 * 32768` give now?"
+  ],
+  "notebookRevision": 2
+}

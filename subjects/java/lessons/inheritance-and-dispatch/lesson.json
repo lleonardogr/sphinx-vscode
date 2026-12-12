@@ -1,0 +1,38 @@
+{
+  "title": "Inheritance and abstract base classes",
+  "topic": "OOP",
+  "order": 4,
+  "challenges": [
+    "shapes-inheritance"
+  ],
+  "readings": [
+    {
+      "title": "Polymorphism",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/oop/inheritance/polymorphism/",
+      "type": "article",
+      "minutes": 7,
+      "lang": "en",
+      "lookFor": "The Bicycle example: each subclass overrides printDescription, and the same call gives a different answer. Then super for calling the parent's version, and how subclass constructors call the parent's."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Herança e classes base abstratas",
+      "readings": [
+        {
+          "lookFor": "O exemplo da Bicycle: cada subclasse sobrescreve printDescription, e a mesma chamada dá uma resposta diferente. Depois o super para chamar a versão do pai, e como os construtores das subclasses chamam o do pai."
+        }
+      ],
+      "objectives": [
+        "Identificar o comportamento implementado em uma classe base.",
+        "Implementar uma operação abstrata em uma subclasse concreta."
+      ]
+    }
+  },
+  "objectives": [
+    "Identify the behavior implemented in a base class.",
+    "Implement an abstract operation in a concrete subclass."
+  ],
+  "notebookRevision": 2
+}

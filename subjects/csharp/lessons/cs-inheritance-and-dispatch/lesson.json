@@ -1,0 +1,38 @@
+{
+  "title": "Inheritance and abstract base classes",
+  "topic": "CsOOP",
+  "order": 4,
+  "challenges": [
+    "cs-shapes-inheritance"
+  ],
+  "readings": [
+    {
+      "title": "Polymorphism",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Read the first example (shapes) and \"Virtual members\"; then skim the Object-oriented programming overview page linked at the top. The page has a Portuguese version: change en-us to pt-br in the address."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Herança e classes base abstratas",
+      "readings": [
+        {
+          "lookFor": "Leia o primeiro exemplo (formas) e \"Membros virtuais\"; depois passe os olhos na página de visão geral de programação orientada a objetos, no link do topo. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Identificar o comportamento implementado em uma classe base.",
+        "Implementar uma operação abstrata em uma subclasse concreta."
+      ]
+    }
+  },
+  "objectives": [
+    "Identify the behavior implemented in a base class.",
+    "Implement an abstract operation in a concrete subclass."
+  ],
+  "notebookRevision": 2
+}

@@ -1,16 +1,28 @@
 {
-  "title": "Thinking Recursively",
+  "title": "Base cases and smaller inputs",
   "topic": "Recursion",
   "order": 1,
   "challenges": [
     "recursive-factorial",
-    "recursive-digit-sum",
-    "recursive-palindrome",
-    "tower-of-hanoi"
+    "recursive-digit-sum"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Casos base e entradas menores",
+      "objectives": [
+        "Identificar um caso base e reduzir a entrada a cada chamada recursiva.",
+        "Troque de lugar as linhas `IO.println(\"hip \" + times);` e `cheer(times - 1);`: por que os números saem na ordem contrária, e só depois que as chamadas acabam? Depois tire o caso base e rode: o `StackOverflowError` quer dizer que as chamadas nunca pararam."
+      ],
+      "readings": [
+        {
+          "lookFor": "A história da caixa dentro da caixa, o caso base e o caso recursivo, e a pilha de chamadas desenhada como uma pilha de caixas."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Write a recursive method: a base case, and a call on a smaller problem.",
-    "Trace the calls a recursive method makes on the call stack."
+    "Identify a base case and reduce the input on each recursive call.",
+    "Swap the two lines `IO.println(\"hip \" + times);` and `cheer(times - 1);`: why do the numbers come out in the opposite order, and after the calls end? Then remove the base case and run: the `StackOverflowError` means the calls never stopped."
   ],
   "readings": [
     {
@@ -23,18 +35,5 @@
       "lookFor": "The box-inside-a-box story, the base case and the recursive case, and the call stack drawn as a pile of boxes."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Pensando recursivamente",
-      "objectives": [
-        "Escrever um método recursivo: um caso base, e uma chamada com um problema menor.",
-        "Acompanhar as chamadas que um método recursivo faz na pilha de chamadas."
-      ],
-      "readings": [
-        {
-          "lookFor": "A história da caixa dentro da caixa, o caso base e o caso recursivo, e a pilha de chamadas desenhada como uma pilha de caixas."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,0 +1,56 @@
+{
+  "title": "Editing and parsing lines",
+  "topic": "CStrings",
+  "order": 2,
+  "requires": [
+    "CArrays",
+    "Strings"
+  ],
+  "readings": [
+    {
+      "title": "Strings",
+      "source": "Beej's Guide to C Programming, chapter 7",
+      "url": "https://beej.us/guide/bgc/html/split/strings.html",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "String literals, string variables, getting the length, the terminator '\\0', and why copying a string needs strcpy. \"String Variables as Arrays\" is the key section."
+    },
+    {
+      "title": "Lecture 2: Strings",
+      "source": "CS50x (Harvard), lecture notes",
+      "url": "https://cs50.harvard.edu/x/2026/notes/2/#strings",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "Optional: pictures of a string in memory, ending in \\0, and \"String Length\". CS50's string type is its own name for char *; in Sphinx write char arrays."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Edição e interpretação de linhas",
+      "readings": [
+        {
+          "lookFor": "Literais de string, variáveis de string, o tamanho, o terminador '\\0', e por que copiar uma string exige strcpy. \"String Variables as Arrays\" é a seção principal."
+        },
+        {
+          "lookFor": "Opcional: figuras de uma string na memória, terminando em \\0, e \"String Length\". O tipo string do CS50 é um nome próprio para char *; no Sphinx escreva arrays de char."
+        }
+      ],
+      "objectives": [
+        "Ler uma linha com limite de tamanho e interpretar seu conteúdo.",
+        "Tire o `\\n` do texto inicial e rode: o `strcspn` devolve o tamanho, então nada quebra."
+      ]
+    }
+  },
+  "challenges": [
+    "label-printer",
+    "word-wrap",
+    "csv-fields"
+  ],
+  "objectives": [
+    "Read a bounded line and interpret its contents.",
+    "Remove the `\\n` from the initial text and run: `strcspn` gives the length, so nothing breaks."
+  ],
+  "notebookRevision": 2
+}

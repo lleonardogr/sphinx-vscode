@@ -1,34 +1,28 @@
 ## In short
 
-An **array** holds a fixed number of values of one type, side by side. `numbers[i]` reads or writes the element at index `i`, from `0` to `numbers.Length - 1`. A new `int[]` starts full of zeros.
+`int[] a = { 4, 8, 15 };` creates an array with those values; `new int[5]` creates five zeros (`false` for `bool`, `null` for `string`). The size never changes. Indexes go from `0` to `Length - 1`; anything else throws an `IndexOutOfRangeException`.
 
-```csharp
-int[] numbers = { 4, 8, 15, 16 };
-int[] scores = new int[3];        // 0 0 0
-scores[0] = 10;
-int sum = 0;
-foreach (int n in numbers)
-{
-    sum += n;
-}
-Console.WriteLine(sum);                       // 43
-Console.WriteLine(string.Join(" ", numbers)); // 4 8 15 16
-```
-
-Use `for` when you need the index, `foreach` when you only need the values.
-
-**Watch out:** `int[] b = a;` doesn't copy the array: `a` and `b` are two names for the same one.
+`for (int i = 0; i < a.Length; i++)` gives you each index, so you can also look at neighbours or write back. `foreach (int x in a)` gives just the values, read-only. Running totals, maximums and counts all follow the same shape: a variable before the loop, updated inside it.
 
 <!-- readings -->
 
-## Coming from Java?
+## 1. Creating and indexing
 
-The same idea, in each language:
+```csharp
+int[] a = { 4, 8, 15 };
+int[] zeros = new int[5];
+a[1] = 42;
+Console.WriteLine($"{a[0]} {a[1]} {a[^1]} (length {a.Length})");
+Console.WriteLine(string.Join(", ", zeros));
+string[] names = new string[2];
+Console.WriteLine(names[0] == null);
+```
 
-| Java | C# |
-|---|---|
-| `int[] a = new int[3];` | `int[] a = new int[3];` (the same) |
-| `a.length` | `a.Length` |
-| `Arrays.toString(a)` | `string.Join(" ", a)` |
-| `Arrays.sort(a)` | `Array.Sort(a)` |
-| `ArrayIndexOutOfBoundsException` | `IndexOutOfRangeException` |
+🧪 **Try it:** read `a[3]` and read the exception. Then create a `bool[3]` and print it with `string.Join`.
+
+## Practice
+
+- Array Sum
+- Largest and Smallest
+- Count Occurrences
+- Above Average (foreach)

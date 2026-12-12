@@ -1,0 +1,55 @@
+{
+  "title": "Grids and large arrays",
+  "topic": "CArrays",
+  "order": 2,
+  "requires": [
+    "CFunctions",
+    "Arrays"
+  ],
+  "readings": [
+    {
+      "title": "Arrays",
+      "source": "Beej's Guide to C Programming, chapter 6",
+      "url": "https://beej.us/guide/bgc/html/split/arrays.html",
+      "type": "article",
+      "minutes": 10,
+      "lang": "en",
+      "lookFor": "Getting the length with sizeof, initializers, \"Out of Bounds!\", multidimensional arrays, and passing arrays to functions. The pointer parts of 6.6 make full sense after the Pointers unit."
+    },
+    {
+      "title": "Lecture 2: Arrays",
+      "source": "CS50x (Harvard), lecture notes",
+      "url": "https://cs50.harvard.edu/x/2026/notes/2/#arrays",
+      "type": "article",
+      "minutes": 6,
+      "lang": "en",
+      "lookFor": "Optional: how an array sits in memory, one element after another, with pictures. Skip \"Reading Levels\" and \"Debugging\" at the top."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Grades e arrays grandes",
+      "readings": [
+        {
+          "lookFor": "O tamanho com sizeof, inicializadores, \"Out of Bounds!\", arrays multidimensionais e a passagem de arrays para funções. As partes com ponteiros da seção 6.6 fazem sentido completo depois da unidade de ponteiros."
+        },
+        {
+          "lookFor": "Opcional: como um array fica na memória, um elemento depois do outro, com figuras. Pule \"Reading Levels\" e \"Debugging\" no começo."
+        }
+      ],
+      "objectives": [
+        "Representar uma grade e estimar a memória exigida por suas dimensões.",
+        "Acrescente a soma de cada linha no fim dela."
+      ]
+    }
+  },
+  "challenges": [
+    "big-factorial",
+    "game-of-life"
+  ],
+  "objectives": [
+    "Represent a grid and estimate the storage its dimensions require.",
+    "Add the sum of each row at the end of its line."
+  ],
+  "notebookRevision": 2
+}

@@ -1,17 +1,28 @@
 {
-  "title": "Arithmetic and Input",
+  "title": "Arithmetic expressions",
   "topic": "Basics",
   "order": 2,
   "challenges": [
     "arithmetic-operators",
-    "rectangle-area",
-    "temperature-converter",
-    "time-converter",
-    "split-the-bill"
+    "rectangle-area"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Expressões aritméticas",
+      "objectives": [
+        "Calcular uma expressão respeitando a precedência e a divisão inteira.",
+        "Preveja `10 - 4 - 3` e `10 - (4 - 3)` antes de rodar. Depois calcule a média de 6, 7 e 9: onde vão os parênteses?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Os operadores aritméticos, depois os atalhos de atribuição (+=, ++). Repare no que o / faz com dois ints. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Predict what + - * / and % give with whole numbers, and get decimals when you need them.",
-    "Turn a line the user typed into a number, and round or format the result."
+    "Evaluate an expression using operator precedence and integer division.",
+    "Predict `10 - 4 - 3` and `10 - (4 - 3)` before running. Then compute the average of 6, 7 and 9: where do the parentheses go?"
   ],
   "readings": [
     {
@@ -24,18 +35,5 @@
       "lookFor": "The arithmetic operators, then the assignment shortcuts (+=, ++). Notice what / does with two ints. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Aritmética e entrada",
-      "objectives": [
-        "Prever o que + - * / e % dão com números inteiros, e conseguir as casas decimais quando precisar.",
-        "Transformar uma linha digitada em número, e arredondar ou formatar o resultado."
-      ],
-      "readings": [
-        {
-          "lookFor": "Os operadores aritméticos, depois os atalhos de atribuição (+=, ++). Repare no que o / faz com dois ints. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

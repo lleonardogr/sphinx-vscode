@@ -1,29 +1,33 @@
 ## Em resumo
 
-Problemas grandes ficam mais fáceis quando você os divide em **métodos pequenos que fazem uma coisa cada**, e depois os combina. Um método que responde uma pergunta de sim ou não devolve um `boolean` e costuma se chamar `isAlgumaCoisa`. Dois métodos podem ter o mesmo nome se os parâmetros forem diferentes: isso é **sobrecarga**.
+Um método pode chamar outros métodos. Faça métodos pequenos que fazem uma coisa cada, depois combine-os: o método maior fica quase como uma frase.
+
+Um método que responde uma pergunta devolve um `boolean` e costuma se chamar `isAlgumaCoisa` ou `hasAlgumaCoisa`. Ele deixa o código principal parecido com uma frase: `if (isLeapYear(y))`. Ele pode dar `return` assim que a resposta é conhecida.
+
+<!-- readings -->
+
+![daysIn(2023, 2025) chama daysIn para cada ano, que pergunta ao isLeapYear; as respostas voltam pela pilha de chamadas e somam 1096 dias](helper-calls-steps.pt-br.svg)
+
+## 1. Métodos que chamam métodos
 
 ```java
-boolean isLeapYear(int y) {
-    return y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
+double circleArea(double radius) {
+    return Math.PI * radius * radius;
 }
 
-int daysIn(int year) {
-    return isLeapYear(year) ? 366 : 365;
-}
-
-int daysIn(int from, int to) {           // sobrecarregado: dois anos
-    int total = 0;
-    for (int y = from; y <= to; y++) {
-        total += daysIn(y);
-    }
-    return total;
+double ringArea(double outer, double inner) {
+    return circleArea(outer) - circleArea(inner);
 }
 
 void main() {
-    IO.println(daysIn(2024) + " " + daysIn(2023, 2025));
+    IO.println(circleArea(1));
+    IO.println(ringArea(3, 2));
 }
 ```
 
-**Cuidado:** duas sobrecargas precisam diferir nos parâmetros, não só no tipo de retorno.
+🧪 **Experimente:** escreva `double squareArea(double side)` e use-o num método para a área de uma moldura quadrada (lado de fora menos lado de dentro).
 
-<!-- readings -->
+## Pratique
+
+- MDC e MMC
+- Números perfeitos

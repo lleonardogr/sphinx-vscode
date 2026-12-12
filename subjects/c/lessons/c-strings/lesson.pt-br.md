@@ -1,27 +1,25 @@
 ## Em resumo
 
-O C não tem um tipo `String`: uma string é um array de `char` cujo texto termina com o caractere `'\0'`. As funções acham o fim procurando por ele, então o array precisa de uma posição a mais. `<string.h>` tem as ferramentas: `strlen`, `strcmp`, `strcpy`, `strchr`.
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main(void) {
-    char name[32];                              // até 31 caracteres + '\0'
-    if (fgets(name, sizeof name, stdin) == NULL) {
-        return 1;
-    }
-    name[strcspn(name, "\n")] = '\0';           // o fgets mantém a quebra de linha
-    if (strcmp(name, "Ada") == 0) {             // == compararia endereços
-        printf("Hello again, %s!\n", name);
-    }
-    printf("%zu letters\n", strlen(name));
-    return 0;
-}
-```
-
-O `fgets` para na quebra de linha ou quando o array enche, então nunca escreve depois do fim. `snprintf(buffer, sizeof buffer, …)` monta texto com a mesma garantia.
-
-**Cuidado:** uma string sem `'\0'` continua pela memória que vier depois. Deixe espaço para ele: `"Ada"` precisa de 4 chars.
+O C não tem o tipo `String`. Uma string é um array de `char`, e o texto termina no caractere especial `'\0'` (o byte 0). `char s[] = "hi";` ocupa **3** bytes: `'h'`, `'i'` e `'\0'`. Toda função de string acha o fim andando até o `'\0'`, então ele precisa estar sempre lá. Os slides mostram os bytes.
 
 <!-- readings -->
+
+![Uma string em C é um array de char que termina em '\0': strlen conta até ele, e strcat escreve sobre ele e põe um novo no fim](string-bytes-steps.pt-br.svg)
+
+## 1. Uma string é um array de char que termina em '\0'
+
+```c
+char s[] = "hi";
+printf("sizeof: %zu, strlen: %zu\n", sizeof s, strlen(s));
+for (size_t i = 0; i < sizeof s; i++) {
+    printf("s[%zu] = '%c' (código %d)\n", i, s[i] ? s[i] : '0', s[i]);
+}
+printf("%s\n", s);
+```
+
+🧪 **Experimente:** mude o texto para `"hello"`: o que `sizeof` e `strlen` dão agora? Depois ponha `s[1] = '\0';` antes do último `printf`: onde o texto termina?
+
+## Pratique
+
+- Estatísticas de palavras
+- Cifra de Vigenère

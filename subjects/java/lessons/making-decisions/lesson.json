@@ -1,18 +1,28 @@
 {
-  "title": "if, else and Logic",
+  "title": "Choosing a branch",
   "topic": "Conditionals",
   "order": 1,
   "challenges": [
     "even-or-odd",
-    "largest-of-three",
-    "grade-calculator",
-    "leap-year",
-    "triangle-classifier",
-    "shipping-cost"
+    "grade-calculator"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Escolha entre alternativas",
+      "objectives": [
+        "Identificar o ramo escolhido por uma comparação ou sequência de alternativas.",
+        "Mude `age` para `18` e, **antes de rodar**, anote o que cada linha vai imprimir. Quais linhas mudam? Depois tente `17`."
+      ],
+      "readings": [
+        {
+          "lookFor": "if, else if e else, com os exemplos de notas. A seção de switch vem na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Choose between paths with if, else if and else, with the conditions in the right order.",
-    "Combine conditions with &&, || and !, and compare text with equals."
+    "Trace the branch selected by a comparison or a sequence of alternatives.",
+    "Change `age` to `18` and, **before running**, write down what each line will print. Which lines change? Then try `17`."
   ],
   "readings": [
     {
@@ -25,18 +35,5 @@
       "lookFor": "if, else if and else, with the examples of grades. The switch section comes in the next lesson. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "if, else e lógica",
-      "objectives": [
-        "Escolher entre caminhos com if, else if e else, com as condições na ordem certa.",
-        "Combinar condições com &&, || e !, e comparar textos com equals."
-      ],
-      "readings": [
-        {
-          "lookFor": "if, else if e else, com os exemplos de notas. A seção de switch vem na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

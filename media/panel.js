@@ -52,16 +52,63 @@
   if (customBox) {
     customBox.addEventListener('input', () => {
       saved[challengeId] = customBox.value;
-      vscode.setState({ ...state, customInputs: saved });
+      vscode.setState({ ...vscode.getState(), customInputs: saved });
     });
   }
+  const viewButtons = document.querySelectorAll('button[data-view]');
+  function selectView(view) {
+    if (!viewButtons.length) return;
+    viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.getAttribute('data-view') === view)));
+    document.querySelectorAll('[data-pane]').forEach((pane) => {
+      /** @type {HTMLElement} */ (pane).hidden = pane.getAttribute('data-pane') !== view;
+    });
+  }
+  viewButtons.forEach((button) => {
+    const view = button.getAttribute('data-view');
+    if (view === state.preferredView) selectView(view);
+    button.addEventListener('click', () => {
+      selectView(view);
+      vscode.setState({ ...vscode.getState(), preferredView: view });
+    });
+  });
+
   const exampleInputs = JSON.parse(document.getElementById('example-inputs')?.textContent || '[]');
-  document.querySelectorAll('button[data-example]').forEach((b) =>
-    b.addEventListener('click', () => {
-      if (!customBox) return;
-      customBox.value = exampleInputs[Number(/** @type {HTMLElement} */ (b).dataset.example)] || '';
-      customBox.dispatchEvent(new Event('input'));
-    }),
+  const predictionCase = /** @type {HTMLSelectElement | null} */ (document.getElementById('prediction-case'));
+  if (predictionCase) {
+    const outputs = JSON.parse(document.getElementById('prediction-outputs').textContent);
+    const answer = /** @type {HTMLTextAreaElement} */ (document.getElementById('prediction-answer'));
+    const feedback = document.getElementById('prediction-result');
+    const showCase = () => {
+      document.getElementById('prediction-input').textContent = exampleInputs[predictionCase.selectedIndex] || tr('(no input)', '(sem entrada)');
+      answer.value = '';
+      feedback.textContent = '';
+    };
+    showCase();
+    predictionCase.addEventListener('change', showCase);
+    answer.addEventListener('input', () => { feedback.textContent = ''; });
+    document.getElementById('prediction-check').addEventListener('click', () => {
+      const expected = outputs[predictionCase.selectedIndex];
+      feedback.innerHTML = normalize(answer.value) === normalize(expected)
+        ? banner('success', tr('Your prediction matches.', 'Sua previsão confere.'), '')
+        : banner('info', tr('Compare your prediction', 'Compare sua previsão'), pre(tr('Expected output', 'Saída esperada'), expected, tr('(no output)', '(sem saída)')));
+    });
+  }
+  function exploreExample(index) {
+    if (!customBox || typeof exampleInputs[index] !== 'string') return;
+    selectView('lab');
+    customBox.value = exampleInputs[index];
+    customBox.dispatchEvent(new Event('input'));
+    if (customResult) customResult.textContent = '';
+    customBox.focus();
+    customBox.scrollIntoView({ block: 'center' });
+  }
+  results.addEventListener('click', (event) => {
+    const retry = /** @type {HTMLElement} */ (event.target).closest('button[data-retry-example]');
+    if (retry) exploreExample(Number(retry.getAttribute('data-retry-example')));
+  });
+  document.getElementById('explore-prediction')?.addEventListener('click', () => exploreExample(predictionCase.selectedIndex));
+  document.querySelectorAll('button[data-example]').forEach((button) =>
+    button.addEventListener('click', () => exploreExample(Number(button.getAttribute('data-example')))),
   );
   document.getElementById('run-custom')?.addEventListener('click', () => {
     if (!customBox) return;
@@ -192,6 +239,10 @@
         if (diff) body += `<p class="diff">${diff}</p>`;
       }
     }
+    if (!document.body.dataset.exam && !r.hidden && !r.passed) {
+      const example = exampleInputs.indexOf(r.input);
+      if (example >= 0) body += `<button data-retry-example="${example}">${tr('Try this input', 'Experimentar esta entrada')}</button>`;
+    }
     if (r.crash) {
       body = `<p class="crash">✗ ${linkLine(esc(r.crash))}</p>` + body;
     }
@@ -298,6 +349,11 @@
       }
       renderAi(msg.type === 'aiDone' ? 'done' : 'error', msg.message);
       return;
+    }
+    if (!document.body.dataset.exam && (msg.type === 'result' || msg.type === 'codeChanged')) {
+      const passed = msg.type === 'result' && msg.currentCode && msg.outcome.kind === 'tests' && msg.outcome.results.length > 0 && msg.outcome.results.every((test) => test.passed);
+      document.querySelector('[data-action="run"]').classList.toggle('primary', !passed);
+      document.querySelector('[data-action="submit"]').classList.toggle('primary', !!passed);
     }
     if (msg.type === 'running' && msg.mode === 'custom') {
       setBusy(true);

@@ -1,0 +1,56 @@
+{
+  "title": "Collections of structs",
+  "topic": "CStructs",
+  "order": 2,
+  "requires": [
+    "CPointers",
+    "OOP"
+  ],
+  "readings": [
+    {
+      "title": "Structs",
+      "source": "Beej's Guide to C Programming, chapter 8",
+      "url": "https://beej.us/guide/bgc/html/split/structs.html",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Declaring a struct, initializers, passing a struct to a function (and why a pointer is usual), the arrow operator, copying, and why == can't compare structs."
+    },
+    {
+      "title": "Structures and enumerated types",
+      "source": "freeCodeCamp, The C Beginner's Handbook",
+      "url": "https://www.freecodecamp.org/news/the-c-beginners-handbook/#heading-structures",
+      "type": "article",
+      "minutes": 5,
+      "lang": "en",
+      "lookFor": "Optional: structs with typedef, then \"Enumerated types\" just before it, for the enum used in Bank Ledger."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Coleções de structs",
+      "readings": [
+        {
+          "lookFor": "Declarar uma struct, inicializadores, passar uma struct para uma função (e por que um ponteiro é o comum), o operador seta, a cópia, e por que == não compara structs."
+        },
+        {
+          "lookFor": "Opcional: structs com typedef, e \"Enumerated types\" logo antes, para o enum usado em Bank Ledger."
+        }
+      ],
+      "objectives": [
+        "Localizar e atualizar um registro em um array de structs.",
+        "Tente `team[0].name = \"Bob\";` e leia o erro: não dá para atribuir a um array. Depois acrescente um quarto jogador."
+      ]
+    }
+  },
+  "challenges": [
+    "bank-ledger",
+    "student-records",
+    "point-in-polygon"
+  ],
+  "objectives": [
+    "Locate and update a record inside an array of structs.",
+    "Try `team[0].name = \"Bob\";` and read the error: an array can't be assigned. Then add a fourth player."
+  ],
+  "notebookRevision": 2
+}

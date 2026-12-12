@@ -1,44 +1,44 @@
 ## In short
 
-An **interface** is a contract: it lists the methods a class must have, usually without code (a `default` method can bring one), and any class can promise to have them with `implements`. An **abstract class** is a parent that can't be created with `new`: it holds fields and finished methods, and leaves some methods `abstract` for each subclass to write.
+An **interface** lists the methods a class must have, usually without code (a `default` method can bring one): it says *what* a class can do, not *how*. A class promises to have those methods with `implements`, and must write every one of them, as `public`. Code can then use any of those classes through the interface type, without knowing which one it has.
+
+<!-- readings -->
+
+## 1. An interface is a contract
 
 ```java
-interface Priced {
-    double price();
+interface Discount {
+    double apply(double price);
 }
 
-abstract class Ticket implements Priced {
-    final String event;
+class Percent implements Discount {
+    private final int percent;
 
-    Ticket(String event) {
-        this.event = event;
+    Percent(int percent) {
+        this.percent = percent;
     }
 
-    abstract double discount();
-
-    public double price() {
-        return 100 * (1 - discount());
+    public double apply(double price) {
+        return price * (100 - percent) / 100;
     }
 }
 
-class StudentTicket extends Ticket {
-    StudentTicket(String event) {
-        super(event);
-    }
-
-    double discount() {
-        return 0.5;
+class Fixed implements Discount {
+    public double apply(double price) {
+        return Math.max(0, price - 10);
     }
 }
 
 void main() {
-    Priced p = new StudentTicket("Concert");
-    IO.println(p.price());
+    List<Discount> offers = List.of(new Percent(20), new Fixed());
+    for (Discount d : offers) {
+        IO.println(d.getClass().getSimpleName() + ": " + d.apply(30));
+    }
 }
 ```
 
-Use an **interface** when unrelated classes share a capability (a class can implement many). Use an **abstract class** when related classes share state and code (a class extends only one).
+🧪 **Try it:** remove `public` from one `apply` and read the error. Then write a third discount, `HalfPrice`, and add it to the list.
 
-**Watch out:** methods that implement an interface must be `public`, because interface methods are public.
+## Practice
 
-<!-- readings -->
+- Animals (Interfaces)

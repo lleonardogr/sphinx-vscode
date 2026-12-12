@@ -1,0 +1,39 @@
+{
+  "title": "Object display and class state",
+  "topic": "OOP",
+  "order": 2,
+  "challenges": [
+    "book-tostring",
+    "id-generator"
+  ],
+  "readings": [
+    {
+      "title": "Classes and Objects in Java",
+      "source": "freeCodeCamp, The Java Handbook",
+      "url": "https://www.freecodecamp.org/news/the-java-handbook/#heading-classes-and-objects-in-java",
+      "type": "article",
+      "minutes": 15,
+      "lang": "en",
+      "lookFor": "Classes and objects, methods, constructors, and getters and setters. Stop before inheritance: it comes in the next lesson. The handbook writes System.out.println inside public static void main; in Sphinx, IO.println and void main() do the same."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Representação do objeto e estado da classe",
+      "readings": [
+        {
+          "lookFor": "Classes e objetos, métodos, construtores, e getters e setters. Pare antes de herança: ela vem na próxima lição. O livro escreve System.out.println dentro de public static void main; no Sphinx, IO.println e void main() fazem o mesmo."
+        }
+      ],
+      "objectives": [
+        "Escolher o texto que representa um objeto.",
+        "Acompanhar um estado compartilhado com um membro estático."
+      ]
+    }
+  },
+  "objectives": [
+    "Choose the text that represents an object.",
+    "Track shared state with a static member."
+  ],
+  "notebookRevision": 2
+}

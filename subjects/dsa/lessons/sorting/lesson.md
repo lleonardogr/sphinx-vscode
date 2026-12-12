@@ -16,8 +16,39 @@ Watch out: a comparator written as `a - b` can overflow. Use `Integer.compare(a,
 
 <!-- readings -->
 
-## Check yourself
+![Merging 2 5 8 with 1 6 9: the smaller front value goes out each time, giving 1 2 5 6 8 9](merge-steps.svg)
 
-1. How many passes does bottom-up merge sort make on 1,000 values?
-2. Why can't counting sort sort names?
-3. What does a stable sort keep, and when does that matter?
+## 1. Why O(n log n) matters
+
+```java
+int n = 20_000;
+int[] a = new Random(2).ints(n, 0, 1_000_000).toArray();
+int[] b = a.clone();
+
+long start = System.nanoTime();
+for (int i = 0; i < n; i++) { // selection sort
+    int min = i;
+    for (int j = i + 1; j < n; j++) {
+        if (a[j] < a[min]) {
+            min = j;
+        }
+    }
+    int t = a[i];
+    a[i] = a[min];
+    a[min] = t;
+}
+long middle = System.nanoTime();
+Arrays.sort(b);
+long end = System.nanoTime();
+
+IO.println("selection sort: " + (middle - start) / 1_000_000 + " ms");
+IO.println("Arrays.sort:    " + (end - middle) / 1_000_000 + " ms");
+IO.println("same result: " + Arrays.equals(a, b));
+```
+
+🧪 **Try it:** halve n: how much faster does selection sort get, and Arrays.sort? Why does one change four times and the other about two?
+
+## Practice
+
+- Merge Trace
+- Ranking Distance

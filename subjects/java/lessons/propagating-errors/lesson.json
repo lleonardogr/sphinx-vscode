@@ -1,0 +1,38 @@
+{
+  "title": "Handling errors across method calls",
+  "topic": "Exceptions",
+  "order": 3,
+  "challenges": [
+    "robust-calculator"
+  ],
+  "readings": [
+    {
+      "title": "Throwing Exceptions",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/throwing/",
+      "type": "article",
+      "minutes": 9,
+      "lang": "en",
+      "lookFor": "The throws clause, the throw statement, and the Throwable hierarchy: the difference between Exception and RuntimeException."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Tratamento de erros entre chamadas",
+      "readings": [
+        {
+          "lookFor": "A cláusula throws, a instrução throw, e a hierarquia de Throwable: a diferença entre Exception e RuntimeException."
+        }
+      ],
+      "objectives": [
+        "Identificar quem trata uma exceção e decidir como continuar a execução.",
+        "Mova o `try` / `catch` para dentro de `age`, devolvendo -1 quando falhar: agora o main nunca vê a exceção. Qual lugar faz mais sentido?"
+      ]
+    }
+  },
+  "objectives": [
+    "Identify the caller that handles an exception and decide how it can recover.",
+    "Move the `try` / `catch` into `age`, returning -1 when it fails: now main never sees the exception. Which place makes more sense?"
+  ],
+  "notebookRevision": 2
+}

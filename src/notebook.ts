@@ -21,8 +21,6 @@ export interface NotebookHost {
   runnerOptions(): { javaHome?: string; cCompiler?: string; cPortableDirs?: string[] };
   /** A challenge cell ran: record the attempt. */
   onChallengeResult(c: Challenge, solved: boolean): Promise<void>;
-  /** A cell ran without errors in a lesson notebook. */
-  onCellRan(notebook: vscode.NotebookDocument): void;
 }
 
 /** A cell's language: C cells are marked "c" and C# cells "csharp"; everything else runs as Java. */
@@ -92,9 +90,6 @@ export function registerNotebookController(host: NotebookHost): vscode.NotebookC
       await execution.replaceOutput(new vscode.NotebookCellOutput([vscode.NotebookCellOutputItem.error(e as Error)]));
     }
     execution.end(ok, Date.now());
-    if (ok) {
-      host.onCellRan(cell.notebook);
-    }
   }
 
   async function runPlainCell(execution: vscode.NotebookCellExecution, cell: vscode.NotebookCell, code: string): Promise<boolean> {
@@ -182,9 +177,9 @@ export function lessonNotebookFile(lessonDir: string, lang: string): string | un
  * Copies a lesson's notebook (and the images next to it) to the student's notebooks folder, unless a copy is
  * already there, so their edits and outputs are kept. Returns the copy's path.
  */
-export function copyLessonNotebook(source: string, notebooksDir: string, lessonId: string): string {
+export function copyLessonNotebook(source: string, notebooksDir: string, name: string): string {
   fs.mkdirSync(notebooksDir, { recursive: true });
-  const target = path.join(notebooksDir, `${lessonId}.ipynb`);
+  const target = path.join(notebooksDir, `${name}.ipynb`);
   if (!fs.existsSync(target)) {
     fs.copyFileSync(source, target);
   }

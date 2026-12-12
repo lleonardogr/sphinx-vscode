@@ -1,16 +1,25 @@
 {
-  "title": "Nested Loops",
+  "title": "Rows and columns",
   "topic": "CsLoops",
   "order": 3,
   "challenges": [
     "cs-multiplication-table",
-    "cs-number-pyramid",
-    "cs-primes-up-to-n"
+    "cs-number-pyramid"
   ],
-  "objectives": [
-    "Put a loop inside another to work on rows and columns, or on every pair.",
-    "Build a line piece by piece with Console.Write, and test each number with an inner loop."
-  ],
+  "translations": {
+    "pt-br": {
+      "title": "Linhas e colunas",
+      "readings": [
+        {
+          "lookFor": "Leia \"Criar laços aninhados\" e \"Combinar ramificações e laços\". Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ],
+      "objectives": [
+        "Determinar o limite do laço interno a partir da linha atual.",
+        "Mude o limite de dentro para `col <= row`, depois para `col <= 4 - row`. `{x,4}` completa cada número até 4 colunas: tente `{x,2}`."
+      ]
+    }
+  },
   "readings": [
     {
       "title": "Branches and loops: Introductory tutorial",
@@ -22,18 +31,9 @@
       "lookFor": "Read \"Create nested loops\" and \"Combine branches and loops\". The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Laços aninhados",
-      "objectives": [
-        "Colocar um laço dentro de outro para trabalhar com linhas e colunas, ou com cada par.",
-        "Montar uma linha pedaço por pedaço com Console.Write, e testar cada número com um laço interno."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia \"Criar laços aninhados\" e \"Combinar ramificações e laços\". Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "objectives": [
+    "Derive an inner loop limit from the current row.",
+    "Change the inner limit to `col <= row`, then to `col <= 4 - row`. `{x,4}` pads each number to 4 columns: try `{x,2}`."
+  ],
+  "notebookRevision": 2
 }

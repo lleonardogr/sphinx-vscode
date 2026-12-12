@@ -1,14 +1,27 @@
 {
-  "title": "Throwing and Creating Exceptions",
+  "title": "Rejecting invalid operations",
   "topic": "CsExceptions",
   "order": 2,
   "challenges": [
-    "cs-insufficient-funds",
-    "cs-robust-calculator"
+    "cs-insufficient-funds"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Rejeição de operações inválidas",
+      "objectives": [
+        "Recusar uma operação inválida lançando uma exceção adequada.",
+        "Acrescente `\"abc\"` ao array: que exceção é essa, e por que ela não é capturada? Acrescente um `catch` para ela."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Lançar exceções\" e \"Definir classes de exceção\"; pule as partes sobre tasks. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Throw an exception when a method can't do its job, with a clear message.",
-    "Create your own exception classes, and turn low-level errors into your own."
+    "Reject an invalid operation by throwing an appropriate exception.",
+    "Add `\"abc\"` to the array: which exception is it, and why isn't it caught? Add a `catch` for it."
   ],
   "readings": [
     {
@@ -21,18 +34,5 @@
       "lookFor": "Read \"Throw exceptions\" and \"Define exception classes\"; skip the parts about tasks. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Lançando e criando exceções",
-      "objectives": [
-        "Lançar uma exceção quando um método não consegue fazer seu trabalho, com uma mensagem clara.",
-        "Criar suas próprias classes de exceção, e transformar erros de baixo nível nos seus."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia \"Lançar exceções\" e \"Definir classes de exceção\"; pule as partes sobre tasks. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,12 +1,36 @@
 {
-  "title": "Text, Images and Sound",
+  "title": "Characters and UTF-8",
   "topic": "TextMedia",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Caracteres e UTF-8",
+      "objectives": [
+        "Distinguir um ponto de código Unicode da sequência de bytes em UTF-8.",
+        "Transforme `'7'` no número 7 com uma conta. Por que `'7' + 1` imprime 56?",
+        "Acrescente \"ñ\" e \"中\". Depois confira `\"😀\".length()`: por que dá 2? (Strings do Java contam unidades de UTF-16, e o 😀 precisa de duas.)"
+      ],
+      "readings": [
+        {
+          "lookFor": "Como uma tabela de códigos transforma letras em números (ASCII), por que 128 códigos não bastavam, e como o Unicode deu um número a cada caractere de cada idioma."
+        },
+        {
+          "lookFor": "A diferença entre um code point (U+00E9) e os bytes que o guardam, como o UTF-8 mantém o texto em inglês idêntico ao ASCII, e por que o texto fica embaralhado quando é lido com a codificação errada. O artigo é de 2003: hoje o UTF-8 usa no máximo 4 bytes, não 6."
+        },
+        {
+          "lookFor": "A codificação por comprimento de sequência numa linha de pixels, por que ela é sem perda, e como formatos com perda como JPEG e MP3 jogam fora detalhes que as pessoas mal percebem."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "case-flipper",
+    "utf8-encoder"
+  ],
   "objectives": [
-    "Convert between characters and their codes, and use code arithmetic in Java",
-    "Explain what Unicode is and encode a code point in UTF-8",
-    "Describe how pixels, colors and sound samples are stored as numbers",
-    "Compress and expand data with run-length encoding, and tell lossless from lossy compression"
+    "Distinguish a Unicode code point from its UTF-8 byte sequence.",
+    "Turn `'7'` into the number 7 with arithmetic. Why does `'7' + 1` print 56?",
+    "Add \"ñ\" and \"中\". Then check `\"😀\".length()`: why is it 2? (Java strings count UTF-16 units, and 😀 needs two.)"
   ],
   "readings": [
     {
@@ -37,26 +61,5 @@
       "lookFor": "Run-length encoding on a row of pixels, why it's lossless, and how lossy formats such as JPEG and MP3 throw away details people barely notice."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Texto, imagens e som",
-      "objectives": [
-        "Converter entre caracteres e seus códigos, e fazer contas com códigos no Java",
-        "Explicar o que é o Unicode e codificar um code point em UTF-8",
-        "Descrever como pixels, cores e amostras de som são guardados como números",
-        "Comprimir e expandir dados com codificação por comprimento de sequência, e diferenciar compressão sem perda e com perda"
-      ],
-      "readings": [
-        {
-          "lookFor": "Como uma tabela de códigos transforma letras em números (ASCII), por que 128 códigos não bastavam, e como o Unicode deu um número a cada caractere de cada idioma."
-        },
-        {
-          "lookFor": "A diferença entre um code point (U+00E9) e os bytes que o guardam, como o UTF-8 mantém o texto em inglês idêntico ao ASCII, e por que o texto fica embaralhado quando é lido com a codificação errada. O artigo é de 2003: hoje o UTF-8 usa no máximo 4 bytes, não 6."
-        },
-        {
-          "lookFor": "A codificação por comprimento de sequência numa linha de pixels, por que ela é sem perda, e como formatos com perda como JPEG e MP3 jogam fora detalhes que as pessoas mal percebem."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

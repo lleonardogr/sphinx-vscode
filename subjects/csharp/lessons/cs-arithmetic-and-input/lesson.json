@@ -1,17 +1,28 @@
 {
-  "title": "Arithmetic and Input",
+  "title": "Arithmetic expressions",
   "topic": "CsBasics",
   "order": 2,
   "challenges": [
     "cs-arithmetic-operators",
-    "cs-rectangle-area",
-    "cs-temperature-converter",
-    "cs-time-converter",
-    "cs-split-the-bill"
+    "cs-rectangle-area"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Expressões aritméticas",
+      "objectives": [
+        "Calcular uma expressão respeitando a precedência e a divisão inteira.",
+        "Preveja `10 - (4 - 3)` antes de rodar. Depois calcule a média de 6, 7 e 9: onde vão os parênteses?"
+      ],
+      "readings": [
+        {
+          "lookFor": "Matemática com inteiros, a ordem das operações, depois \"Trabalhar com o tipo double\". Pode pular o tipo decimal por enquanto. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Predict what + - * / and % give with whole numbers, and get decimals when you need them.",
-    "Turn a line the user typed into a number, and round or format the result."
+    "Evaluate an expression using operator precedence and integer division.",
+    "Predict `10 - (4 - 3)` before running. Then compute the average of 6, 7 and 9: where do the parentheses go?"
   ],
   "readings": [
     {
@@ -24,18 +35,5 @@
       "lookFor": "Integer math, the order of operations, then \"Work with the double type\". You can skip the decimal type for now. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Aritmética e entrada",
-      "objectives": [
-        "Prever o que + - * / e % dão com números inteiros, e conseguir as casas decimais quando precisar.",
-        "Transformar uma linha digitada em número, e arredondar ou formatar o resultado."
-      ],
-      "readings": [
-        {
-          "lookFor": "Matemática com inteiros, a ordem das operações, depois \"Trabalhar com o tipo double\". Pode pular o tipo decimal por enquanto. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

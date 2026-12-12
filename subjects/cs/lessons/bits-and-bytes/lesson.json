@@ -1,12 +1,36 @@
 {
-  "title": "Bits and Bytes",
+  "title": "Bits and storage units",
   "topic": "BitsBytes",
   "order": 1,
+  "translations": {
+    "pt-br": {
+      "title": "Bits e unidades de armazenamento",
+      "objectives": [
+        "Calcular quantos valores cabem em uma largura de bits e converter unidades de armazenamento.",
+        "Quantos bits um número até 1.000.000 precisa? Use `Integer.toBinaryString(1_000_000).length()` para conferir seu palpite.",
+        "Tente um celular de 256 GB. Quantos GiB ele tem? O espaço \"que falta\" sumiu mesmo?"
+      ],
+      "readings": [
+        {
+          "lookFor": "A primeira metade: quantos valores 8 bits guardam, por que um kilobyte às vezes é 1000 e às vezes 1024 bytes, e o que querem dizer 32 bits e 64 bits."
+        },
+        {
+          "lookFor": "A tabela dos prefixos binários (Ki, Mi, Gi) ao lado dos SI (k, M, G), e por que eles foram criados: para que um kilobyte possa ser exatamente 1000 bytes."
+        },
+        {
+          "lookFor": "Como o mesmo número de 4 bytes fica na memória em cada ordem, e onde cada ordem é usada: processadores são em geral little-endian, protocolos de rede big-endian."
+        }
+      ]
+    }
+  },
+  "challenges": [
+    "how-many-bits",
+    "storage-units"
+  ],
   "objectives": [
-    "Compute how many values n bits can hold, and how many bits a number needs",
-    "Convert sizes between SI units (KB, MB) and binary units (KiB, MiB)",
-    "Tell bits from bytes in speeds and file sizes, and estimate a download time",
-    "Read a number stored in several bytes, in little-endian or big-endian order"
+    "Calculate the number of values a bit width can encode and convert storage units.",
+    "How many bits does a number up to 1,000,000 need? Use `Integer.toBinaryString(1_000_000).length()` to check your guess.",
+    "Try a 256 GB phone. How many GiB is it? Is the \"missing\" space really missing?"
   ],
   "readings": [
     {
@@ -37,26 +61,5 @@
       "lookFor": "How the same 4-byte number is laid out in memory in each order, and where each order is used: processors are mostly little-endian, network protocols big-endian."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Bits e bytes",
-      "objectives": [
-        "Calcular quantos valores n bits guardam, e quantos bits um número precisa",
-        "Converter tamanhos entre unidades SI (KB, MB) e unidades binárias (KiB, MiB)",
-        "Diferenciar bits de bytes em velocidades e tamanhos de arquivo, e estimar um tempo de download",
-        "Ler um número guardado em vários bytes, em ordem little-endian ou big-endian"
-      ],
-      "readings": [
-        {
-          "lookFor": "A primeira metade: quantos valores 8 bits guardam, por que um kilobyte às vezes é 1000 e às vezes 1024 bytes, e o que querem dizer 32 bits e 64 bits."
-        },
-        {
-          "lookFor": "A tabela dos prefixos binários (Ki, Mi, Gi) ao lado dos SI (k, M, G), e por que eles foram criados: para que um kilobyte possa ser exatamente 1000 bytes."
-        },
-        {
-          "lookFor": "Como o mesmo número de 4 bytes fica na memória em cada ordem, e onde cada ordem é usada: processadores são em geral little-endian, protocolos de rede big-endian."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

@@ -1,28 +1,41 @@
 ## In short
 
-A C function has a return type, a name and typed parameters, like a Java `static` method with no class around it. C reads the file from top to bottom, so a function must be **declared** before it is used: either defined above, or announced by a **prototype**.
+A C function looks like a Java `static` method with no class around it: a **return type**, a name, **typed parameters** in parentheses, and a body. `return` gives back the result. A function that returns nothing has the type `void`.
+
+The compiler reads the file **from top to bottom**. When it reaches a call, it must already know the function: its return type and parameters. Either define the function above the call, or put a **prototype** at the top, the function's first line followed by `;`, and define it anywhere below. Prototypes let `main` stay at the top, where it's easy to find.
+
+<!-- readings -->
+
+![add_one(n) gets its own copy x of n; changing x leaves main's n at 5](copy-call-steps.svg)
+
+## 1. A function: type, name, parameters
 
 ```c
 #include <stdio.h>
 
-int next_ticket(void);           // prototype: defined below
-
-int main(void) {
-    for (int i = 0; i < 3; i++) {
-        printf("Ticket %d\n", next_ticket());   // 1, 2, 3
-    }
-    return 0;
+int square(int x) {
+    return x * x;
 }
 
-int next_ticket(void) {
-    static int last = 0;          // created once, keeps its value between calls
-    last++;
-    return last;
+void print_line(int width) {
+    for (int i = 0; i < width; i++) {
+        printf("-");
+    }
+    printf("\n");
+}
+
+int main(void) {
+    print_line(12);
+    printf("5 squared is %d\n", square(5));
+    printf("square(square(3)) is %d\n", square(square(3)));
+    print_line(12);
+    return 0;
 }
 ```
 
-Arguments are **copied** into the parameters: a function that changes its parameter changes only its copy. To give back a result, `return` it.
+🧪 **Try it:** write `int cube(int x)` using `square`, and print `cube(4)`.
 
-**Watch out:** write `(void)` for "no parameters". An empty `()` in a declaration means "parameters not stated" in C17, so the compiler can't check the call.
+## Practice
 
-<!-- readings -->
+- Dice Roller
+- Luhn Check

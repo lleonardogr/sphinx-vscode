@@ -1,28 +1,41 @@
 ## Em resumo
 
-Uma função em C tem um tipo de retorno, um nome e parâmetros com tipo, como um método `static` do Java sem classe em volta. O C lê o arquivo de cima para baixo, então uma função precisa estar **declarada** antes de ser usada: ou definida acima, ou anunciada por um **protótipo**.
+Uma função em C parece um método `static` do Java sem classe em volta: um **tipo de retorno**, um nome, **parâmetros com tipo** entre parênteses e um corpo. O `return` devolve o resultado. Uma função que não devolve nada tem o tipo `void`.
+
+O compilador lê o arquivo **de cima para baixo**. Quando chega numa chamada, ele já precisa conhecer a função: o tipo de retorno e os parâmetros. Ou defina a função acima da chamada, ou ponha um **protótipo** no topo, a primeira linha da função seguida de `;`, e defina-a em qualquer lugar abaixo. Os protótipos deixam o `main` no topo, onde é fácil de achar.
+
+<!-- readings -->
+
+![add_one(n) recebe a própria cópia x de n; mudar x deixa o n do main em 5](copy-call-steps.pt-br.svg)
+
+## 1. Uma função: tipo, nome, parâmetros
 
 ```c
 #include <stdio.h>
 
-int next_ticket(void);           // protótipo: definida abaixo
-
-int main(void) {
-    for (int i = 0; i < 3; i++) {
-        printf("Ticket %d\n", next_ticket());   // 1, 2, 3
-    }
-    return 0;
+int square(int x) {
+    return x * x;
 }
 
-int next_ticket(void) {
-    static int last = 0;          // criada uma vez, mantém o valor entre chamadas
-    last++;
-    return last;
+void print_line(int width) {
+    for (int i = 0; i < width; i++) {
+        printf("-");
+    }
+    printf("\n");
+}
+
+int main(void) {
+    print_line(12);
+    printf("5 ao quadrado é %d\n", square(5));
+    printf("square(square(3)) é %d\n", square(square(3)));
+    print_line(12);
+    return 0;
 }
 ```
 
-Os argumentos são **copiados** para os parâmetros: uma função que muda o parâmetro muda só a cópia dela. Para devolver um resultado, use `return`.
+🧪 **Experimente:** escreva `int cube(int x)` usando `square`, e imprima `cube(4)`.
 
-**Cuidado:** escreva `(void)` para "sem parâmetros". Um `()` vazio numa declaração quer dizer "parâmetros não informados" no C17, então o compilador não consegue conferir a chamada.
+## Pratique
 
-<!-- readings -->
+- Rolador de dados
+- Verificação de Luhn

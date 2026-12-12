@@ -1,23 +1,29 @@
 ## In short
 
-`if` runs a block only when its condition is `true`. Conditions compare values with `==`, `!=`, `<`, `<=`, `>` and `>=`, and combine with `&&` (and), `||` (or) and `!` (not).
+Watch the difference: a single `=` **stores** a value in a variable (`age = 15`), while `==` **asks** whether two values are equal.
 
-```java
-void main() {
-    int age = Integer.parseInt(IO.readln());
-    boolean student = IO.readln().equals("yes");
-    if (age < 12) {
-        IO.println("Child ticket");
-    } else if (age >= 65 || student) {
-        IO.println("Discount ticket");
-    } else {
-        IO.println("Full ticket");
-    }
-}
-```
-
-Java tests the `if` and then each `else if`, from top to bottom, and runs only the **first** block whose condition is true.
-
-**Watch out:** the order matters. With `if (age >= 18)` before `if (age >= 65)`, the second test is never reached.
+The condition goes in parentheses and must be a `boolean`. The block goes between braces `{ }`. When the condition is `false`, Java skips the whole block and goes on with the line after it.
 
 <!-- readings -->
+
+![With age 70, Java tests age < 12 (false), then age >= 65 (true), runs that block and skips the else](if-chain-steps.svg)
+
+## 1. true or false: comparing values
+
+```java
+int age = 15;
+IO.println(age >= 18);   // is 15 at least 18?
+IO.println(age < 18);
+IO.println(age == 15);
+IO.println(age != 15);
+
+boolean adult = age >= 18;   // a comparison's result can be stored, like any value
+IO.println("adult? " + adult);
+```
+
+🧪 **Try it:** change `age` to `18` and, **before running**, write down what each line will print. Which lines change? Then try `17`.
+
+## Practice
+
+- Even or Odd
+- Grade Calculator

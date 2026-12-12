@@ -1,19 +1,30 @@
 {
-  "title": "Arrays",
+  "title": "Traversing and counting",
   "topic": "CsArrays",
   "order": 1,
   "challenges": [
     "cs-array-sum",
     "cs-array-max-min",
-    "cs-reverse-array",
     "cs-count-occurrences",
-    "cs-above-average",
-    "cs-second-largest",
-    "cs-rotate-array"
+    "cs-above-average"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Percorrer e contar em arrays",
+      "objectives": [
+        "Percorrer um array para calcular uma soma, contagem ou máximo.",
+        "Leia `a[3]` e leia a exceção. Depois crie um `bool[3]` e imprima com `string.Join`."
+      ],
+      "readings": [
+        {
+          "lookFor": "Leia \"Matrizes unidimensionais\" e \"Tipos de elemento de matriz\"; os outros tipos vêm na lição de arrays 2D. Para ler em português, troque en-us por pt-br no endereço."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Create arrays, read and write their elements by index, and walk them with for and foreach.",
-    "Know that an array variable holds a reference, so two variables can share one array."
+    "Traverse an array to accumulate a sum, count or maximum.",
+    "Read `a[3]` and read the exception. Then create a `bool[3]` and print it with `string.Join`."
   ],
   "readings": [
     {
@@ -26,18 +37,5 @@
       "lookFor": "Read \"Single-dimensional arrays\" and \"Array element types\"; the other kinds come in the 2D lesson. The page has a Portuguese version: change en-us to pt-br in the address."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Arrays",
-      "objectives": [
-        "Criar arrays, ler e escrever seus elementos pelo índice, e percorrê-los com for e foreach.",
-        "Saber que uma variável de array guarda uma referência, então duas variáveis podem dividir um array."
-      ],
-      "readings": [
-        {
-          "lookFor": "Leia \"Matrizes unidimensionais\" e \"Tipos de elemento de matriz\"; os outros tipos vêm na lição de arrays 2D. Para ler em português, troque en-us por pt-br no endereço."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

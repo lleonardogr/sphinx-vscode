@@ -1,23 +1,31 @@
 ## In short
 
-A **recursive** method calls itself on a smaller version of the problem. It needs a **base case**, small enough to answer directly, and every call must get closer to it.
+A **recursive** method calls itself, each time on a smaller version of the problem. To say "hip" 3 times, say it once and then say it 2 more times; to say it 0 times, do nothing. That last part, small enough to answer without another call, is the **base case**, and it's what makes the calls stop.
+
+<!-- readings -->
+
+![binary(13) calls binary(6), binary(3) and binary(1); the base case returns "1" and each call adds one digit on the way back: "11", "110", "1101"](recursion-steps.svg)
+
+## 1. A method that calls itself
 
 ```java
-String binary(int n) {
-    if (n < 2) {
-        return String.valueOf(n);  // base case: 0 or 1
+void cheer(int times) {
+    if (times == 0) {              // base case: nothing left
+        IO.println("hooray!");
+        return;
     }
-    return binary(n / 2) + n % 2;  // a smaller problem, then one more digit
+    IO.println("hip " + times);
+    cheer(times - 1);              // the same problem, one smaller
 }
 
 void main() {
-    int n = Integer.parseInt(IO.readln());
-    IO.println(n + " in binary is " + binary(n));
+    cheer(3);
 }
 ```
 
-`binary(13)` calls `binary(6)`, which calls `binary(3)`, then `binary(1)`: the base case returns `"1"`, and each call adds its digit on the way back: `1101`.
+🧪 **Try it:** swap the two lines `IO.println("hip " + times);` and `cheer(times - 1);`: why do the numbers come out in the opposite order, and after the calls end? Then remove the base case and run: the `StackOverflowError` means the calls never stopped.
 
-**Watch out:** without a base case, or with calls that never reach it, the method calls itself until the program stops with a `StackOverflowError`.
+## Practice
 
-<!-- readings -->
+- Recursive Factorial
+- Recursive Digit Sum

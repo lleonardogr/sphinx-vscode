@@ -131,6 +131,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     () => javaSetup.problems(),
     () => lessons,
     lessonProgress,
+    (subject) => context.workspaceState.get<string>(`sphinx.resume.${subject}`),
   );
   javaSetup.onDidChange(() => tree.refresh());
   const GROUP_KEY = 'sphinx.groupBy';
@@ -140,8 +141,20 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   /** The units an item needs, with the student's progress in each. */
   const requirementsOf = (requires: string[]) => requirementStatus(requires, challenges, (id) => progress.isSolved(id));
   tree.locks = { lockedBy: (item, done) => lockedBy(item, done), rule: (item) => lockRuleFor(item) };
+  async function rememberPractice(item: Challenge | LessonDefinition | QuizDefinition): Promise<void> {
+    if (currentView() === 'teacher') {
+      return;
+    }
+    await context.workspaceState.update(`sphinx.resume.${subjectOf(item)}`, item.id);
+    tree.refresh();
+  }
+  async function clearResumeItems(): Promise<void> {
+    const keys = context.workspaceState.keys().filter((key) => key.startsWith('sphinx.resume.'));
+    await Promise.all(keys.map((key) => context.workspaceState.update(key, undefined)));
+    tree.refresh();
+  }
   const quizController = new QuizController(context.extensionUri, quizProgress, examManager, () => quizzes, () => exams, requirementsOf, (quiz) =>
-    allowedToOpen(quiz, quiz.title, !!quizProgress.get(quiz.id)),
+    allowedToOpen(quiz, quiz.title, !!quizProgress.get(quiz.id)), rememberPractice,
   );
   const lessonPanel = new LessonPanel(context.extensionUri, (msg, lesson) => void onLessonMessage(msg.type, lesson));
   const treeView = vscode.window.createTreeView('sphinx.list', { treeDataProvider: tree, showCollapseAll: true });
@@ -220,21 +233,89 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   const runnerOptions = () => ({ javaHome: javaHome(), cCompiler: cCompilerSetting(), cPortableDirs: cSetup.portableDirs(), dotnet: dotnetSetting() });
   const csharpSetup = new CSharpSetup(dotnetSetting, output);
 
-  // Experimental: lessons as notebooks, whose Java cells Sphinx runs itself (see notebook.ts).
-  /** The lesson each opened notebook copy belongs to, by file path. */
-  const notebookLessons = new Map<string, string>();
+  function notebookLesson(notebook?: vscode.NotebookDocument): LessonDefinition | undefined {
+    if (!notebook || notebook.uri.scheme !== 'file') {
+      return undefined;
+    }
+    const relative = path.relative(path.join(codeRoot(), 'notebooks'), notebook.uri.fsPath);
+    const parts = relative.split(path.sep);
+    if (parts.length === 1) {
+      return lessons.find((item) => `${item.id}.ipynb` === relative);
+    }
+    if (parts.length === 3 && /^lesson(?:\.[\w-]+)?\.ipynb$/.test(parts[2])) {
+      return lessons.find((item) => item.id === parts[0] && item.notebookRevision && parts[1] === `v${item.notebookRevision}`);
+    }
+    return undefined;
+  }
+
   const notebookController = registerNotebookController({
     findChallenge: (id) => findChallenge(id),
     runnerOptions,
     onChallengeResult: (c, solved) => progress.recordAttempt(c.id, solved),
-    onCellRan: (notebook) => {
-      const lessonId = notebookLessons.get(notebook.uri.fsPath) ?? lessons.find((l) => notebook.uri.fsPath === path.join(codeRoot(), 'notebooks', `${l.id}.ipynb`))?.id;
-      if (lessonId) {
-        void lessonProgress.markRead(lessonId);
-      }
-    },
   });
-  context.subscriptions.push(notebookController);
+  const lessonAction = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 101);
+  lessonAction.command = 'sphinx.finishNotebookLesson';
+
+  function lessonActionText(lesson: LessonDefinition): string {
+    const next = nextItem(lesson);
+    if (!next && lessonProgress.isRead(lesson.id)) {
+      return tr('Lesson complete', 'Lição concluída');
+    }
+    const label = lessonProgress.isRead(lesson.id) ? tr('Continue', 'Continuar') : tr('Finish lesson', 'Concluir lição');
+    return next ? `${label} → ${pathItemTitle(next)}` : label;
+  }
+
+  function updateLessonAction(): void {
+    const lesson = notebookLesson(vscode.window.activeNotebookEditor?.notebook);
+    if (lesson) {
+      lessonAction.text = `$(check) ${lessonActionText(lesson)}`;
+      lessonAction.show();
+    } else {
+      lessonAction.hide();
+    }
+  }
+
+  function notebookOpened(editor?: vscode.NotebookEditor): void {
+    const lesson = notebookLesson(editor?.notebook);
+    if (lesson) {
+      void lessonProgress.markStarted(lesson.id);
+    }
+    updateLessonAction();
+  }
+
+  context.subscriptions.push(
+    notebookController,
+    lessonAction,
+    vscode.window.onDidChangeActiveNotebookEditor(notebookOpened),
+    lessonProgress.onDidChange(updateLessonAction),
+    vscode.notebooks.registerNotebookCellStatusBarItemProvider('jupyter-notebook', {
+      onDidChangeCellStatusBarItems: lessonProgress.onDidChange,
+      provideCellStatusBarItems(cell) {
+        if (cell.index !== cell.notebook.cellCount - 1) {
+          return undefined;
+        }
+        const lesson = notebookLesson(cell.notebook);
+        if (lesson) {
+          const action = new vscode.NotebookCellStatusBarItem(lessonActionText(lesson), vscode.NotebookCellStatusBarAlignment.Left);
+          action.command = { command: 'sphinx.finishNotebookLesson', title: action.text, arguments: [cell.notebook.uri] };
+          return action;
+        }
+        return undefined;
+      },
+    }),
+    vscode.commands.registerCommand('sphinx.finishNotebookLesson', async (uri?: vscode.Uri) => {
+      const notebook = uri ? vscode.workspace.notebookDocuments.find((doc) => doc.uri.toString() === uri.toString()) : vscode.window.activeNotebookEditor?.notebook;
+      const lesson = notebookLesson(notebook);
+      if (!lesson) {
+        return;
+      }
+      await lessonProgress.markRead(lesson.id);
+      const next = nextItem(lesson);
+      if (next) {
+        await openPathItem(next);
+      }
+    }),
+  );
 
   // The `sphinx` command line (cli.ts). A launcher in Sphinx's storage is on the PATH of VS Code's terminals;
   // "Install 'sphinx' Command" copies it to a folder on the user's PATH. Both are rewritten on every start and
@@ -397,6 +478,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         tr('Some challenges, quizzes or exams could not be loaded. See the "Sphinx" output for details.', 'Alguns desafios, quizzes ou provas não puderam ser carregados. Veja os detalhes na saída "Sphinx".'),
       );
     }
+    updateLessonAction();
     examManager.setExams(exams);
     tree.refresh();
     teacherTree.refresh();
@@ -617,6 +699,9 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     await panel.show(c);
     postExamStatus(c);
     await showCodeBeside(ensureCodeFile(c));
+    if (!tq) {
+      await rememberPractice(c);
+    }
   }
 
   /** Opens the code in the second column, beside the description. */
@@ -706,6 +791,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     const notebook = config().get<boolean>('notebookLessons', true) ? lessonNotebookFile(lesson.dir, language()) : undefined;
     if (notebook) {
       await openLessonNotebook(lesson, notebook);
+      await rememberPractice(lesson);
       return;
     }
     const next = nextItem(lesson);
@@ -717,12 +803,15 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         .filter((c) => c.bonus.length)
         .map((c) => ({ challenge: c.title, goals: c.bonus.map((b) => ({ title: b.title, earned: progress.bonusEarned(c.id).includes(b.id) })) })),
     });
+    await rememberPractice(lesson);
   }
 
   /** Opens the student's copy of a lesson's notebook, with Sphinx's Java runner chosen for it. */
   async function openLessonNotebook(lesson: LessonDefinition, source: string): Promise<void> {
-    const file = copyLessonNotebook(source, path.join(codeRoot(), 'notebooks'), lesson.id);
-    notebookLessons.set(file, lesson.id);
+    const root = path.join(codeRoot(), 'notebooks');
+    const folder = lesson.notebookRevision ? path.join(root, lesson.id, `v${lesson.notebookRevision}`) : root;
+    const name = lesson.notebookRevision ? path.basename(source, '.ipynb') : lesson.id;
+    const file = copyLessonNotebook(source, folder, name);
     const doc = await vscode.workspace.openNotebookDocument(vscode.Uri.file(file));
     notebookController.updateNotebookAffinity(doc, vscode.NotebookControllerAffinity.Preferred);
     const editor = await vscode.window.showNotebookDocument(doc, { viewColumn: vscode.ViewColumn.One });
@@ -798,6 +887,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       await panel.show(c);
       panel.post({ type: 'running', mode });
 
+      const version = doc?.version;
       const tests = mode === 'run' ? c.tests.filter((t) => !t.hidden) : c.tests;
       const outcome = await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Window, title: mode === 'run' ? tr('Running sample tests…', 'Rodando os testes de exemplo…') : tr('Submitting…', 'Enviando…') },
@@ -815,7 +905,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       updateDiagnostics(file, outcome);
       cSetup.offerAfter(outcome);
       lastOutcome.set(c.id, redact(outcome));
-      panel.post({ type: 'result', mode, outcome: redact(outcome) });
+      panel.post({ type: 'result', mode, outcome: redact(outcome), currentCode: doc?.version === version }, c.id);
 
       if (outcome.kind === 'toolMissing') {
         // For C, the panel shows how to get a compiler (and cSetup offers the portable one on Windows).
@@ -830,7 +920,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       if (tq) {
         if (mode === 'submit') {
           const score = await examManager.recordSubmission(tq.exam, tq.question, outcome, fs.readFileSync(file, 'utf8'));
-          panel.post({ type: 'examScore', ...score, points: tq.question.points });
+          panel.post({ type: 'examScore', ...score, points: tq.question.points }, c.id);
         }
         postExamStatus(c);
         return; // exam questions don't count towards practice progress
@@ -845,19 +935,19 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       // Bonus goals: checked once the challenge's own tests pass; they never change whether it is solved.
       let newStars: string[] = [];
       if (solvedNow && c.bonus.length) {
-        panel.post({ type: 'bonusRunning' });
+        panel.post({ type: 'bonusRunning' }, c.id);
         const results = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: tr('Checking bonus goals…', 'Verificando os objetivos bônus…') }, () =>
           evaluateBonuses(c, file, runnerOptions()),
         );
         const fresh = await progress.recordBonus(c.id, results.filter((r) => r.achieved).map((r) => r.id));
         newStars = c.bonus.filter((b) => fresh.includes(b.id)).map((b) => b.title);
-        panel.post({ type: 'bonus', results, earned: progress.bonusEarned(c.id) });
+        panel.post({ type: 'bonus', results, earned: progress.bonusEarned(c.id) }, c.id);
         lastBonus.set(c.id, results);
       }
 
       const next = solvedNow ? nextItem(c) : undefined;
       if (solvedNow) {
-        panel.post({ type: 'solved', next: next && { title: itemTitle(next), quiz: next.kind === 'quiz' } });
+        panel.post({ type: 'solved', next: next && { title: itemTitle(next), quiz: next.kind === 'quiz' } }, c.id);
       }
       if (!firstSolve && newStars.length) {
         vscode.window.showInformationMessage(tr(`⭐ Bonus goal earned on "${c.title}": ${newStars.join(', ')}!`, `⭐ Objetivo bônus conquistado em "${c.title}": ${newStars.join(', ')}!`));
@@ -931,7 +1021,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
       cSetup.offerAfter(outcome);
       // When the input is one of the visible examples, we know what the output should be.
       const example = c.tests.find((t) => !t.hidden && normalizeOutput(t.input) === normalizeOutput(input));
-      panel.post({ type: 'customResult', outcome, expected: example?.output });
+      panel.post({ type: 'customResult', outcome, expected: example?.output }, c.id);
       if (outcome.kind === 'toolMissing') {
         await showToolMissing(outcome.message);
       }
@@ -1058,6 +1148,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
     await progress.reset();
     await quizProgress.reset();
     await lessonProgress.reset();
+    await clearResumeItems();
     updateStatus();
     const current = panel.current;
     if (current && !parseExamChallengeId(current.id)) {
@@ -1551,6 +1642,12 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
   };
 
   context.subscriptions.push(
+    vscode.workspace.onDidChangeTextDocument(({ document, contentChanges }) => {
+      const c = panel.current;
+      if (contentChanges.length && c && document.uri.fsPath === codePath(c)) {
+        panel.post({ type: 'codeChanged' });
+      }
+    }),
     vscode.commands.registerCommand('sphinx.open', withChallenge(openChallenge)),
     vscode.commands.registerCommand('sphinx.openQuiz', (arg?: unknown) => quizController.open(arg)),
     vscode.commands.registerCommand('sphinx.run', withChallenge((c) => runChallenge(c, 'run'))),
@@ -1773,6 +1870,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
         await progress.reset();
         await quizProgress.reset();
         await lessonProgress.reset();
+        await clearResumeItems();
         updateStatus();
       }
     }),
@@ -1818,6 +1916,7 @@ export function activate(context: vscode.ExtensionContext): SphinxApi {
 
   setLanguage(config().get<string>('language'));
   reload();
+  notebookOpened(vscode.window.activeNotebookEditor);
   context.subscriptions.push(javaSetup);
   void javaSetup.checkQuietly();
   updateContextKey();

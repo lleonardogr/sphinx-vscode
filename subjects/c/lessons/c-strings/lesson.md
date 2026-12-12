@@ -1,27 +1,25 @@
 ## In short
 
-C has no `String` type: a string is a `char` array whose text ends with the character `'\0'`. Functions find the end by looking for it, so the array needs one extra slot. `<string.h>` has the tools: `strlen`, `strcmp`, `strcpy`, `strchr`.
-
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main(void) {
-    char name[32];                              // up to 31 characters + '\0'
-    if (fgets(name, sizeof name, stdin) == NULL) {
-        return 1;
-    }
-    name[strcspn(name, "\n")] = '\0';           // fgets keeps the newline
-    if (strcmp(name, "Ada") == 0) {             // == would compare addresses
-        printf("Hello again, %s!\n", name);
-    }
-    printf("%zu letters\n", strlen(name));
-    return 0;
-}
-```
-
-`fgets` stops at the newline or when the array is full, so it never writes past the end. `snprintf(buffer, sizeof buffer, …)` builds text with the same guarantee.
-
-**Watch out:** a string with no `'\0'` keeps going into whatever memory follows. Leave room for it: `"Ada"` needs 4 chars.
+C has no `String` type. A string is a `char` array, and the text ends at the special character `'\0'` (the byte 0). `char s[] = "hi";` takes **3** bytes: `'h'`, `'i'` and `'\0'`. Every string function finds the end by walking until the `'\0'`, so it must always be there. The slides show the bytes.
 
 <!-- readings -->
+
+![A C string is a char array ending in '\0': strlen counts up to it, and strcat writes over it and adds a new one at the end](string-bytes-steps.svg)
+
+## 1. A string is a char array ending in '\0'
+
+```c
+char s[] = "hi";
+printf("sizeof: %zu, strlen: %zu\n", sizeof s, strlen(s));
+for (size_t i = 0; i < sizeof s; i++) {
+    printf("s[%zu] = '%c' (code %d)\n", i, s[i] ? s[i] : '0', s[i]);
+}
+printf("%s\n", s);
+```
+
+🧪 **Try it:** change the text to `"hello"`: what do `sizeof` and `strlen` give now? Then set `s[1] = '\0';` before the last `printf`: where does the text end?
+
+## Practice
+
+- Word Stats
+- Vigenère Cipher

@@ -1,7 +1,7 @@
 {
   "title": "switch and the Ternary Operator",
   "topic": "Conditionals",
-  "order": 2,
+  "order": 3,
   "challenges": [
     "day-of-week",
     "weather-label",

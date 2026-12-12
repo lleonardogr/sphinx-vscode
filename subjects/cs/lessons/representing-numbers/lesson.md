@@ -12,8 +12,21 @@ So: compare doubles with a tolerance, `Math.abs(a - b) < 1e-9`, and keep money i
 
 <!-- readings -->
 
-## Check yourself
+![Negating 5 in a byte: invert 00000101 to 11111010, add 1 to get 11111011, which is -128 + 123 = -5](negate-steps.svg)
 
-1. What are the 8 bits of −1 in two's complement?
-2. What does `(byte) 200` give in Java, and why?
-3. Which of 0.5, 0.1 and 0.75 can a `double` store exactly?
+## 1. Two's complement
+
+```java
+for (int v : new int[] {5, -5, 127, -128, -1}) {
+    String bits = String.format("%8s", Integer.toBinaryString(v & 0xFF)).replace(' ', '0');
+    IO.println(String.format("%5d = %s", v, bits));
+}
+IO.println((byte) 0b11111011);
+```
+
+🧪 **Try it:** why is −1 all ones? Add 1 to `11111111` by hand: what happens to the carry?
+
+## Practice
+
+- Two's Complement
+- Read a Signed Byte

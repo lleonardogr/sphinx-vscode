@@ -1,0 +1,56 @@
+{
+  "title": "Keys and specialized sorts",
+  "topic": "Sorting",
+  "order": 2,
+  "requires": [
+    "Complexity"
+  ],
+  "readings": [
+    {
+      "title": "Sorting",
+      "source": "VisuAlgo (National University of Singapore)",
+      "url": "https://visualgo.net/en/sorting",
+      "type": "interactive",
+      "minutes": 20,
+      "lang": "en",
+      "lookFor": "Pick Merge Sort, Quick Sort and Counting Sort from the top menu and run each on your own short array. Watch the merge take the smaller front value, the partition move values around the pivot, and counting sort never compare two values."
+    },
+    {
+      "title": "Writing and Combining Comparators",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/fp/lambdas/writing-comparators/",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "Comparator.comparing and comparingInt build a comparator from a key, thenComparing breaks ties with a second key, and reversed() flips the order. Note why (i1 - i2) is a bad comparator."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Chaves e ordenações especializadas",
+      "readings": [
+        {
+          "lookFor": "Escolha Merge Sort, Quick Sort e Counting Sort no menu de cima e rode cada um num array curto seu. Repare na intercalação pegando o menor valor da frente, na partição movendo valores em volta do pivô e na ordenação por contagem nunca comparando dois valores."
+        },
+        {
+          "lookFor": "Comparator.comparing e comparingInt montam um comparator a partir de uma chave, thenComparing desempata com uma segunda chave e reversed() inverte a ordem. Repare por que (i1 - i2) é um comparator ruim."
+        }
+      ],
+      "objectives": [
+        "Escolher uma estratégia de contagem ou um comparador adequado às chaves.",
+        "Tente n = 10.000 no array ordenado: o que acontece com a pilha de chamadas? Como escolher um pivô aleatório ajudaria?",
+        "E se uma nota fosse 150, ou −3? Quando o counting sort é uma má ideia? (Pense em valores até 10⁹.)"
+      ]
+    }
+  },
+  "challenges": [
+    "calendar-merge",
+    "exam-scores"
+  ],
+  "objectives": [
+    "Select a counting strategy or comparator that suits the keys.",
+    "Try n = 10,000 for the sorted array: what happens to the call stack? How would picking a random pivot help?",
+    "What if a score were 150, or −3? When is counting sort a bad idea? (Think of values up to 10⁹.)"
+  ],
+  "notebookRevision": 2
+}

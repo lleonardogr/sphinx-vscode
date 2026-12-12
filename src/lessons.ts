@@ -32,6 +32,8 @@ export interface LessonDefinition {
   /** The unit it belongs to (a unit key from a subject.json). */
   topic: string;
   order: number;
+  /** A new revision gets a fresh notebook copy without overwriting student work. */
+  notebookRevision?: number;
   /** Estimated reading time. */
   minutes: number;
   /** The lesson text (Markdown), in the current language. */
@@ -101,6 +103,7 @@ export function loadLesson(dir: string, lang: Lang = language()): LessonDefiniti
     topic: typeof meta.topic === 'string' ? meta.topic.trim() : '',
     order: typeof meta.order === 'number' ? meta.order : 0,
     minutes: typeof meta.minutes === 'number' && meta.minutes > 0 ? meta.minutes : readingMinutes(body),
+    notebookRevision: Number.isSafeInteger(meta.notebookRevision) && meta.notebookRevision > 1 ? meta.notebookRevision : undefined,
     body,
     requires: strings(meta.requires),
     challenges: strings(meta.challenges),

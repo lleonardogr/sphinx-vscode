@@ -12,8 +12,18 @@ On top of IP, **TCP** numbers the data, confirms what arrived and resends what w
 
 <!-- readings -->
 
-## Check yourself
+## 1. Packets
 
-1. Why does a video call use UDP while a download uses TCP?
-2. What are the network and broadcast addresses of `10.20.30.40/24`?
-3. A router has routes for `10.0.0.0/8` and `10.1.0.0/16`. Where does it send a packet for `10.1.2.3`, and why?
+```java
+int payload = 1460; // data bytes in a typical 1500-byte packet, after 40 bytes of headers
+for (long size : new long[] {1_000, 100_000, 5_000_000}) {
+    long packets = (size + payload - 1) / payload; // rounded up
+    IO.println(String.format("%,10d bytes: %,6d packets", size, packets));
+}
+```
+
+🧪 **Try it:** how many packets does a 700 MB video need? What fraction of all the bytes sent is headers?
+
+## Practice
+
+- Valid IPv4 Address

@@ -1,29 +1,26 @@
 ## In short
 
-A **pointer** holds the address of a variable. `&x` is the address of `x`; if `p` holds it, `*p` is `x` itself, to read or to change. That is how a function changes its caller's variables, and how `scanf` fills yours.
+Memory is a long row of numbered bytes, and each variable sits at some **address**. `&x` gives the address of `x`; `printf` shows addresses with `%p`. The actual numbers change from run to run, but the idea doesn't.
 
-```c
-#include <stdio.h>
-
-void min_max(const int *values, int n, int *min, int *max) {
-    *min = *max = values[0];
-    for (const int *p = values + 1; p < values + n; p++) {
-        if (*p < *min) *min = *p;
-        if (*p > *max) *max = *p;
-    }
-}
-
-int main(void) {
-    int temps[] = {21, 17, 25, 19};
-    int low, high;
-    min_max(temps, 4, &low, &high);
-    printf("%d to %d\n", low, high);    // 17 to 25
-    return 0;
-}
-```
-
-An array name is the address of its first element, so `values + 1` points at the next element and `a[i]` means `*(a + i)`.
-
-**Watch out:** a pointer must point somewhere valid before you use `*`. Following `NULL`, or an address that was never set, crashes or corrupts memory.
+A **pointer** is a variable that holds an address. `int *p = &x;` makes `p` point to `x`. Then `*p` means "the variable `p` points to": reading `*p` reads `x`, and `*p = 9;` writes into `x`. The `*` has two jobs: in a declaration it says "pointer"; in an expression it **follows** the pointer. The slides show it step by step.
 
 <!-- readings -->
+
+![int x = 5 lives at 0x1000; p = &x stores that address; *p = 9 writes 9 into x through the pointer](pointer-steps.svg)
+
+## 1. Every variable has an address
+
+```c
+int x = 5;
+int y = 7;
+printf("x = %d lives at %p\n", x, (void *) &x);
+printf("y = %d lives at %p\n", y, (void *) &y);
+printf("an int takes %zu bytes\n", sizeof x);
+```
+
+🧪 **Try it:** run it twice: do the addresses change? How far apart are `x` and `y`?
+
+## Practice
+
+- Sort Three
+- Stats Through Pointers

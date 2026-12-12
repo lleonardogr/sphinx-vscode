@@ -1,0 +1,38 @@
+{
+  "title": "Searching with nested loops",
+  "topic": "Loops",
+  "order": 4,
+  "challenges": [
+    "primes-up-to-n"
+  ],
+  "readings": [
+    {
+      "title": "Control Flow Statements",
+      "source": "dev.java (Oracle)",
+      "url": "https://dev.java/learn/language/constructs/basics/controlling-flow/",
+      "type": "article",
+      "minutes": 8,
+      "lang": "en",
+      "lookFor": "The sections on the for statement and \"The Break Statement\", whose example searches a 2D array with two nested loops and a labeled break."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Busca com laços aninhados",
+      "readings": [
+        {
+          "lookFor": "As seções sobre o for e \"The Break Statement\", cujo exemplo procura num array 2D com dois laços aninhados e um break rotulado."
+        }
+      ],
+      "objectives": [
+        "Testar valores candidatos em um laço interno e explicar quando a busca pode terminar.",
+        "Troque `break search;` por `break;`: quantos pares aparecem agora? Depois tente um orçamento que nenhum par alcança."
+      ]
+    }
+  },
+  "objectives": [
+    "Test candidate values with an inner loop and explain when the search can stop.",
+    "Change `break search;` to `break;`: how many pairs are printed now? Then try a budget no pair reaches."
+  ],
+  "notebookRevision": 2
+}

@@ -1,34 +1,28 @@
 ## Em resumo
 
-Um **array** guarda um número fixo de valores de um tipo, lado a lado. `numbers[i]` lê ou escreve o elemento no índice `i`, de `0` a `numbers.Length - 1`. Um `int[]` novo começa cheio de zeros.
+`int[] a = { 4, 8, 15 };` cria um array com esses valores; `new int[5]` cria cinco zeros (`false` para `bool`, `null` para `string`). O tamanho nunca muda. Os índices vão de `0` a `Length - 1`; qualquer outro lança uma `IndexOutOfRangeException`.
 
-```csharp
-int[] numbers = { 4, 8, 15, 16 };
-int[] scores = new int[3];        // 0 0 0
-scores[0] = 10;
-int sum = 0;
-foreach (int n in numbers)
-{
-    sum += n;
-}
-Console.WriteLine(sum);                       // 43
-Console.WriteLine(string.Join(" ", numbers)); // 4 8 15 16
-```
-
-Use `for` quando precisar do índice, `foreach` quando só precisar dos valores.
-
-**Cuidado:** `int[] b = a;` não copia o array: `a` e `b` são dois nomes para o mesmo.
+`for (int i = 0; i < a.Length; i++)` dá cada índice, então você também pode olhar vizinhos ou escrever de volta. `foreach (int x in a)` dá só os valores, para leitura. Totais, máximos e contagens seguem o mesmo formato: uma variável antes do laço, atualizada dentro dele.
 
 <!-- readings -->
 
-## Vindo do Java?
+## 1. Criando e indexando
 
-A mesma ideia, em cada linguagem:
+```csharp
+int[] a = { 4, 8, 15 };
+int[] zeros = new int[5];
+a[1] = 42;
+Console.WriteLine($"{a[0]} {a[1]} {a[^1]} (length {a.Length})");
+Console.WriteLine(string.Join(", ", zeros));
+string[] names = new string[2];
+Console.WriteLine(names[0] == null);
+```
 
-| Java | C# |
-|---|---|
-| `int[] a = new int[3];` | `int[] a = new int[3];` (igual) |
-| `a.length` | `a.Length` |
-| `Arrays.toString(a)` | `string.Join(" ", a)` |
-| `Arrays.sort(a)` | `Array.Sort(a)` |
-| `ArrayIndexOutOfBoundsException` | `IndexOutOfRangeException` |
+🧪 **Experimente:** leia `a[3]` e leia a exceção. Depois crie um `bool[3]` e imprima com `string.Join`.
+
+## Pratique
+
+- Soma de um array
+- Maior e menor
+- Contar ocorrências
+- Acima da média (foreach)

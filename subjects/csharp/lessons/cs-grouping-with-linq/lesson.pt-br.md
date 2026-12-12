@@ -17,14 +17,22 @@ var letters = words.SelectMany(w => w).Distinct().Count();   // letras diferente
 
 <!-- readings -->
 
-## Vindo do Java?
+![Agrupando cat a house dog mouse pelo tamanho: cat, a e house abrem os grupos 3, 1 e 5, dog e mouse entram nos seus, e OrderBy ordena os grupos 1, 3, 5](groupby-steps.pt-br.svg)
 
-A mesma ideia, em cada linguagem:
+## 1. GroupBy
 
-| Java | C# |
-|---|---|
-| `Collectors.groupingBy(String::length)` | `GroupBy(w => w.Length)` |
-| `Collectors.partitioningBy(s -> s >= 60)` | `ToLookup(s => s >= 60)` |
-| `flatMap(…)` | `SelectMany(…)` |
-| `Collectors.toMap(k, v)` | `ToDictionary(k, v)` |
-| `groupingBy(…, Collectors.counting())` | `GroupBy(…).Select(g => (g.Key, g.Count()))` |
+```csharp
+string[] words = "the cat sat on the mat with a hat".Split(' ');
+foreach (var g in words.GroupBy(w => w.Length).OrderBy(g => g.Key))
+{
+    Console.WriteLine($"{g.Key}: {string.Join(", ", g)} ({g.Count()})");
+}
+var counts = words.GroupBy(w => w).Where(g => g.Count() > 1).Select(g => $"{g.Key} x{g.Count()}");
+Console.WriteLine(string.Join(", ", counts));
+```
+
+🧪 **Experimente:** agrupe as palavras pela primeira letra. Depois monte um `Dictionary<string, int>` de contagens com `ToDictionary(g => g.Key, g => g.Count())`.
+
+## Pratique
+
+- Agrupar palavras por tamanho

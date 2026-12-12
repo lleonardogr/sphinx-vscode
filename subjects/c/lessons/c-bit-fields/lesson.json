@@ -1,0 +1,56 @@
+{
+  "title": "Packed fields and byte layouts",
+  "topic": "CBits",
+  "order": 2,
+  "requires": [
+    "CPointers",
+    "Logic"
+  ],
+  "readings": [
+    {
+      "title": "Bitwise Operations",
+      "source": "Beej's Guide to C Programming, chapter 24",
+      "url": "https://beej.us/guide/bgc/html/split/bitwise-operations.html",
+      "type": "article",
+      "minutes": 4,
+      "lang": "en",
+      "lookFor": "AND, OR, XOR and NOT, then shifts, and the warning about shifting signed values. Short: the operators are the ones you used in CS Fundamentals, now in C."
+    },
+    {
+      "title": "Fixed Width Integer Types",
+      "source": "Beej's Guide to C Programming, chapter 37",
+      "url": "https://beej.us/guide/bgc/html/split/fixed-width-integer-types.html",
+      "type": "article",
+      "minutes": 5,
+      "lang": "en",
+      "lookFor": "Optional: uint8_t, uint32_t and friends, their limits, and the PRIu32-style format specifiers. Sphinx's compilers also print uint32_t with %u, which the challenges use."
+    }
+  ],
+  "translations": {
+    "pt-br": {
+      "title": "Campos compactados e disposição dos bytes",
+      "readings": [
+        {
+          "lookFor": "AND, OR, XOR e NOT, depois os deslocamentos, e o aviso sobre deslocar valores com sinal. Curto: os operadores são os mesmos que você usou em Fundamentos da Computação, agora em C."
+        },
+        {
+          "lookFor": "Opcional: uint8_t, uint32_t e parentes, os limites deles, e os especificadores de formato no estilo PRIu32. Os compiladores do Sphinx também imprimem uint32_t com %u, que os desafios usam."
+        }
+      ],
+      "objectives": [
+        "Extrair um campo compactado e examinar os bytes de um valor.",
+        "Escreva à mão os 16 bits de outra data, como 1º de janeiro de 2000 (campo do ano 20, mês 1, dia 1), e confira que a célula a lê de volta."
+      ]
+    }
+  },
+  "challenges": [
+    "float-anatomy",
+    "rgb565",
+    "crc32"
+  ],
+  "objectives": [
+    "Extract a packed field and inspect the bytes of a value.",
+    "Write the 16 bits of another date by hand, such as 1 January 2000 (year field 20, month 1, day 1), and check the cell reads it back."
+  ],
+  "notebookRevision": 2
+}

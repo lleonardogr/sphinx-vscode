@@ -1,16 +1,28 @@
 {
-  "title": "Thinking Recursively",
+  "title": "Base cases and smaller inputs",
   "topic": "CsRecursion",
   "order": 1,
   "challenges": [
     "cs-recursive-factorial",
-    "cs-recursive-digit-sum",
-    "cs-recursive-palindrome",
-    "cs-tower-of-hanoi"
+    "cs-recursive-digit-sum"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Casos base e entradas menores",
+      "objectives": [
+        "Identificar um caso base e reduzir a entrada a cada chamada recursiva.",
+        "Chame `Fact(5)` e acompanhe as linhas. O que aconteceria sem o caso base? (Pense; não rode.)"
+      ],
+      "readings": [
+        {
+          "lookFor": "O exemplo das caixas e o caso base; o código é em JavaScript, mas a ideia é a mesma em C#. O artigo é em inglês."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Write a recursive method with a base case and a smaller recursive call.",
-    "Follow the call stack as calls go down and results come back up."
+    "Identify a base case and reduce the input on each recursive call.",
+    "Call `Fact(5)` and follow the lines. What would happen with the base case removed? (Think; don't run it.)"
   ],
   "readings": [
     {
@@ -23,18 +35,5 @@
       "lookFor": "The boxes example and the base case; the code is in JavaScript, but the idea is the same in C#. The article is in English."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Pensando recursivamente",
-      "objectives": [
-        "Escrever um método recursivo com um caso base e uma chamada recursiva menor.",
-        "Acompanhar a pilha de chamadas enquanto as chamadas descem e os resultados voltam."
-      ],
-      "readings": [
-        {
-          "lookFor": "O exemplo das caixas e o caso base; o código é em JavaScript, mas a ideia é a mesma em C#. O artigo é em inglês."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }

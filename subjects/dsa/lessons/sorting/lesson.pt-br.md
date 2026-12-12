@@ -16,8 +16,39 @@ Cuidado: um comparator escrito como `a - b` pode estourar. Use `Integer.compare(
 
 <!-- readings -->
 
-## Verifique
+![Intercalando 2 5 8 com 1 6 9: a cada vez sai o menor valor da frente, dando 1 2 5 6 8 9](merge-steps.pt-br.svg)
 
-1. Quantas passadas o merge sort de baixo para cima faz em 1.000 valores?
-2. Por que a ordenação por contagem não ordena nomes?
-3. O que uma ordenação estável mantém, e quando isso importa?
+## 1. Por que O(n log n) importa
+
+```java
+int n = 20_000;
+int[] a = new Random(2).ints(n, 0, 1_000_000).toArray();
+int[] b = a.clone();
+
+long inicio = System.nanoTime();
+for (int i = 0; i < n; i++) { // ordenação por seleção
+    int min = i;
+    for (int j = i + 1; j < n; j++) {
+        if (a[j] < a[min]) {
+            min = j;
+        }
+    }
+    int t = a[i];
+    a[i] = a[min];
+    a[min] = t;
+}
+long meio = System.nanoTime();
+Arrays.sort(b);
+long fim = System.nanoTime();
+
+IO.println("seleção:     " + (meio - inicio) / 1_000_000 + " ms");
+IO.println("Arrays.sort: " + (fim - meio) / 1_000_000 + " ms");
+IO.println("mesmo resultado: " + Arrays.equals(a, b));
+```
+
+🧪 **Experimente:** corte n pela metade: quanto o selection sort fica mais rápido, e o Arrays.sort? Por que um muda quatro vezes e o outro umas duas?
+
+## Pratique
+
+- Rastro do merge
+- Distância entre rankings

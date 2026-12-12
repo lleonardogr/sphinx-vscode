@@ -1,29 +1,33 @@
 ## In short
 
-Big problems get easier when you split them into **small methods that do one thing each**, then combine them. A method that answers a yes/no question returns a `boolean` and is usually named `isSomething`. Two methods can share a name if their parameters differ: that's **overloading**.
+A method can call other methods. Build small ones that do one thing each, then combine them: the big method reads almost like a sentence.
+
+A method that answers a question returns a `boolean` and is usually named `isSomething` or `hasSomething`. It lets the main code read like a sentence: `if (isLeapYear(y))`. It can `return` as soon as the answer is known.
+
+<!-- readings -->
+
+![daysIn(2023, 2025) calls daysIn for each year, which asks isLeapYear; the answers come back up the call stack and add up to 1096 days](helper-calls-steps.svg)
+
+## 1. Methods that call methods
 
 ```java
-boolean isLeapYear(int y) {
-    return y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
+double circleArea(double radius) {
+    return Math.PI * radius * radius;
 }
 
-int daysIn(int year) {
-    return isLeapYear(year) ? 366 : 365;
-}
-
-int daysIn(int from, int to) {           // overloaded: two years
-    int total = 0;
-    for (int y = from; y <= to; y++) {
-        total += daysIn(y);
-    }
-    return total;
+double ringArea(double outer, double inner) {
+    return circleArea(outer) - circleArea(inner);
 }
 
 void main() {
-    IO.println(daysIn(2024) + " " + daysIn(2023, 2025));
+    IO.println(circleArea(1));
+    IO.println(ringArea(3, 2));
 }
 ```
 
-**Watch out:** two overloads must differ in their parameters, not just in the return type.
+🧪 **Try it:** write `double squareArea(double side)` and use it in a method for the area of a square frame (outer side minus inner side).
 
-<!-- readings -->
+## Practice
+
+- GCD and LCM
+- Perfect Numbers

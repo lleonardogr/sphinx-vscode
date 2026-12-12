@@ -1,39 +1,37 @@
 ## Em resumo
 
-Uma **lista ligada** é uma corrente de nós alocados um por um, cada um com um valor e um ponteiro para o próximo nó; o último aponta para `NULL`. Acrescentar ou remover um nó só muda alguns ponteiros, por mais longa que a lista seja.
+Abaixo, três nós são criados como variáveis locais comuns e ligados à mão.
+
+Não há índice: chegar ao 100º nó quer dizer seguir 100 ponteiros.
+
+Listas de verdade crescem enquanto o programa roda, então cada nó vem do `malloc`. Pôr na **cabeça** é o mais simples: o nó novo aponta para a cabeça antiga e vira a nova cabeça. Isso leva o mesmo tempo, seja qual for o tamanho da lista. Os slides mostram a lista crescendo e sendo liberada.
+
+<!-- readings -->
+
+![Empilhar 3, 5 e 7 na head dá 7 → 5 → 3 → NULL; para liberar, guarde head->next antes de liberar cada nó](linked-list-steps.pt-br.svg)
+
+## 1. Um nó aponta para o próximo
 
 ```c
 #include <stdio.h>
-#include <stdlib.h>
 
 typedef struct Node {
     int value;
     struct Node *next;
 } Node;
 
-Node *push(Node *head, int value) {
-    Node *n = malloc(sizeof *n);
-    if (n == NULL) exit(1);
-    n->value = value;
-    n->next = head;
-    return n;
-}
-
 int main(void) {
-    Node *head = NULL;
-    for (int i = 1; i <= 3; i++) head = push(head, i);
-    for (Node *p = head; p != NULL; p = p->next) printf("%d ", p->value);
-    while (head != NULL) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
+    Node c = {3, NULL};
+    Node b = {5, &c};
+    Node a = {7, &b};
+    printf("%d -> %d -> %d\n", a.value, a.next->value, a.next->next->value);
+    printf("depois de c vem %s\n", c.next == NULL ? "NULL" : "outro nó");
     return 0;
 }
 ```
 
-Com um ponteiro `prev` também, a lista é **duplamente ligada**; com `left` e `right`, os nós formam uma **árvore**.
+🧪 **Experimente:** insira um nó `x` com valor 6 entre `a` e `b` mudando só ponteiros: `x.next = &b; a.next = &x;`.
 
-**Cuidado:** guarde `head->next` antes do `free(head)`: depois do free, o nó não pode ser lido.
+## Pratique
 
-<!-- readings -->
+- Calculadora RPN

@@ -1,27 +1,54 @@
 ## Em resumo
 
-Um **record** é uma classe para dados simples numa linha: `record Song(String title, int seconds) {}` escreve o construtor, os acessores `title()` e `seconds()`, o `toString`, o `equals` e o `hashCode`, e os campos dele nunca mudam. Um **enum** lista um conjunto fixo de valores, como `enum Size { SMALL, MEDIUM, LARGE }`.
+Muitas classes só guardam dados. Um **record** escreve todo o código de costume para você a partir de uma linha: `record Song(String title, int seconds) {}` dá um construtor, os acessores `title()` e `seconds()`, um `toString` legível, e um `equals` e um `hashCode` que comparam os valores. Os campos dele não mudam depois da criação. Ainda dá para acrescentar métodos dentro das chaves.
+
+<!-- readings -->
+
+![Dois news criam dois objetos mesmo com valores iguais; atribuir compartilha um objeto; == compara objetos e equals compara valores](objects-memory-steps.pt-br.svg)
+
+## 1. Records: classes para dados simples
 
 ```java
-record Song(String title, int seconds) {}
-
-enum Size { SMALL, MEDIUM, LARGE }
+record Song(String title, int seconds) {
+    String length() {
+        return seconds / 60 + ":" + String.format("%02d", seconds % 60);
+    }
+}
 
 void main() {
-    Song a = new Song("Intro", 95);
-    Song b = new Song("Intro", 95);
-    IO.println(a == b);          // false: dois objetos
-    IO.println(a.equals(b));     // true: os mesmos valores
-    Set<Song> playlist = new HashSet<>(List.of(a, b));
-    IO.println(playlist.size()); // 1: músicas iguais contam uma vez
-
-    Size s = Size.valueOf("MEDIUM");
-    IO.println(s + " é o tamanho número " + (s.ordinal() + 1));
+    Song intro = new Song("Intro", 95);
+    IO.println(intro);
+    IO.println(intro.title() + " dura " + intro.length());
 }
 ```
 
-`==` pergunta "o mesmo objeto?"; `equals` pergunta "os mesmos valores?". Uma classe comum herda um `equals` que só compara referências, então para comparar valores você sobrescreve o `equals` **e** o `hashCode` juntos.
+🧪 **Experimente:** acrescente um campo `String artist` ao record e conserte a chamada `new Song(...)`. Depois tente `intro.seconds = 10;`: records não mudam.
 
-**Cuidado:** dois objetos que são `equals` precisam ter o mesmo `hashCode`, senão um `HashSet` ou um `HashMap` os trata como diferentes.
+### Um conjunto fechado de resultados de pagamento
 
-<!-- readings -->
+Uma interface `sealed` lista os tipos que podem implementá-la. Cada record carrega os dados do seu caso. O `switch` extrai esses dados e precisa cobrir todos os tipos permitidos.
+
+Preveja a mensagem de um pagamento recusado. Acrescente um terceiro tipo de resultado e use o diagnóstico do compilador para atualizar o switch.
+
+```java
+sealed interface Payment permits Approved, Declined {}
+record Approved(int cents) implements Payment {}
+record Declined(String reason) implements Payment {}
+
+String label(Payment payment) {
+    return switch (payment) {
+        case Approved(int cents) -> "+" + cents;
+        case Declined(String reason) -> reason;
+    };
+}
+
+void main() {
+    IO.println(label(new Approved(250)));
+    IO.println(label(new Declined("limit")));
+}
+```
+
+## Pratique
+
+- Pontos como records
+- Pontos iguais (equals e hashCode)

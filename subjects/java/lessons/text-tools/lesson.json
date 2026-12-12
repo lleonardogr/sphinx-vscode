@@ -1,17 +1,28 @@
 {
-  "title": "Text Tools and StringBuilder",
+  "title": "Splitting and comparing text",
   "topic": "Strings",
   "order": 2,
   "challenges": [
     "initials",
-    "title-case",
-    "password-checker",
-    "anagrams",
-    "string-compression"
+    "title-case"
   ],
+  "translations": {
+    "pt-br": {
+      "title": "Separação e comparação de texto",
+      "objectives": [
+        "Separar uma linha em palavras e extrair as partes necessárias para uma transformação.",
+        "Chame `s.replace('a', 'o')` numa linha sozinha e imprima `s`. Depois guarde o resultado para a mudança valer."
+      ],
+      "readings": [
+        {
+          "lookFor": "Por que o StringBuilder existe, os métodos append e insert, e como voltar para String com toString."
+        }
+      ]
+    }
+  },
   "objectives": [
-    "Compare, split, join and change text with equals, split, join, trim and friends, knowing a String never changes.",
-    "Build text piece by piece with StringBuilder."
+    "Split a line into words and extract the parts needed for a transformation.",
+    "Call `s.replace('a', 'o')` on its own line and print `s`. Then store the result so the change sticks."
   ],
   "readings": [
     {
@@ -24,18 +35,5 @@
       "lookFor": "Why a StringBuilder exists, its append and insert methods, and turning it back into a String with toString."
     }
   ],
-  "translations": {
-    "pt-br": {
-      "title": "Ferramentas de texto e StringBuilder",
-      "objectives": [
-        "Comparar, dividir, juntar e mudar texto com equals, split, join, trim e companhia, sabendo que uma String nunca muda.",
-        "Montar texto pedaço por pedaço com StringBuilder."
-      ],
-      "readings": [
-        {
-          "lookFor": "Por que o StringBuilder existe, os métodos append e insert, e como voltar para String com toString."
-        }
-      ]
-    }
-  }
+  "notebookRevision": 2
 }
